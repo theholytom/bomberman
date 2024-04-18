@@ -24,5 +24,14 @@ public class Game {
         //TODO
     }
 
+    public void saveGame() {
+        //TODO
+    }
+
+    public void endLevel() {
+        // TODO - implement Gate.endLevel
+        throw new UnsupportedOperationException();
+    }
+
 
 }

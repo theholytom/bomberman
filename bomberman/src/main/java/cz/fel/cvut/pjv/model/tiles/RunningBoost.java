@@ -1,10 +1,10 @@
 package cz.fel.cvut.pjv.model.tiles;
 
 public class RunningBoost extends Boost{
-    int increase;
 
-    public void increaseSpeed() {
-        // TODO - implement RunningBoost.increaseSpeed
+    @Override
+    public void boost() {
+        // TODO - implement ExplosionBoost.increaseExplosion
         throw new UnsupportedOperationException();
     }
 }

@@ -8,4 +8,6 @@ public class Gate extends Tile {
         // TODO - implement Gate.gateContact
         throw new UnsupportedOperationException();
     }
+
+
 }
