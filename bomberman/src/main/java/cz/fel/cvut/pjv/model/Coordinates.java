@@ -1,6 +1,8 @@
 package cz.fel.cvut.pjv.model;
 
-public class Coordinates {
+import java.io.Serializable;
+
+public class Coordinates implements Serializable {
 
     int x;
     int y;

@@ -7,4 +7,5 @@ import java.io.Serializable;
 public class EntityModel implements Serializable {
 
     Coordinates coordinates;
+    int speed;
 }

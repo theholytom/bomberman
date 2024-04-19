@@ -4,11 +4,7 @@ import cz.fel.cvut.pjv.model.Coordinates;
 
 public abstract class Tile {
 
-    Coordinates coordinates;
-    boolean breakable;
-    boolean walkable;
-    boolean isBoost;
-    boolean isGate;
+    TileModel tileModel;
 
     public void breakTile() {
     }

@@ -9,6 +9,7 @@ public class Explosion {
     int duration;
     List<Tile> tiles;
     List<Entity> entities;
+    Bomb bomb;
 
     public void breakWall() {
         // TODO - implement Explosion.breakWall

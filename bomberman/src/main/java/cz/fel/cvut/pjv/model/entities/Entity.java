@@ -4,9 +4,7 @@ import cz.fel.cvut.pjv.model.Coordinates;
 
 public abstract class Entity {
 
-    Coordinates coordinates;
-    int speed;
-    boolean isAlive;
+    EntityModel entityModel;
     String status;
 
     public void cutTheCorners() {

@@ -1,13 +1,7 @@
 package cz.fel.cvut.pjv.model.entities;
 
-import cz.fel.cvut.pjv.model.tiles.Boost;
-
-import java.util.List;
-
 public class Player extends Entity {
-    int lives;
-    int bombs;
-    List<Boost> boosts;
+    PlayerModel playerModel;
 
     public void placeBomb() {
         // TODO - implement Player.placeBomb

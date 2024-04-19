@@ -7,4 +7,9 @@ import java.io.Serializable;
 public class TileModel implements Serializable {
 
     Coordinates coordinates;
+    boolean breakable;
+    boolean walkable;
+    boolean isBoost;
+    boolean isGate;
+    boolean isBomb;
 }
