@@ -1,8 +1,22 @@
 package cz.fel.cvut.pjv.model.entities;
 
-public class Ghost extends Entity{
+import java.awt.*;
 
-    Player player;
+public class Ghost extends Creature {
+
+    public Ghost(float x, float y) {
+        super(x, y);
+    }
+
+    @Override
+    public void tick() {
+
+    }
+
+    @Override
+    public void render(Graphics g) {
+
+    }
 
     public void catchPlayer() {
     }

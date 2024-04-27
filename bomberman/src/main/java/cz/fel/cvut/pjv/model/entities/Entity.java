@@ -1,8 +1,22 @@
 package cz.fel.cvut.pjv.model.entities;
 
-import cz.fel.cvut.pjv.model.Coordinates;
+import java.awt.*;
 
 public abstract class Entity {
+
+    protected float x, y;
+
+    public Entity(float x, float y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public abstract void tick();
+
+    public abstract void render(Graphics g);
+
+
+
 
     EntityModel entityModel;
     String status;
