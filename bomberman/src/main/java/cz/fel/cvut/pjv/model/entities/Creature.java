@@ -1,5 +1,6 @@
 package cz.fel.cvut.pjv.model.entities;
 
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
 
 public abstract class Creature extends Entity{
@@ -13,8 +14,8 @@ public abstract class Creature extends Entity{
     protected float speed;
     protected float xMove, yMove;
 
-    public Creature(Game game, float x, float y, int width, int height) {
-        super(game, x, y, width, height);
+    public Creature(Controller controller, float x, float y, int width, int height) {
+        super(controller, x, y, width, height);
         health = DEFAULT_HEALTH;
         speed = DEFAULT_SPEED;
         xMove = 0;

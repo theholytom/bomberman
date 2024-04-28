@@ -1,5 +1,6 @@
 package cz.fel.cvut.pjv.model.states;
 
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Board;
 import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.entities.Player;
@@ -13,10 +14,11 @@ public class GameState extends State{
     private Player player;
     private Board board;
 
-    public GameState(Game game) {
-        super(game);
-        player = new Player(game, 100, 100);
-        board = new Board(game, "src/main/resources/boards/board1.txt");
+    public GameState(Controller controller) {
+        super(controller);
+        board = new Board(controller, "src/main/resources/boards/board1.txt");
+        controller.setBoard(board);
+        player = new Player(controller, 100, 100);
     }
 
     @Override

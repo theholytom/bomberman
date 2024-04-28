@@ -1,23 +1,19 @@
 package cz.fel.cvut.pjv.model;
 
-import cz.fel.cvut.pjv.model.entities.Ghost;
-import cz.fel.cvut.pjv.model.entities.Player;
-import cz.fel.cvut.pjv.model.tiles.Boost;
-import cz.fel.cvut.pjv.model.tiles.Gate;
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import java.awt.*;
-import java.util.List;
 
 public class Board {
 
     private int[][] tiles;
     private int width, height;
     private int spawnX, spawnY;
-    private Game game;
+    private Controller controller;
 
-    public Board(Game game, String path) {
-        this.game = game;
+    public Board(Controller controller, String path) {
+        this.controller = controller;
         loadBoard(path);
     }
 
@@ -26,15 +22,15 @@ public class Board {
     }
 
     public void render(Graphics g) {
-        int xStart = 0;
-        int xEnd = 0;
-        int yStart = 0;
-        int yEnd = 0;
-        
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                getTile(x, y).render(g, (int) (x * Tile.TILE_WIDTH - game.getGameCamera().getxOffset()),
-                        (int) (y * Tile.TILE_HEIGHT - game.getGameCamera().getyOffset()));
+        int xStart = Math.max(0, (int) controller.getGameCamera().getxOffset() / Tile.TILE_WIDTH);
+        int xEnd = Math.min(width, (int) (controller.getGameCamera().getxOffset() + controller.getWidth()) / Tile.TILE_WIDTH + 1);
+        int yStart = Math.max(0, (int) controller.getGameCamera().getyOffset() / Tile.TILE_HEIGHT);
+        int yEnd = Math.min(height, (int) (controller.getGameCamera().getyOffset() + controller.getHeight()) / Tile.TILE_HEIGHT + 1);
+
+        for (int y = yStart; y < yEnd; y++) {
+            for (int x = xStart; x < xEnd; x++) {
+                getTile(x, y).render(g, (int) (x * Tile.TILE_WIDTH - controller.getGameCamera().getxOffset()),
+                        (int) (y * Tile.TILE_HEIGHT - controller.getGameCamera().getyOffset()));
 
             }
         }

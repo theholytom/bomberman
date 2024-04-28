@@ -1,5 +1,6 @@
 package cz.fel.cvut.pjv.model.states;
 
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
 
 import java.awt.*;
@@ -18,10 +19,10 @@ public abstract class State {
 
     // CLASS
 
-    protected Game game;
+    protected Controller controller;
 
-    public State(Game game) {
-        this.game = game;
+    public State(Controller controller) {
+        this.controller = controller;
     }
 
     public abstract void tick();

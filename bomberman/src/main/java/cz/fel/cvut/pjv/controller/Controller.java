@@ -1,62 +1,48 @@
 package cz.fel.cvut.pjv.controller;
 
+import cz.fel.cvut.pjv.controller.input.KeyManager;
+import cz.fel.cvut.pjv.model.Board;
 import cz.fel.cvut.pjv.model.Game;
-import cz.fel.cvut.pjv.view.GameView;
+import cz.fel.cvut.pjv.view.GameCamera;
 
 public class Controller {
-    GameView gameView;
-    Game game;
 
-    public void movePlayerUp() {
-        // TODO - implement Controller.movePlayer
-        throw new UnsupportedOperationException();
+    private Game game;
+    private Board board;
+
+    public Controller(Game game) {
+        this.game = game;
     }
 
-    public void movePlayerDown() {
-        // TODO - implement Controller.movePlayer
-        throw new UnsupportedOperationException();
+    public int getWidth() {
+        return game.getWidth();
     }
 
-    public void movePlayerLeft() {
-        // TODO - implement Controller.movePlayer
-        throw new UnsupportedOperationException();
+    public int getHeight() {
+        return game.getHeight();
     }
 
-    public void movePlayerRight() {
-        // TODO - implement Controller.movePlayer
-        throw new UnsupportedOperationException();
+    public KeyManager getKeyManager() {
+        return game.getKeyManager();
     }
 
-    public void placeBomb() {
-        // TODO - implement Controller.placeBomb
-        throw new UnsupportedOperationException();
+    public GameCamera getGameCamera() {
+        return game.getGameCamera();
     }
 
-    public void endGame() {
-        // TODO - implement Controller.endGame
-        throw new UnsupportedOperationException();
+    public Game getGame() {
+        return game;
     }
 
-    public void startGame() {
-        // TODO - implement Controller.startGame
-        throw new UnsupportedOperationException();
+    public Board getBoard() {
+        return board;
     }
 
-    public void pauseGame() {
-        // TODO - implement Controller.pauseGame
-        throw new UnsupportedOperationException();
+    public void setGame(Game game) {
+        this.game = game;
     }
 
-    public void saveGame() {
-        // TODO - implement Controller.saveGame
-        throw new UnsupportedOperationException();
+    public void setBoard(Board board) {
+        this.board = board;
     }
-
-    public void loadGame() {
-        // TODO - implement Controller.loadGame
-        throw new UnsupportedOperationException();
-    }
-
-
-
 }

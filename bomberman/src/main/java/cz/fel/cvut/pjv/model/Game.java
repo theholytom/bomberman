@@ -1,15 +1,16 @@
 package cz.fel.cvut.pjv.model;
 
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.controller.input.KeyManager;
 import cz.fel.cvut.pjv.model.states.GameState;
 import cz.fel.cvut.pjv.model.states.MenuState;
 import cz.fel.cvut.pjv.model.states.SettingState;
 import cz.fel.cvut.pjv.model.states.State;
 import cz.fel.cvut.pjv.view.*;
-
 import java.awt.*;
 import java.awt.image.BufferStrategy;
-import java.awt.image.BufferedImage;
+import java.util.logging.ConsoleHandler;
+import java.util.logging.Handler;
 
 public class Game implements Runnable{
 
@@ -28,19 +29,13 @@ public class Game implements Runnable{
     // camera
     private GameCamera gameCamera;
 
-    int score;
-    int enemiesLeft;
-    int time; //????
-
-    Board board;
-
-    boolean isOver = false;
-    boolean isPaused = false;
-
     // STATES
     private State gameState;
     private State menuState;
     private State settingsState;
+
+    // CONTROLLER
+    private Controller controller;
 
     // constructor
     public Game(String title, int width, int height) {
@@ -56,10 +51,11 @@ public class Game implements Runnable{
         Assets.init();
 
         gameCamera = new GameCamera(this, 0, 0);
+        controller = new Controller(this);
 
-        gameState = new GameState(this);
-        menuState = new MenuState(this);
-        settingsState = new SettingState(this);
+        gameState = new GameState(controller);
+        menuState = new MenuState(controller);
+        settingsState = new SettingState(controller);
         State.setState(gameState);
     }
 

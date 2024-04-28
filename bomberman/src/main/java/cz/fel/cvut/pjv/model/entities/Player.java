@@ -1,5 +1,6 @@
 package cz.fel.cvut.pjv.model.entities;
 
+import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.view.Assets;
 
@@ -10,8 +11,8 @@ public class Player extends Creature {
     PlayerModel playerModel;
 
 
-    public Player(Game game, float x, float y) {
-        super(game, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+    public Player(Controller controller, float x, float y) {
+        super(controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
     }
 
     public void placeBomb() {
@@ -33,30 +34,30 @@ public class Player extends Creature {
     public void tick() {
         getInput();
         move();
-        game.getGameCamera().centerOnEntity(this);
+        controller.getGameCamera().centerOnEntity(this);
     }
 
     public void getInput() {
         xMove = 0;
         yMove = 0;
 
-        if (game.getKeyManager().up) {
+        if (controller.getKeyManager().up) {
             yMove = -speed;
         }
-        if (game.getKeyManager().down) {
+        if (controller.getKeyManager().down) {
             yMove = speed;
         }
-        if (game.getKeyManager().left) {
+        if (controller.getKeyManager().left) {
             xMove = -speed;
         }
-        if (game.getKeyManager().right) {
+        if (controller.getKeyManager().right) {
             xMove = speed;
         }
     }
 
     @Override
     public void render(Graphics g) {
-        g.drawImage(Assets.playerDefault, (int) (x - game.getGameCamera().getxOffset()), (int) (y - game.getGameCamera().getyOffset()), width, height, null);
+        g.drawImage(Assets.playerDefault, (int) (x - controller.getGameCamera().getxOffset()), (int) (y - controller.getGameCamera().getyOffset()), width, height, null);
 
     }
 }
