@@ -26,9 +26,15 @@ public class Board {
     }
 
     public void render(Graphics g) {
+        int xStart = 0;
+        int xEnd = 0;
+        int yStart = 0;
+        int yEnd = 0;
+        
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                getTile(x, y).render(g, x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
+                getTile(x, y).render(g, (int) (x * Tile.TILE_WIDTH - game.getGameCamera().getxOffset()),
+                        (int) (y * Tile.TILE_HEIGHT - game.getGameCamera().getyOffset()));
 
             }
         }

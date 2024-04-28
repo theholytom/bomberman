@@ -5,10 +5,7 @@ import cz.fel.cvut.pjv.model.states.GameState;
 import cz.fel.cvut.pjv.model.states.MenuState;
 import cz.fel.cvut.pjv.model.states.SettingState;
 import cz.fel.cvut.pjv.model.states.State;
-import cz.fel.cvut.pjv.view.Assets;
-import cz.fel.cvut.pjv.view.GameView;
-import cz.fel.cvut.pjv.view.ImageLoader;
-import cz.fel.cvut.pjv.view.SpriteSheet;
+import cz.fel.cvut.pjv.view.*;
 
 import java.awt.*;
 import java.awt.image.BufferStrategy;
@@ -17,7 +14,7 @@ import java.awt.image.BufferedImage;
 public class Game implements Runnable{
 
     private GameView gameView;
-    public int width, height;
+    private int width, height;
     public String title;
     private Thread thread;
     private boolean running = false;
@@ -27,6 +24,9 @@ public class Game implements Runnable{
 
     //input
     private KeyManager keyManager;
+
+    // camera
+    private GameCamera gameCamera;
 
     int score;
     int enemiesLeft;
@@ -54,6 +54,8 @@ public class Game implements Runnable{
         this.gameView = new GameView(title, width, height);
         gameView.getFrame().addKeyListener(keyManager);
         Assets.init();
+
+        gameCamera = new GameCamera(this, 0, 0);
 
         gameState = new GameState(this);
         menuState = new MenuState(this);
@@ -121,6 +123,20 @@ public class Game implements Runnable{
 
     public KeyManager getKeyManager() {
         return keyManager;
+    }
+
+    public GameCamera getGameCamera() {
+        return gameCamera;
+    }
+
+    // get the width of the game
+    public int getWidth() {
+        return width;
+    }
+
+    // get the height of the game
+    public int getHeight() {
+        return height;
     }
 
     // start the thread
