@@ -5,7 +5,7 @@ import java.awt.*;
 public class Ghost extends Creature {
 
     public Ghost(float x, float y) {
-        super(x, y);
+        super(x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
     }
 
     @Override
