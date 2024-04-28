@@ -1,6 +1,6 @@
 package cz.fel.cvut.pjv.model.tiles;
 
-public class Gate extends Tile {
+public class Gate {
 
     boolean isOpen = false;
 

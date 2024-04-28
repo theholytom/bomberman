@@ -1,6 +1,6 @@
 package cz.fel.cvut.pjv.model.tiles;
 
-public abstract class Boost extends Tile {
+public abstract class Boost {
     int increase;
 
     public void boost() {

@@ -6,12 +6,12 @@ import cz.fel.cvut.pjv.view.Assets;
 import java.awt.*;
 
 public class Player extends Creature {
-    private Game game;
+
     PlayerModel playerModel;
 
+
     public Player(Game game, float x, float y) {
-        super(x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
-        this.game = game;
+        super(game, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
     }
 
     public void placeBomb() {
