@@ -2,13 +2,14 @@ package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
+import cz.fel.cvut.pjv.model.tiles.Tile;
 
 public abstract class Creature extends Entity{
 
     public static final int DEFAULT_HEALTH = 3;
     public static final float DEFAULT_SPEED = 3.0f;
-    public static final int DEFAULT_CREATURE_WIDTH = 32;
-    public static final int DEFAULT_CREATURE_HEIGHT = 32;
+    public static final int DEFAULT_CREATURE_WIDTH = 20;
+    public static final int DEFAULT_CREATURE_HEIGHT = 20;
 
     protected int health;
     protected float speed;
@@ -23,8 +24,63 @@ public abstract class Creature extends Entity{
     }
 
     public void move(){
-        x += xMove;
-        y += yMove;
+        moveX();
+        moveY();
+    }
+
+    public void moveX(){
+        if (xMove > 0){ // Moving right
+            // tx = temporary x position of a tile
+            int tx = (int) (x + xMove + bounds.x + bounds.width) / Tile.TILE_WIDTH;
+
+            // if there is no collision with a tile, move (checking both top and bottom ont the right of the entity)
+            if (!collisionWithTile(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
+                    !collisionWithTile(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
+                x += xMove;
+            } else { // if there is a collision with a tile, move to the edge of the tile
+                x = tx * Tile.TILE_WIDTH - bounds.x - bounds.width - 1;
+            }
+        } else if (xMove < 0){ // Moving left
+            int tx = (int) (x + xMove + bounds.x) / Tile.TILE_WIDTH;
+
+            // if there is no collision with a tile, move (checking both top and bottom ont the left of the entity)
+            if (!collisionWithTile(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
+                    !collisionWithTile(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
+                x += xMove;
+            } else { // if there is a collision with a tile, move to the edge of the tile
+                x = tx * Tile.TILE_WIDTH + Tile.TILE_WIDTH - bounds.x;
+            }
+        }
+    }
+
+    public void moveY(){
+        if (yMove < 0) { //move up
+            // ty = temporary y position of a tile
+            int ty = (int) (y + yMove + bounds.y) / Tile.TILE_HEIGHT;
+
+            // if there is no collision with a tile, move (checking both left and right on the top of the entity)
+            if (!collisionWithTile((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
+                    !collisionWithTile((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
+                y += yMove;
+            } else { // if there is a collision with a tile, move to the edge of the tile
+                y = ty * Tile.TILE_HEIGHT + Tile.TILE_HEIGHT - bounds.y;
+            }
+        } else if (yMove > 0) { //move down
+            int ty = (int) (y + yMove + bounds.y + bounds.height) / Tile.TILE_HEIGHT;
+
+            // if there is no collision with a tile, move (checking both left and right on the bottom of the entity)
+            if (!collisionWithTile((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
+                    !collisionWithTile((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
+                y += yMove;
+            } else { // if there is a collision with a tile, move to the edge of the tile
+                y = ty * Tile.TILE_HEIGHT - bounds.y - bounds.height - 1;
+            }
+        }
+    }
+
+    protected boolean collisionWithTile(int x, int y){
+        boolean collision = !(controller.getBoard().getTile(x, y).isWalkable());
+        return collision;
     }
 
     // GETTERS AND SETTERS

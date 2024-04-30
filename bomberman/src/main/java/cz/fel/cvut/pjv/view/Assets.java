@@ -13,7 +13,7 @@ public class Assets {
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
 
-        playerDefault = sheet.crop(4 * width, 0, width, height);
+        playerDefault = sheet.crop((4 * width), 0, width, height);
         playerDown1 = sheet.crop(3 * width, 0, width, height);
         playerDown3 = sheet.crop(5 * width, 0, width, height);
         playerUp1 = sheet.crop(3 * width, height, width, height);

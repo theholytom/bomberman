@@ -37,6 +37,10 @@ public class Board {
     }
 
     public Tile getTile(int x, int y) {
+        if (x < 0 || y < 0 || x >= width || y >= height) {
+            return Tile.noWall;
+        }
+
         Tile tile = Tile.tiles[tiles[x][y]];
         if (tile == null) {
             return Tile.hardWall;
@@ -58,6 +62,14 @@ public class Board {
                 tiles[x][y] = Utilities.parseInt(tokens[(x + y * width) + 4]);
             }
         }
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     public void openGate() {

@@ -13,6 +13,11 @@ public class Player extends Creature {
 
     public Player(Controller controller, float x, float y) {
         super(controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+
+//        this.bounds.x = 0;
+//        this.bounds.y = 0;
+//        this.bounds.width = 32;
+//        this.bounds.height = 32;
     }
 
     public void placeBomb() {
@@ -57,7 +62,11 @@ public class Player extends Creature {
 
     @Override
     public void render(Graphics g) {
-        g.drawImage(Assets.playerDefault, (int) (x - controller.getGameCamera().getxOffset()), (int) (y - controller.getGameCamera().getyOffset()), width, height, null);
+        g.drawImage(Assets.playerDefault, (int) (x - controller.getGameCamera().getxOffset()),
+                (int) (y - controller.getGameCamera().getyOffset()), width, height, null);
+//        g.setColor(Color.red);
+//        g.fillRect((int) (x + bounds.x - controller.getGameCamera().getxOffset()),
+//                (int) (y + bounds.y - controller.getGameCamera().getyOffset()), bounds.width, bounds.height);
 
     }
 }

@@ -10,6 +10,7 @@ public abstract class Entity {
     protected Controller controller;
     protected float x, y;
     protected int width, height;
+    protected Rectangle bounds;
 
     public Entity(Controller controller, float x, float y, int width, int height) {
         this.controller = controller;
@@ -17,6 +18,8 @@ public abstract class Entity {
         this.y = y;
         this.width = width;
         this.height = height;
+
+        bounds = new Rectangle(0, 0, width, height);
     }
 
     public abstract void tick();
