@@ -9,9 +9,15 @@ public class Assets {
             softWallDestroyed2, softWallDestroyed3, softWallDestroyed4, softWallDestroyed5, softWallDestroyed6,
             bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
             playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3;
+    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
+
+        playerDown = new BufferedImage[4];
+        playerUp = new BufferedImage[4];
+        playerLeft = new BufferedImage[4];
+        playerRight = new BufferedImage[4];
 
         playerDefault = sheet.crop((4 * width), 0, width, height);
         playerDown1 = sheet.crop(3 * width, 0, width, height);
@@ -40,5 +46,26 @@ public class Assets {
         gate = sheet.crop(width * 11, 3 * height, width, height);
         //add explosion, enemy, powerups
 
+
+        playerDown[0] = playerDown1;
+        playerDown[1] = playerDefault;
+        playerDown[2] = playerDown3;
+        playerDown[3] = playerDefault;
+
+        playerUp[0] = playerUp1;
+        playerUp[1] = playerUp2;
+        playerUp[2] = playerUp3;
+        playerUp[3] = playerUp2;
+
+        playerLeft[0] = playerLeft1;
+        playerLeft[1] = playerLeft2;
+        playerLeft[2] = playerLeft3;
+        playerLeft[3] = playerLeft2;
+
+        playerRight[0] = playerRight1;
+        playerRight[1] = playerRight2;
+        playerRight[2] = playerRight3;
+        playerRight[3] = playerRight2;
     }
+
 }

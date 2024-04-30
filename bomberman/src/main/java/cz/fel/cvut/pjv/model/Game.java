@@ -50,8 +50,8 @@ public class Game implements Runnable{
         gameView.getFrame().addKeyListener(keyManager);
         Assets.init();
 
-        gameCamera = new GameCamera(this, 0, 0);
         controller = new Controller(this);
+        gameCamera = new GameCamera(controller, 0, 0);
 
         gameState = new GameState(controller);
         menuState = new MenuState(controller);
