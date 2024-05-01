@@ -57,25 +57,4 @@ public abstract class Entity {
     public void setHeight(int height) {
         this.height = height;
     }
-
-    EntityModel entityModel;
-    String status;
-
-    public void cutTheCorners() {
-    }
-
-    public void moveUp() {
-    }
-
-    public void moveDown() {
-    }
-
-    public void moveLeft() {
-    }
-
-    public void moveRight() {
-    }
-
-    public void die() {
-    }
 }

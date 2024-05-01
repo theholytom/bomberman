@@ -8,8 +8,8 @@ public class Assets {
     public static BufferedImage playerDefault, hardWall, noWall, softWall, softWallDestroyed1,
             softWallDestroyed2, softWallDestroyed3, softWallDestroyed4, softWallDestroyed5, softWallDestroyed6,
             bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
-            playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3;
-    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight;
+            playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c;
+    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -19,6 +19,7 @@ public class Assets {
         playerUp = new BufferedImage[4];
         playerLeft = new BufferedImage[4];
         playerRight = new BufferedImage[4];
+        ghost1move = new BufferedImage[4];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -46,6 +47,9 @@ public class Assets {
         bombBigger = sheet.crop(3 * width, height * 3, width, height);
         gate = sheet.crop(width * 11, 3 * height, width, height);
         //add explosion, enemy, powerups
+        ghost1a = noB.crop(0, 15 * height, width, height);
+        ghost1b = noB.crop(width, 15 * height, width, height);
+        ghost1c = noB.crop(2 * width, 15 * height, width, height);
 
 
         playerDown[0] = playerDown1;
@@ -67,6 +71,11 @@ public class Assets {
         playerRight[1] = playerRight2;
         playerRight[2] = playerRight3;
         playerRight[3] = playerRight2;
+
+        ghost1move[0] = ghost1a;
+        ghost1move[1] = ghost1b;
+        ghost1move[2] = ghost1c;
+        ghost1move[3] = ghost1b;
     }
 
 }

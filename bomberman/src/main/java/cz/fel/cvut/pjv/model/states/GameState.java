@@ -11,25 +11,21 @@ import java.awt.*;
 
 public class GameState extends State{
 
-    private Player player;
     private Board board;
 
     public GameState(Controller controller) {
         super(controller);
         board = new Board(controller, "src/main/resources/boards/board1.txt");
         controller.setBoard(board);
-        player = new Player(controller, 100, 100);
     }
 
     @Override
     public void tick() {
         board.tick();
-        player.tick();
     }
 
     @Override
     public void render(Graphics g) {
         board.render(g);
-        player.render(g);
     }
 }

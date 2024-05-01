@@ -1,6 +1,9 @@
 package cz.fel.cvut.pjv.model;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.model.entities.EntityManager;
+import cz.fel.cvut.pjv.model.entities.Ghost;
+import cz.fel.cvut.pjv.model.entities.Player;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import java.awt.*;
@@ -12,13 +15,22 @@ public class Board {
     private int spawnX, spawnY;
     private Controller controller;
 
+    // Entity manager
+    private EntityManager entityManager;
+
     public Board(Controller controller, String path) {
         this.controller = controller;
+        entityManager = new EntityManager(controller, new Player(controller, 100, 100));
+        entityManager.addGhost(new Ghost(controller, 200, 200));
+
         loadBoard(path);
+
+        entityManager.getPlayer().setX(spawnX * Tile.TILE_WIDTH);
+        entityManager.getPlayer().setY(spawnY * Tile.TILE_HEIGHT);
     }
 
     public void tick() {
-
+        entityManager.tick();
     }
 
     public void render(Graphics g) {
@@ -34,6 +46,7 @@ public class Board {
 
             }
         }
+        entityManager.render(g);
     }
 
     public Tile getTile(int x, int y) {
