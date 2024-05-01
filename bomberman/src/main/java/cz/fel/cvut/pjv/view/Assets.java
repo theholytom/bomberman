@@ -8,8 +8,9 @@ public class Assets {
     public static BufferedImage playerDefault, hardWall, noWall, softWall, softWallDestroyed1,
             softWallDestroyed2, softWallDestroyed3, softWallDestroyed4, softWallDestroyed5, softWallDestroyed6,
             bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
-            playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c;
-    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move;
+            playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c,
+            ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c;
+    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -20,6 +21,8 @@ public class Assets {
         playerLeft = new BufferedImage[4];
         playerRight = new BufferedImage[4];
         ghost1move = new BufferedImage[4];
+        ghost2move = new BufferedImage[4];
+        ghost3move = new BufferedImage[4];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -50,6 +53,13 @@ public class Assets {
         ghost1a = noB.crop(0, 15 * height, width, height);
         ghost1b = noB.crop(width, 15 * height, width, height);
         ghost1c = noB.crop(2 * width, 15 * height, width, height);
+        ghost2a = noB.crop(0, 16 * height, width, height);
+        ghost2b = noB.crop(width, 16 * height, width, height);
+        ghost2c = noB.crop(2 * width, 16 * height, width, height);
+        ghost3a = noB.crop(0, 17 * height, width, height);
+        ghost3b = noB.crop(width, 17 * height, width, height);
+        ghost3c = noB.crop(2 * width, 17 * height, width, height);
+
 
 
         playerDown[0] = playerDown1;
@@ -76,6 +86,16 @@ public class Assets {
         ghost1move[1] = ghost1b;
         ghost1move[2] = ghost1c;
         ghost1move[3] = ghost1b;
+
+        ghost2move[0] = ghost2a;
+        ghost2move[1] = ghost2b;
+        ghost2move[2] = ghost2c;
+        ghost2move[3] = ghost2b;
+
+        ghost3move[0] = ghost3a;
+        ghost3move[1] = ghost3b;
+        ghost3move[2] = ghost3c;
+        ghost3move[3] = ghost3b;
     }
 
 }
