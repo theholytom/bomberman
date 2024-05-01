@@ -13,24 +13,25 @@ public class Assets {
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
+        SpriteSheet noB = new SpriteSheet(ImageLoader.loadImage("/textures/noBackground.png"));
 
         playerDown = new BufferedImage[4];
         playerUp = new BufferedImage[4];
         playerLeft = new BufferedImage[4];
         playerRight = new BufferedImage[4];
 
-        playerDefault = sheet.crop((4 * width), 0, width, height);
-        playerDown1 = sheet.crop(3 * width, 0, width, height);
-        playerDown3 = sheet.crop(5 * width, 0, width, height);
-        playerUp1 = sheet.crop(3 * width, height, width, height);
-        playerUp2 = sheet.crop(4 * width, height, width, height);
-        playerUp3 = sheet.crop(5 * width, height, width, height);
-        playerLeft1 = sheet.crop(0, 0, width, height);
-        playerLeft2 = sheet.crop(width, 0, width, height);
-        playerLeft3 = sheet.crop(2 * width, 0, width, height);
-        playerRight1 = sheet.crop(0, height, width, height);
-        playerRight2 = sheet.crop(width, height, width, height);
-        playerRight3 = sheet.crop(2 * width, height, width, height);
+        playerDefault = noB.crop((4 * width), 0, width, height);
+        playerDown1 = noB.crop(3 * width, 0, width, height);
+        playerDown3 = noB.crop(5 * width, 0, width, height);
+        playerUp1 = noB.crop(3 * width, height, width, height);
+        playerUp2 = noB.crop(4 * width, height, width, height);
+        playerUp3 = noB.crop(5 * width, height, width, height);
+        playerLeft1 = noB.crop(0, 0, width, height);
+        playerLeft2 = noB.crop(width, 0, width, height);
+        playerLeft3 = noB.crop(2 * width, 0, width, height);
+        playerRight1 = noB.crop(0, height, width, height);
+        playerRight2 = noB.crop(width, height, width, height);
+        playerRight3 = noB.crop(2 * width, height, width, height);
         hardWall = sheet.crop(3 * width, 3 * height, width, height);
         noWall = sheet.crop(0, 4 * height, width, height);
         softWall = sheet.crop(4 * width, 3 * height, width, height);

@@ -16,10 +16,10 @@ public class Player extends Creature {
     public Player(Controller controller, float x, float y) {
         super(controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
 
-//        this.bounds.x = 0;
-//        this.bounds.y = 0;
-//        this.bounds.width = 32;
-//        this.bounds.height = 32;
+        this.bounds.x = 8;
+        this.bounds.y = 4;
+        this.bounds.width = 16;
+        this.bounds.height = 24;
         animDown = new Animation(100, Assets.playerDown);
         animUp = new Animation(100, Assets.playerUp);
         animLeft = new Animation(100, Assets.playerLeft);

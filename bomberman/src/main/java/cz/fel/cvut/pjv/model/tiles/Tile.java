@@ -13,7 +13,7 @@ public class Tile {
     // CLASS
     protected BufferedImage texture;
     protected final int id;
-    public static final int TILE_WIDTH = 64, TILE_HEIGHT = 64;
+    public static final int TILE_WIDTH = 32, TILE_HEIGHT = 32;
 
     public Tile(BufferedImage texture, int id){
         this.texture = texture;

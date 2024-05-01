@@ -6,7 +6,7 @@ import cz.fel.cvut.pjv.view.GameView;
 public class Launcher {
 
     public static void main(String[] args) {
-        Game game = new Game("Bomberman", 800, 600);
+        Game game = new Game("Bomberman", 400, 400);
         game.start();
     }
 }

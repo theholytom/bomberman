@@ -7,9 +7,9 @@ import cz.fel.cvut.pjv.model.tiles.Tile;
 public abstract class Creature extends Entity{
 
     public static final int DEFAULT_HEALTH = 3;
-    public static final float DEFAULT_SPEED = 3.0f;
-    public static final int DEFAULT_CREATURE_WIDTH = 32;
-    public static final int DEFAULT_CREATURE_HEIGHT = 32;
+    public static final float DEFAULT_SPEED = 2.0f;
+    public static final int DEFAULT_CREATURE_WIDTH = 28;
+    public static final int DEFAULT_CREATURE_HEIGHT = 28;
 
     protected int health;
     protected float speed;
