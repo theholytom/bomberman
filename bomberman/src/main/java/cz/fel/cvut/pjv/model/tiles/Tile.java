@@ -9,6 +9,7 @@ public class Tile {
     public static Tile[] tiles = new Tile[256];
     public static Tile noWall = new NoWall(0);
     public static Tile hardWall = new HardWall(1);
+    public static Tile softWall = new SoftWall(2);
 
     // CLASS
     protected BufferedImage texture;
