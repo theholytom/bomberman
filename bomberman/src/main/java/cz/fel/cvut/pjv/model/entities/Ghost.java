@@ -4,6 +4,7 @@ import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.tiles.Bomb;
 import cz.fel.cvut.pjv.model.tiles.Tile;
+import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.*;
@@ -12,6 +13,7 @@ public class Ghost extends Creature {
 
     private boolean lookingForChangeOfDirection; //state
     private int bounceCounter = 0;
+    private Animation anim;
 
     public Ghost(Controller controller, float x, float y) {
         super( controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
@@ -23,10 +25,26 @@ public class Ghost extends Creature {
         lookingForChangeOfDirection = false;
         xMove = speed;
         yMove = 0;
+        anim = new Animation(200, Assets.ghost1move);
+    }
+
+    public Ghost(Controller controller, float x, float y, float xmove, float ymove) {
+        super(controller, x, y, DEFAULT_CREATURE_WIDTH, DEFAULT_CREATURE_HEIGHT);
+        this.setSpeed(1f);
+        bounds.x = 1;
+        bounds.y = 1;
+        bounds.width = 30;
+        bounds.height = 30;
+        lookingForChangeOfDirection = false;
+        xMove = xmove;
+        yMove = ymove;
+
+        anim = new Animation(300, Assets.ghost3move);
     }
 
     @Override
     public void tick() {
+        anim.tick();
         getMove();
     }
 
@@ -134,7 +152,7 @@ public class Ghost extends Creature {
 
     @Override
     public void render(Graphics g) {
-        g.drawImage(Assets.ghost1a, (int)(this.x - controller.getGameCamera().getxOffset()), (int)(this.y - controller.getGameCamera().getyOffset()), this.width, this.height, null);
+        g.drawImage(anim.getCurrentFrame(), (int)(this.x - controller.getGameCamera().getxOffset()), (int)(this.y - controller.getGameCamera().getyOffset()), this.width, this.height, null);
     }
 
     public void catchPlayer() {

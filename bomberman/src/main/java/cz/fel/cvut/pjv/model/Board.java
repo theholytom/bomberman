@@ -21,7 +21,8 @@ public class Board {
     public Board(Controller controller, String path) {
         this.controller = controller;
         entityManager = new EntityManager(controller, new Player(controller, 100, 100));
-        entityManager.addGhost(new Ghost(controller, 200, 200));
+        entityManager.addGhost(new Ghost(controller, 200, 100, - 2, 4));
+        entityManager.addGhost(new Ghost(controller, 400, 300, 4, -2));
 
         loadBoard(path);
 
