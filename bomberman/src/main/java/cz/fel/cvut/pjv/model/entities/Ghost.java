@@ -15,8 +15,19 @@ public class Ghost extends Creature {
     private int bounceCounter = 0;
     private Animation anim;
 
-    public Ghost(Controller controller, float x, float y) {
+    public Ghost(Controller controller, float x, float y, int id) {
         super( controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+
+        if (id == 1) {
+            anim = new Animation(300, Assets.ghost1move);
+            this.setSpeed(1f);
+        } else if (id == 2) {
+            anim = new Animation(90, Assets.ghost2move);
+            this.setSpeed(2f);
+        } else if (id == 3) {
+            anim = new Animation(250, Assets.ghost3move);
+            this.setSpeed(1.5f);
+        }
 
         this.bounds.x = 1;
         this.bounds.y = 1;
@@ -25,21 +36,6 @@ public class Ghost extends Creature {
         lookingForChangeOfDirection = false;
         xMove = speed;
         yMove = 0;
-        anim = new Animation(200, Assets.ghost1move);
-    }
-
-    public Ghost(Controller controller, float x, float y, float xmove, float ymove) {
-        super(controller, x, y, DEFAULT_CREATURE_WIDTH, DEFAULT_CREATURE_HEIGHT);
-        this.setSpeed(1f);
-        bounds.x = 1;
-        bounds.y = 1;
-        bounds.width = 30;
-        bounds.height = 30;
-        lookingForChangeOfDirection = false;
-        xMove = xmove;
-        yMove = ymove;
-
-        anim = new Animation(300, Assets.ghost3move);
     }
 
     @Override
