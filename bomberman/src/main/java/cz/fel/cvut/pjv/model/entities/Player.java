@@ -14,7 +14,7 @@ public class Player extends Creature {
     private Animation animDown, animUp, animLeft, animRight;
 
     public Player(Controller controller, float x, float y) {
-        super(controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+        super(controller, x, y, Creature.PLAYER_WIDTH, Creature.PLAYER_HEIGHT);
 
         this.bounds.x = 8;
         this.bounds.y = 4;

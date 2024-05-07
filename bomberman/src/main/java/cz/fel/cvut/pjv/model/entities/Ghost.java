@@ -1,8 +1,6 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
-import cz.fel.cvut.pjv.model.Game;
-import cz.fel.cvut.pjv.model.tiles.Bomb;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;

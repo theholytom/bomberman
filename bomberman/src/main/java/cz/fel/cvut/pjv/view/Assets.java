@@ -10,7 +10,7 @@ public class Assets {
             bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
             playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c,
             ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c;
-    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move;
+    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move, bombTicking;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -23,6 +23,7 @@ public class Assets {
         ghost1move = new BufferedImage[4];
         ghost2move = new BufferedImage[4];
         ghost3move = new BufferedImage[4];
+        bombTicking = new BufferedImage[4];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -96,6 +97,11 @@ public class Assets {
         ghost3move[1] = ghost3b;
         ghost3move[2] = ghost3c;
         ghost3move[3] = ghost3b;
+
+        bombTicking[0] = bombDefault;
+        bombTicking[1] = bombBigger;
+        bombTicking[2] = bombDefault;
+        bombTicking[3] = bombSmaller;
     }
 
 }

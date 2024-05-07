@@ -13,6 +13,7 @@ public class EntityManager {
 
     private ArrayList<Entity> AllGhosts;
     private ArrayList<Entity> AllExplosions;
+    private ArrayList<Entity> Bombs;
 
     public EntityManager(Controller controller, Player player) {
         this.controller = controller;

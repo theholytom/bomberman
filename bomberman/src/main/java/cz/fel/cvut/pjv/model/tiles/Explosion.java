@@ -1,5 +1,6 @@
 package cz.fel.cvut.pjv.model.tiles;
 
+import cz.fel.cvut.pjv.model.entities.Bomb;
 import cz.fel.cvut.pjv.model.entities.Entity;
 
 import java.util.List;

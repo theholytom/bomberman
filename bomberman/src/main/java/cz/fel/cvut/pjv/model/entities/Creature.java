@@ -8,8 +8,10 @@ public abstract class Creature extends Entity{
 
     public static final int DEFAULT_HEALTH = 3;
     public static final float DEFAULT_SPEED = 1.5f;
-    public static final int DEFAULT_CREATURE_WIDTH = 28;
-    public static final int DEFAULT_CREATURE_HEIGHT = 28;
+    public static final int DEFAULT_CREATURE_WIDTH = 32;
+    public static final int DEFAULT_CREATURE_HEIGHT = 32;
+    public static final int PLAYER_WIDTH = 28;
+    public static final int PLAYER_HEIGHT = 28;
 
     protected int health;
     protected float speed;
