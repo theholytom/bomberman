@@ -24,7 +24,7 @@ public class Player extends Creature {
     public Player(Controller controller, float x, float y) {
         super(controller, x, y, Creature.PLAYER_WIDTH, Creature.PLAYER_HEIGHT);
 
-        this.bounds.x = 8;
+        this.bounds.x = 6;
         this.bounds.y = 4;
         this.bounds.width = 16;
         this.bounds.height = 24;

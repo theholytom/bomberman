@@ -16,7 +16,12 @@ public class Bomb extends Entity {
         super(controller, x, y, width, height);
 
         ticking = new Animation(200, Assets.bombTicking);
-        // bounds?
+        // bounds
+        bounds.x = (int) x;
+        bounds.y = (int) y;
+        bounds.width = width;
+        bounds.height = height;
+
     }
 
 
@@ -34,18 +39,24 @@ public class Bomb extends Entity {
     }
 
     public void roundCoords(){
-        int roundX =(int) x % Tile.TILE_WIDTH;
-        if (roundX <= Tile.TILE_WIDTH / 2){
-            x -= roundX;
-        } else {
-            x += (Tile.TILE_WIDTH - roundX);
-        }
-        int roundY =(int) y % Tile.TILE_HEIGHT;
-        if (roundY <= Tile.TILE_HEIGHT / 2){
-            y -= roundY;
-        } else {
-            y += (Tile.TILE_HEIGHT - roundY);
-        }
+
+        int xDiff = Math.round(x / Tile.TILE_WIDTH);
+        x = xDiff * Tile.TILE_WIDTH;
+        int yDiff = Math.round(y / Tile.TILE_HEIGHT);
+        y = yDiff * Tile.TILE_HEIGHT;
+//        if (xDiff <= Tile.TILE_WIDTH / 2){
+//            x -= xDiff;
+//        } else {
+//            x += (Tile.TILE_WIDTH - xDiff);
+//        }
+//        int yDiff =(int) y % Tile.TILE_HEIGHT;
+//        if (yDiff <= Tile.TILE_HEIGHT / 2){
+//            y -= yDiff;
+//        } else {
+//            y += (Tile.TILE_HEIGHT - yDiff);
+//
+//        }
+        System.out.println(x + " " + y);
 
     }
 

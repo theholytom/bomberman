@@ -48,8 +48,8 @@ public abstract class Creature extends Entity{
             int tx = (int) (x + xMove + bounds.x) / Tile.TILE_WIDTH;
 
             // if there is no collision with a tile, move (checking both top and bottom ont the left of the entity)
-            if (!collisionWithTile(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
-                    !collisionWithTile(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
+            if (!isCollision(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
+                    !isCollision(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
                 x += xMove;
                 return true;
             } else { // if there is a collision with a tile, move to the edge of the tile
@@ -96,13 +96,12 @@ public abstract class Creature extends Entity{
     }
 
     protected boolean collisionWithBomb(int x, int y) {
-        boolean collision = controller.getBoard().getEntityManager().isBomb(x, y);
+        boolean collision = controller.getBoard().getEntityManager().isBomb(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
         return collision;
     }
 
     protected boolean isCollision(int x, int y) {
         if (collisionWithTile(x, y) || collisionWithBomb(x, y)) {
-            System.out.println("collision");
             return true;
         }
         return false;
