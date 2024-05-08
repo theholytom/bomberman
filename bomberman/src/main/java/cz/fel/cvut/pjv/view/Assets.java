@@ -48,7 +48,7 @@ public class Assets {
         softWallDestroyed6 = sheet.crop(10 * width, 3 * height, width, height);
         bombDefault = sheet.crop(width, height * 3, width, height);
         bombSmaller = sheet.crop(2 * width, height * 3, width, height);
-        bombBigger = sheet.crop(3 * width, height * 3, width, height);
+        bombBigger = sheet.crop(0, height * 3, width, height);
         gate = sheet.crop(width * 11, 3 * height, width, height);
         //add explosion, enemy, powerups
         ghost1a = noB.crop(0, 15 * height, width, height);

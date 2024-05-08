@@ -1,7 +1,6 @@
 package cz.fel.cvut.pjv;
 
 import cz.fel.cvut.pjv.model.Game;
-import cz.fel.cvut.pjv.view.GameView;
 
 public class Launcher {
 

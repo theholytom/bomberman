@@ -91,4 +91,8 @@ public class Board {
         // TODO - implement Board.openGate
         throw new UnsupportedOperationException();
     }
+
+    public EntityManager getEntityManager() {
+        return entityManager;
+    }
 }

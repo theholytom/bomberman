@@ -20,6 +20,7 @@ public class EntityManager {
         this.player = player;
         AllGhosts = new ArrayList<>();
         AllExplosions = new ArrayList<>();
+        Bombs = new ArrayList<>();
     }
 
     public void addGhost(Entity e) {
@@ -30,6 +31,10 @@ public class EntityManager {
         AllExplosions.add(e);
     }
 
+    public void addBomb(Entity e) {
+        Bombs.add(e);
+    }
+
     public void tick() {
         for (int i = 0; i < AllGhosts.size();) {
             Ghost e = (Ghost) AllGhosts.get(i);
@@ -38,6 +43,15 @@ public class EntityManager {
                 AllGhosts.remove(e);
             } else {
                 i++;
+            }
+        }
+        for (int j = 0; j < Bombs.size();) {
+            Bomb b = (Bomb) Bombs.get(j);
+            b.tick();
+            if (b.getTtl() <= 0) {
+                Bombs.remove(b);
+            } else {
+                j++;
             }
         }
 //        for (int i = 0; i < AllExplosions.size();) {
@@ -56,6 +70,11 @@ public class EntityManager {
         for (Entity entity : AllGhosts) {
             Ghost e = (Ghost) entity;
             e.render(g);
+        }
+
+        for (Entity bomb : Bombs) {
+            Bomb b = (Bomb) bomb;
+            b.render(g);
         }
 //        for (Entity entity : AllExplosions) { }
         player.render(g);
@@ -93,5 +112,22 @@ public class EntityManager {
 
     public void setAllExplosions(ArrayList<Entity> allExplosions) {
         AllExplosions = allExplosions;
+    }
+
+    public ArrayList<Entity> getBombs() {
+        return Bombs;
+    }
+
+    public boolean isBomb(int x, int y) {
+        for (Entity bomb : Bombs) {
+            if (bomb.getX() == x && bomb.getY() == y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setBombs(ArrayList<Entity> bombs) {
+        Bombs = bombs;
     }
 }

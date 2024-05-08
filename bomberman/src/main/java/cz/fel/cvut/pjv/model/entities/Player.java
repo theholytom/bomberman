@@ -1,7 +1,9 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.controller.input.KeyManager;
 import cz.fel.cvut.pjv.model.Game;
+import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
 
@@ -12,6 +14,12 @@ public class Player extends Creature {
 
     // Animations
     private Animation animDown, animUp, animLeft, animRight;
+
+    private int bombsAvailable = 8;
+    private boolean bombPlaced;
+    private int queue = 0;
+
+    EntityManager em;
 
     public Player(Controller controller, float x, float y) {
         super(controller, x, y, Creature.PLAYER_WIDTH, Creature.PLAYER_HEIGHT);
@@ -26,9 +34,14 @@ public class Player extends Creature {
         animRight = new Animation(100, Assets.playerRight);
     }
 
-    public void placeBomb() {
-        // TODO - implement Player.placeBomb
-        throw new UnsupportedOperationException();
+    private void placeBomb(){
+        em = controller.getBoard().getEntityManager();
+        if (em.getBombs().size() < bombsAvailable && queue > 0){
+            Bomb b = new Bomb(controller, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+            b.roundCoords();
+            em.addBomb(b);
+            queue--;
+        }
     }
 
     public void walkTheGate() {
@@ -70,6 +83,14 @@ public class Player extends Creature {
         if (controller.getKeyManager().right) {
             xMove = speed;
         }
+        if (controller.getKeyManager().bomb && bombsAvailable > 0 && !bombPlaced) {
+            queue++;
+            placeBomb();
+            bombPlaced = true;
+        }
+        if (!controller.getKeyManager().bomb) {
+            bombPlaced = false;
+        }
     }
 
     @Override
@@ -94,5 +115,13 @@ public class Player extends Creature {
         } else {
             return Assets.playerDefault;
         }
+    }
+
+    public int getBombsAvailable() {
+        return bombsAvailable;
+    }
+
+    public void setBombsAvailable(int bombsAvailable) {
+        this.bombsAvailable = bombsAvailable;
     }
 }
