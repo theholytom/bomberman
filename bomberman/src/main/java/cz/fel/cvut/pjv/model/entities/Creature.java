@@ -66,8 +66,8 @@ public abstract class Creature extends Entity{
             int ty = (int) (y + yMove + bounds.y) / Tile.TILE_HEIGHT;
 
             // if there is no collision with a tile, move (checking both left and right on the top of the entity)
-            if (!collisionWithTile((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
-                    !collisionWithTile((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
+            if (!isCollision((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
+                    !isCollision((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
                 y += yMove;
                 return true;
             } else { // if there is a collision with a tile, move to the edge of the tile
@@ -78,8 +78,8 @@ public abstract class Creature extends Entity{
             int ty = (int) (y + yMove + bounds.y + bounds.height) / Tile.TILE_HEIGHT;
 
             // if there is no collision with a tile, move (checking both left and right on the bottom of the entity)
-            if (!collisionWithTile((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
-                    !collisionWithTile((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
+            if (!isCollision((int) (x + bounds.x) / Tile.TILE_WIDTH, ty) &&
+                    !isCollision((int) (x + bounds.x + bounds.width) / Tile.TILE_WIDTH, ty)){
                 y += yMove;
                 return true;
             } else { // if there is a collision with a tile, move to the edge of the tile
