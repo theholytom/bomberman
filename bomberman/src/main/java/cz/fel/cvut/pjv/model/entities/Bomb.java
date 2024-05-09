@@ -16,12 +16,6 @@ public class Bomb extends Entity {
         super(controller, x, y, width, height);
 
         ticking = new Animation(200, Assets.bombTicking);
-        // bounds
-        bounds.x = (int) x;
-        bounds.y = (int) y;
-        bounds.width = width;
-        bounds.height = height;
-
     }
 
 
@@ -42,22 +36,19 @@ public class Bomb extends Entity {
 
         int xDiff = Math.round(x / Tile.TILE_WIDTH);
         x = xDiff * Tile.TILE_WIDTH;
+//        setX(xDiff * Tile.TILE_WIDTH);
         int yDiff = Math.round(y / Tile.TILE_HEIGHT);
         y = yDiff * Tile.TILE_HEIGHT;
-//        if (xDiff <= Tile.TILE_WIDTH / 2){
-//            x -= xDiff;
-//        } else {
-//            x += (Tile.TILE_WIDTH - xDiff);
-//        }
-//        int yDiff =(int) y % Tile.TILE_HEIGHT;
-//        if (yDiff <= Tile.TILE_HEIGHT / 2){
-//            y -= yDiff;
-//        } else {
-//            y += (Tile.TILE_HEIGHT - yDiff);
-//
-//        }
+//        setY(yDiff * Tile.TILE_HEIGHT);
         System.out.println(x + " " + y);
+        setBounds();
+    }
 
+    public void setBounds() {
+        bounds.x =(int) x;
+        bounds.y = (int) y;
+        bounds.width = width;
+        bounds.height = height;
     }
 
     public int getTtl() {
@@ -67,4 +58,6 @@ public class Bomb extends Entity {
     public boolean isWalkable() {
         return false;
     }
+
+
 }

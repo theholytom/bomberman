@@ -4,6 +4,8 @@ import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 
+import java.awt.*;
+
 public abstract class Creature extends Entity{
 
     public static final int DEFAULT_HEALTH = 3;
@@ -12,6 +14,7 @@ public abstract class Creature extends Entity{
     public static final int DEFAULT_CREATURE_HEIGHT = 32;
     public static final int PLAYER_WIDTH = 28;
     public static final int PLAYER_HEIGHT = 28;
+    private boolean ignoreBomb = false;
 
     protected int health;
     protected float speed;
@@ -31,29 +34,31 @@ public abstract class Creature extends Entity{
     }
 
     public boolean moveX(){
-        if (xMove > 0){ // Moving right
-            // tx = temporary x position of a tile
-            int tx = (int) (x + xMove + bounds.x + bounds.width) / Tile.TILE_WIDTH;
 
+        int rightEdge = (int) (x + xMove + bounds.x + bounds.width) / Tile.TILE_WIDTH;
+        int leftEdge = (int) (x + xMove + bounds.x) / Tile.TILE_WIDTH;
+        int upperCorner = (int) (y + bounds.y) / Tile.TILE_HEIGHT;
+        int bottomCorner = (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT;
+
+        if (xMove > 0){ // Moving right
             // if there is no collision with a tile, move (checking both top and bottom ont the right of the entity)
-            if (!isCollision(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
-                    !isCollision(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
+            if (!isCollision(rightEdge, upperCorner) &&
+                    !isCollision(rightEdge, bottomCorner)){
                 x += xMove;
                 return true;
             } else { // if there is a collision with a tile, move to the edge of the tile
-                x = tx * Tile.TILE_WIDTH - bounds.x - bounds.width - 1;
+                x = rightEdge * Tile.TILE_WIDTH - bounds.x - bounds.width - 1;
                 return false;
             }
         } else if (xMove < 0){ // Moving left
-            int tx = (int) (x + xMove + bounds.x) / Tile.TILE_WIDTH;
 
             // if there is no collision with a tile, move (checking both top and bottom ont the left of the entity)
-            if (!isCollision(tx, (int) (y + bounds.y) / Tile.TILE_HEIGHT) &&
-                    !isCollision(tx, (int) (y + bounds.y + bounds.height) / Tile.TILE_HEIGHT)){
+            if (!isCollision(leftEdge, upperCorner) &&
+                    !isCollision(leftEdge, bottomCorner)){
                 x += xMove;
                 return true;
             } else { // if there is a collision with a tile, move to the edge of the tile
-                x = tx * Tile.TILE_WIDTH + Tile.TILE_WIDTH - bounds.x;
+                x = leftEdge * Tile.TILE_WIDTH + Tile.TILE_WIDTH - bounds.x;
                 return false;
             }
         }
@@ -96,8 +101,34 @@ public abstract class Creature extends Entity{
     }
 
     protected boolean collisionWithBomb(int x, int y) {
-        boolean collision = controller.getBoard().getEntityManager().isBomb(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
+        boolean collision = false;
+        Bomb lastPlaced = controller.getBoard().getEntityManager().getPlayer().getLastPlacedBomb();
+        if (lastPlaced != null) {
+            standingOnPlacedBomb(lastPlaced);
+        }
+        if (!ignoreBomb) {
+            collision = controller.getBoard().getEntityManager().isBomb(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
+        }
         return collision;
+    }
+
+//    protected boolean collisionWithPlacedBomb(Player player, Bomb bomb) {
+//        if () {
+//            System.out.println("intersects");
+//            return true;
+//        }
+//        return false;
+//    }
+
+    public void standingOnPlacedBomb(Bomb bomb) {
+        Player player = controller.getBoard().getEntityManager().getPlayer();
+        player.updateRect();
+        boolean condition = player.getPlayerRec().intersects(bomb.bounds);
+        if (condition && bomb == player.getLastPlacedBomb()) {
+            setIgnoreBomb(true);
+        } else {
+            setIgnoreBomb(false);
+        }
     }
 
     protected boolean isCollision(int x, int y) {
@@ -139,5 +170,9 @@ public abstract class Creature extends Entity{
 
     public void setyMove(float yMove) {
         this.yMove = yMove;
+    }
+
+    public void setIgnoreBomb(boolean ignoreBomb) {
+        this.ignoreBomb = ignoreBomb;
     }
 }

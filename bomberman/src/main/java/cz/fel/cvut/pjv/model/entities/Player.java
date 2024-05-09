@@ -18,6 +18,8 @@ public class Player extends Creature {
     private int bombsAvailable = 8;
     private boolean bombPlaced;
     private int queue = 0;
+    private Bomb lastPlacedBomb;
+    private Rectangle playerRec;
 
     EntityManager em;
 
@@ -28,6 +30,7 @@ public class Player extends Creature {
         this.bounds.y = 4;
         this.bounds.width = 16;
         this.bounds.height = 24;
+        createRect(this);
         animDown = new Animation(100, Assets.playerDown);
         animUp = new Animation(100, Assets.playerUp);
         animLeft = new Animation(100, Assets.playerLeft);
@@ -41,7 +44,18 @@ public class Player extends Creature {
             b.roundCoords();
             em.addBomb(b);
             queue--;
+            lastPlacedBomb = b;
+            standingOnPlacedBomb(b);
         }
+    }
+
+    public void createRect(Player player) {
+        playerRec = new Rectangle(player.bounds.x, player.bounds.y, player.bounds.width, player.bounds.height);
+    }
+
+    public void updateRect() {
+        playerRec.x =(int) x + bounds.x;
+        playerRec.y =(int) y + bounds.y;
     }
 
     public void walkTheGate() {
@@ -123,5 +137,13 @@ public class Player extends Creature {
 
     public void setBombsAvailable(int bombsAvailable) {
         this.bombsAvailable = bombsAvailable;
+    }
+
+    public Bomb getLastPlacedBomb() {
+        return lastPlacedBomb;
+    }
+
+    public Rectangle getPlayerRec() {
+        return playerRec;
     }
 }
