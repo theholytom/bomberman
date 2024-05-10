@@ -62,7 +62,6 @@ public class Assets {
         bombSmaller = sheet.crop(2 * width, height * 3, width, height);
         bombBigger = sheet.crop(0, height * 3, width, height);
         gate = sheet.crop(width * 11, 3 * height, width, height);
-        //add explosion, enemy, powerups
         ghost1a = noB.crop(0, 15 * height, width, height);
         ghost1b = noB.crop(width, 15 * height, width, height);
         ghost1c = noB.crop(2 * width, 15 * height, width, height);
@@ -100,6 +99,7 @@ public class Assets {
         exploRight2 = sheet.crop(4 * width, 11 * height, width, height);
         exploRight3 = sheet.crop(9 * width, 11 * height, width, height);
         exploRight4 = sheet.crop(4 * width, 6 * height, width, height);
+        // add power ups
 
 
         playerDown[0] = playerDown1;

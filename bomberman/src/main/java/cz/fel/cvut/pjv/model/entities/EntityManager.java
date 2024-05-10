@@ -50,7 +50,9 @@ public class EntityManager {
             b.tick();
             if (b.getTtl() <= 0) {
                 Bombs.remove(b);
+                System.out.println(Bombs.size());
             } else {
+                b.decreaseTtl();
                 j++;
             }
         }

@@ -9,7 +9,7 @@ import java.awt.*;
 
 public class Bomb extends Entity {
 
-    int ttl = 180;
+    int ttl = 250;
     private Animation ticking;
 
     public Bomb (Controller controller, float x, float y, int width, int height) {
@@ -53,6 +53,10 @@ public class Bomb extends Entity {
 
     public int getTtl() {
         return ttl;
+    }
+
+    public void decreaseTtl() {
+        ttl--;
     }
 
     public boolean isWalkable() {
