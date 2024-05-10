@@ -103,22 +103,18 @@ public abstract class Creature extends Entity{
     protected boolean collisionWithBomb(int x, int y) {
         boolean collision = false;
         Bomb lastPlaced = controller.getBoard().getEntityManager().getPlayer().getLastPlacedBomb();
-        if (lastPlaced != null) {
-            standingOnPlacedBomb(lastPlaced);
-        }
-        if (!ignoreBomb) {
+        if (this instanceof Player) {
+            if (lastPlaced != null) {
+                standingOnPlacedBomb(lastPlaced);
+            }
+            if (!ignoreBomb) {
+                collision = controller.getBoard().getEntityManager().isBomb(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
+            }
+        } else {
             collision = controller.getBoard().getEntityManager().isBomb(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT);
         }
         return collision;
     }
-
-//    protected boolean collisionWithPlacedBomb(Player player, Bomb bomb) {
-//        if () {
-//            System.out.println("intersects");
-//            return true;
-//        }
-//        return false;
-//    }
 
     public void standingOnPlacedBomb(Bomb bomb) {
         Player player = controller.getBoard().getEntityManager().getPlayer();

@@ -9,8 +9,12 @@ public class Assets {
             softWallDestroyed2, softWallDestroyed3, softWallDestroyed4, softWallDestroyed5, softWallDestroyed6,
             bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
             playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c,
-            ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c;
-    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move, bombTicking;
+            ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c, explosionVert1, explosionVert2, explosionVert3, explosionVert4,
+            explosionHor1, explosionHor2, explosionHor3, explosionHor4, explosionCenter1, explosionCenter2, explosionCenter3,
+            explosionCenter4, exploTop1, exploTop2, exploTop3, exploTop4, exploBot1, exploBot2, exploBot3, exploBot4, exploLeft1,
+            exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4;
+    public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move,
+            bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft, exploRight;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -24,6 +28,14 @@ public class Assets {
         ghost2move = new BufferedImage[4];
         ghost3move = new BufferedImage[4];
         bombTicking = new BufferedImage[4];
+        wallBreaking = new BufferedImage[6];
+        explosionCenter = new BufferedImage[6];
+        explosionHor = new BufferedImage[6];
+        explosionVert = new BufferedImage[6];
+        exploBot = new BufferedImage[6];
+        exploTop = new BufferedImage[6];
+        exploLeft = new BufferedImage[6];
+        exploRight = new BufferedImage[6];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -60,7 +72,34 @@ public class Assets {
         ghost3a = noB.crop(0, 17 * height, width, height);
         ghost3b = noB.crop(width, 17 * height, width, height);
         ghost3c = noB.crop(2 * width, 17 * height, width, height);
-
+        explosionCenter1 = sheet.crop(7 * width, 6 * height, width, height);
+        explosionCenter2 = sheet.crop(2 * width, 11 * height, width, height);
+        explosionCenter3 = sheet.crop(7 * width, 11 * height, width, height);
+        explosionCenter4 = sheet.crop(2 * width,6 * height, width, height);
+        explosionHor1 = sheet.crop(8 * width, 6 * height, width, height);
+        explosionHor2 = sheet.crop(3 * width, 11 * height, width, height);
+        explosionHor3 = sheet.crop(8 * width, 11 * height, width, height);
+        explosionHor4 = sheet.crop(3 * width,6 * height, width, height);
+        explosionVert1 = sheet.crop(7 * width, 5 * height , width, height);
+        explosionVert2 = sheet.crop(2 * width, 10 * height , width, height);
+        explosionVert3 = sheet.crop(7 * width, 10 * height , width, height);
+        explosionVert4 = sheet.crop(2 * width,6 * height , width, height);
+        exploBot1 = sheet.crop(7 * width, 8 * height, width, height);
+        exploBot2 = sheet.crop(2 * width, 13 * height, width, height);
+        exploBot3 = sheet.crop(7 * width, 13 * height, width, height);
+        exploBot4 = sheet.crop(2 * width,8 * height, width, height);
+        exploTop1 = sheet.crop(7 * width, 4 * height, width, height);
+        exploTop2 = sheet.crop(2 * width, 9 * height, width, height);
+        exploTop3 = sheet.crop(7 * width, 9 * height, width, height);
+        exploTop4 = sheet.crop(2 * width,4 * height, width, height);
+        exploLeft1 = sheet.crop(5 * width, 6 * height, width, height);
+        exploLeft2 = sheet.crop(0, 11 * height, width, height);
+        exploLeft3 = sheet.crop(5 * width, 11 * height, width, height);
+        exploLeft4 = sheet.crop(0, 6 * height, width, height);
+        exploRight1 = sheet.crop(9 * width, 6 * height, width, height);
+        exploRight2 = sheet.crop(4 * width, 11 * height, width, height);
+        exploRight3 = sheet.crop(9 * width, 11 * height, width, height);
+        exploRight4 = sheet.crop(4 * width, 6 * height, width, height);
 
 
         playerDown[0] = playerDown1;
@@ -102,6 +141,61 @@ public class Assets {
         bombTicking[1] = bombBigger;
         bombTicking[2] = bombDefault;
         bombTicking[3] = bombSmaller;
-    }
 
+        wallBreaking[0] = softWallDestroyed1;
+        wallBreaking[1] = softWallDestroyed2;
+        wallBreaking[2] = softWallDestroyed3;
+        wallBreaking[3] = softWallDestroyed4;
+        wallBreaking[4] = softWallDestroyed5;
+        wallBreaking[5] = softWallDestroyed6;
+
+        explosionCenter[0] = explosionCenter1;
+        explosionCenter[1] = explosionCenter2;
+        explosionCenter[2] = explosionCenter3;
+        explosionCenter[3] = explosionCenter2;
+        explosionCenter[4] = explosionCenter1;
+        explosionCenter[5] = explosionCenter4;
+
+        explosionVert[0] = explosionVert1;
+        explosionVert[1] = explosionVert2;
+        explosionVert[2] = explosionVert3;
+        explosionVert[3] = explosionVert2;
+        explosionVert[4] = explosionVert1;
+        explosionVert[5] = explosionVert4;
+
+        explosionHor[0] = explosionHor1;
+        explosionHor[1] = explosionHor2;
+        explosionHor[2] = explosionHor3;
+        explosionHor[3] = explosionHor2;
+        explosionHor[4] = explosionHor1;
+        explosionHor[5] = explosionHor4;
+
+        exploTop[0] = exploTop1;
+        exploTop[1] = exploTop2;
+        exploTop[2] = exploTop3;
+        exploTop[3] = exploTop2;
+        exploTop[4] = exploTop1;
+        exploTop[5] = exploTop4;
+
+        exploBot[0] = exploBot1;
+        exploBot[1] = exploBot2;
+        exploBot[2] = exploBot3;
+        exploBot[3] = exploBot2;
+        exploBot[4] = exploBot1;
+        exploBot[5] = exploBot4;
+
+        exploLeft[0] = exploLeft1;
+        exploLeft[1] = exploLeft2;
+        exploLeft[2] = exploLeft3;
+        exploLeft[3] = exploLeft2;
+        exploLeft[4] = exploLeft1;
+        exploLeft[5] = exploLeft4;
+
+        exploRight[0] = exploRight1;
+        exploRight[1] = exploRight2;
+        exploRight[2] = exploRight3;
+        exploRight[3] = exploRight2;
+        exploRight[4] = exploRight1;
+        exploRight[5] = exploRight4;
+    }
 }
