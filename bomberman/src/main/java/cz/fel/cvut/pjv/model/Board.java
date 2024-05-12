@@ -63,6 +63,12 @@ public class Board {
         return tile;
     }
 
+    public void setTile(int x, int y, int id) {
+        if ( x > 0 || y > 0 || x < width || y < height ){
+            tiles[x][y] = id;
+        }
+    }
+
     public void loadBoard(String path) {
         String file = Utilities.loadFileAsString(path);
         String[] tokens = file.split("\\s+");

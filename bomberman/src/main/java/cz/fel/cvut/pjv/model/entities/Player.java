@@ -20,6 +20,7 @@ public class Player extends Creature {
     private int queue = 0;
     private Bomb lastPlacedBomb;
     private Rectangle playerRec;
+    private int bombStrength = 3;
 
     EntityManager em;
 
@@ -145,5 +146,13 @@ public class Player extends Creature {
 
     public Rectangle getPlayerRec() {
         return playerRec;
+    }
+
+    public int getBombStrength() {
+        return bombStrength;
+    }
+
+    public void setBombStrength(int bombStrength) {
+        this.bombStrength = bombStrength;
     }
 }

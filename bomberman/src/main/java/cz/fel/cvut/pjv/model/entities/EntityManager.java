@@ -1,7 +1,6 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
-import cz.fel.cvut.pjv.model.tiles.Explosion;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -50,27 +49,27 @@ public class EntityManager {
             b.tick();
             if (b.getTtl() <= 0) {
                 Bombs.remove(b);
-                System.out.println(Bombs.size());
+                b.explode();
             } else {
                 b.decreaseTtl();
                 j++;
             }
         }
-//        for (int i = 0; i < AllExplosions.size();) {
-//            Explosion e = (Explosion) AllExplosions.get(i);
-//            e.tick();
-//            if (e.getLifeSpan() <= 0) {
-//                AllExplosions.remove(e);
-//            } else {
-//                i++;
-//            }
-//        }
+        for (int i = 0; i < AllExplosions.size();) {
+            Explosion e = (Explosion) AllExplosions.get(i);
+            e.tick();
+            if (e.getDuration() <= 0) { //porad chybi odecitani duration
+                AllExplosions.remove(e);
+            } else {
+                i++;
+            }
+        }
         player.tick();
     }
 
     public void render(Graphics g) {
-        for (Entity entity : AllGhosts) {
-            Ghost e = (Ghost) entity;
+        for (Entity ghost : AllGhosts) {
+            Ghost e = (Ghost) ghost;
             e.render(g);
         }
 
@@ -78,7 +77,10 @@ public class EntityManager {
             Bomb b = (Bomb) bomb;
             b.render(g);
         }
-//        for (Entity entity : AllExplosions) { }
+        for (Entity entity : AllExplosions) { // rendering not ready
+            Explosion explosion = (Explosion) entity;
+            explosion.render(g);
+        }
         player.render(g);
     }
 

@@ -82,7 +82,7 @@ public class Assets {
         explosionVert1 = sheet.crop(7 * width, 5 * height , width, height);
         explosionVert2 = sheet.crop(2 * width, 10 * height , width, height);
         explosionVert3 = sheet.crop(7 * width, 10 * height , width, height);
-        explosionVert4 = sheet.crop(2 * width,6 * height , width, height);
+        explosionVert4 = sheet.crop(2 * width,5 * height , width, height);
         exploBot1 = sheet.crop(7 * width, 8 * height, width, height);
         exploBot2 = sheet.crop(2 * width, 13 * height, width, height);
         exploBot3 = sheet.crop(7 * width, 13 * height, width, height);

@@ -9,7 +9,7 @@ import java.awt.*;
 
 public class Bomb extends Entity {
 
-    int ttl = 250;
+    private int ttl = 250;
     private Animation ticking;
 
     public Bomb (Controller controller, float x, float y, int width, int height) {
@@ -59,9 +59,143 @@ public class Bomb extends Entity {
         ttl--;
     }
 
-    public boolean isWalkable() {
-        return false;
+    public void explode(){
+        controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionCenter, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+        int bombStrength = controller.getBoard().getEntityManager().getPlayer().getBombStrength();
+        //LEFT - EXPLOSION
+        //look as far as the bomb should explode
+        // -> stop at first wall
+        // -> if wall id == 2 -> destroy wall
+        // -> if wall id == 1 -> take step back (unbreakable wall)
+        leftExplode(bombStrength);
+        //RIGHT - EXPLOSION
+        rightExplode(bombStrength);
+        //UP - EXPLOSION
+        upExplode(bombStrength);
+        //DOWN - EXPLOSION
+        downExplode(bombStrength);
     }
 
+    private void leftExplode(int bombStrength){
+        int step = 0;
+        boolean breakWall = false;
+        while(bombStrength > 0){
+            step++;
+            int tileID = controller.getBoard().getTile((int)x / Tile.TILE_WIDTH - step, (int)y / Tile.TILE_HEIGHT).getId();
+            if (tileID == 0){ //tile is grass
+                bombStrength--;
+            } else if (tileID == 1){ //tile is HardWall
+                step--;
+                break;
+            } else if (tileID == 2){ //tile is SoftWall
+                //destroy wall - set it to grass or SpecialTile
+                destroyWall((int) x / Tile.TILE_WIDTH - step, (int) y / Tile.TILE_HEIGHT);
+                breakWall = true;
+                break;
+            }
+        }
+        //end of left explosion placed on step coords
+        placeExplosionEntities(x  - (step * Tile.TILE_WIDTH), y, "left", step, breakWall);
+    }
 
+    private void rightExplode(int bombStrength){
+        int step = 0;
+        boolean breakWall = false;
+        while(bombStrength > 0){
+            step++;
+            int tileID = controller.getBoard().getTile((int)x / Tile.TILE_WIDTH + step, (int)y / Tile.TILE_HEIGHT).getId();
+            if (tileID == 0){ //tile is grass
+                bombStrength--;
+            } else if (tileID == 1){ //tile is HardWall
+                step--;
+                break;
+            } else if (tileID == 2){ //tile is SoftWall
+                //destroy wall - set it to grass or SpecialTile
+                destroyWall((int) x / Tile.TILE_WIDTH + step, (int) y / Tile.TILE_HEIGHT);
+                breakWall = true;
+                break;
+            }
+        }
+        //end of left explosion placed on step coords
+        placeExplosionEntities(x + (step  * Tile.TILE_WIDTH), y, "right", step, breakWall);
+    }
+
+    private void upExplode(int bombStrength){
+        int step = 0;
+        boolean breakWall = false;
+        while(bombStrength > 0){
+            step++;
+            int tileID = controller.getBoard().getTile((int)x / Tile.TILE_WIDTH, (int)y / Tile.TILE_HEIGHT - step).getId();
+            if (tileID == 0){ //tile is grass
+                bombStrength--;
+            } else if (tileID == 1){ //tile is HardWall
+                step--;
+                break;
+            } else if (tileID == 2){ //tile is SoftWall
+                //destroy wall - set it to grass or SpecialTile
+                destroyWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT - step);
+                breakWall = true;
+                break;
+            }
+        }
+        //end of left explosion placed on step coords
+        placeExplosionEntities(x, y - (step * Tile.TILE_WIDTH), "up", step, breakWall);
+    }
+
+    private void downExplode(int bombStrength){
+        int step = 0;
+        boolean breakWall = false;
+        while(bombStrength > 0){
+            step++;
+            int tileID = controller.getBoard().getTile((int)x / Tile.TILE_WIDTH, (int)y / Tile.TILE_HEIGHT + step).getId();
+            if (tileID == 0){ //tile is grass
+                bombStrength--;
+            } else if (tileID == 1){ //tile is HardWall
+                step--;
+                break;
+            } else if (tileID == 2){ //tile is SoftWall
+                //destroy wall - set it to grass or SpecialTile
+                destroyWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT + step);
+                breakWall = true;
+                break;
+            }
+        }
+        //end of left explosion placed on step coords
+        placeExplosionEntities(x, y + (step * Tile.TILE_WIDTH), "down", step, breakWall);
+    }
+
+    private void placeExplosionEntities(float currX, float currY, String direction, int step, boolean wallBreaked){
+        if (step > 0){
+            for(int i = 1; i < step; i++){
+                switch (direction) {
+                    case "left" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionHor, currX + i * Tile.TILE_WIDTH, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "right" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionHor, currX - i * Tile.TILE_WIDTH, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "up" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionVert, currX, currY + i * Tile.TILE_WIDTH, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "down" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionVert, currX, currY - i * Tile.TILE_WIDTH, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                }
+            }
+            if (wallBreaked) {
+                controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.wallBreaking, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT, true));
+            } else {
+                switch (direction) {
+                    case "left" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploLeft, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "right" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploRight, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "up" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploTop, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                    case "down" ->
+                            controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploBot, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
+                }
+            }
+        }
+    }
+
+    private void destroyWall(int currX, int currY){
+        controller.getBoard().setTile(currX, currY, 0);
+    }
 }
