@@ -1,8 +1,6 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
-import cz.fel.cvut.pjv.controller.input.KeyManager;
-import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
@@ -17,6 +15,7 @@ public class Player extends Creature {
 
     private int bombsAvailable = 8;
     private boolean bombPlaced;
+    private boolean pPressedOnce = false;
     private int queue = 0;
     private Bomb lastPlacedBomb;
     private Rectangle playerRec;
@@ -105,6 +104,17 @@ public class Player extends Creature {
         }
         if (!controller.getKeyManager().bomb) {
             bombPlaced = false;
+        }
+        if (!controller.getKeyManager().pause) {
+            pPressedOnce = false;
+        }
+        if (controller.getKeyManager().pause && !controller.getGame().isPause() && !pPressedOnce) {
+            controller.getGame().setPause(true);
+            pPressedOnce = true;
+        }
+        if (controller.getKeyManager().pause && controller.getGame().isPause() && !pPressedOnce) {
+            controller.getGame().setPause(false);
+            pPressedOnce = true;
         }
     }
 

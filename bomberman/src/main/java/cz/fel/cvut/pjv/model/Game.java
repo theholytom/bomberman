@@ -2,6 +2,8 @@ package cz.fel.cvut.pjv.model;
 
 import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.controller.input.KeyManager;
+import cz.fel.cvut.pjv.model.entities.Entity;
+import cz.fel.cvut.pjv.model.entities.Ghost;
 import cz.fel.cvut.pjv.view.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
@@ -13,6 +15,8 @@ public class Game implements Runnable{
     public String title;
     private Thread thread;
     private boolean running = false;
+    private boolean pause;
+    private double delta;
 
     private BufferStrategy bs;
     private Graphics g;
@@ -77,18 +81,30 @@ public class Game implements Runnable{
 
         int fps = 60;
         double timePerTick = 1000000000 / fps;
-        double delta = 0;
+        delta = 0;
         long now;
         long lastTime = System.nanoTime();
         long timer = 0;
         int ticks = 0;
 
         while (running) {
+            while (pause) {
+                // Do nothing, just wait until pause becomes false
+                try {
+                    lastTime = System.nanoTime();
+                    Thread.sleep(100);
+                    keyManager.tick();
+                    controller.getBoard().getEntityManager().getPlayer().getInput();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    System.out.println("Thread was interrupted");
+                }
+            }
             now = System.nanoTime();
             delta += (now - lastTime) / timePerTick;
             timer += now - lastTime;
             lastTime = now;
-            if (delta >= 1) {
+            if (delta >= 1 && !pause) {
                 tick();
                 render();
                 ticks++;
@@ -141,11 +157,15 @@ public class Game implements Runnable{
         }
     }
 
-    public Graphics getG() {
-        return g;
+    public void setPause(boolean pause) {
+        if (!this.pause && pause) {
+            delta = 0; // Reset delta when unpausing the game
+        }
+        this.pause = pause;
+        System.out.println("setting pause to " + pause);
     }
 
-    public GameView getGameView() {
-        return gameView;
+    public boolean isPause() {
+        return pause;
     }
 }
