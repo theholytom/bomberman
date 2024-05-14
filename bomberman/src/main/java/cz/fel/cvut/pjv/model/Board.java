@@ -93,11 +93,6 @@ public class Board {
         return height;
     }
 
-    public void openGate() {
-        // TODO - implement Board.openGate
-        throw new UnsupportedOperationException();
-    }
-
     public EntityManager getEntityManager() {
         return entityManager;
     }

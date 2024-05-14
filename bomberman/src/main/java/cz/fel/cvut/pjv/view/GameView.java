@@ -22,7 +22,7 @@ public class GameView {
         frame = new JFrame(title);
         frame.setSize(width, height);
         // terminate the program when the window is closed
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         // resist resizing
         frame.setResizable(false);
         // center the window

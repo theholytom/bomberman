@@ -2,15 +2,9 @@ package cz.fel.cvut.pjv.model;
 
 import cz.fel.cvut.pjv.controller.Controller;
 import cz.fel.cvut.pjv.controller.input.KeyManager;
-import cz.fel.cvut.pjv.model.states.GameState;
-import cz.fel.cvut.pjv.model.states.MenuState;
-import cz.fel.cvut.pjv.model.states.SettingState;
-import cz.fel.cvut.pjv.model.states.State;
 import cz.fel.cvut.pjv.view.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
-import java.util.logging.ConsoleHandler;
-import java.util.logging.Handler;
 
 public class Game implements Runnable{
 
@@ -23,16 +17,13 @@ public class Game implements Runnable{
     private BufferStrategy bs;
     private Graphics g;
 
+    private Board board;
+
     //input
     private KeyManager keyManager;
 
     // camera
     private GameCamera gameCamera;
-
-    // STATES
-    private State gameState;
-    private State menuState;
-    private State settingsState;
 
     // CONTROLLER
     private Controller controller;
@@ -53,17 +44,13 @@ public class Game implements Runnable{
         controller = new Controller(this);
         gameCamera = new GameCamera(controller, 0, 0);
 
-        gameState = new GameState(controller);
-        menuState = new MenuState(controller);
-        settingsState = new SettingState(controller);
-        State.setState(gameState);
+        board = new Board(controller, "src/main/resources/boards/board1.txt");
+        controller.setBoard(board);
     }
 
     private void tick() {
         keyManager.tick();
-        if (State.getState() != null) {
-            State.getState().tick();
-        }
+        board.tick();
     }
 
     private void render() {
@@ -76,10 +63,8 @@ public class Game implements Runnable{
         // clear screen
         g.clearRect(0, 0, width, height);
 
-        // draw here
-        if (State.getState() != null) {
-            State.getState().render(g);
-        }
+        board.render(g);
+
         // end drawing
         bs.show();
         g.dispose();
@@ -156,25 +141,11 @@ public class Game implements Runnable{
         }
     }
 
-
-    public void startGame() {
-        //TODO
+    public Graphics getG() {
+        return g;
     }
 
-    public void pauseGame() {
-        //TODO
-    }
-
-    public void endGame() {
-        //TODO
-    }
-
-    public void saveGame() {
-        //TODO
-    }
-
-    public void endLevel() {
-        // TODO - implement Gate.endLevel
-        throw new UnsupportedOperationException();
+    public GameView getGameView() {
+        return gameView;
     }
 }

@@ -95,7 +95,7 @@ public class Bomb extends Entity {
             }
         }
         //end of left explosion placed on step coords
-        placeExplosionEntities(x  - (step * Tile.TILE_WIDTH), y, "left", step, breakWall);
+        placeExplosionEntities(x  - (step * Tile.TILE_WIDTH), y, Direction.LEFT, step, breakWall);
     }
 
     private void rightExplode(int bombStrength){
@@ -117,7 +117,7 @@ public class Bomb extends Entity {
             }
         }
         //end of left explosion placed on step coords
-        placeExplosionEntities(x + (step  * Tile.TILE_WIDTH), y, "right", step, breakWall);
+        placeExplosionEntities(x + (step  * Tile.TILE_WIDTH), y, Direction.RIGHT, step, breakWall);
     }
 
     private void upExplode(int bombStrength){
@@ -139,7 +139,7 @@ public class Bomb extends Entity {
             }
         }
         //end of left explosion placed on step coords
-        placeExplosionEntities(x, y - (step * Tile.TILE_WIDTH), "up", step, breakWall);
+        placeExplosionEntities(x, y - (step * Tile.TILE_WIDTH), Direction.UP, step, breakWall);
     }
 
     private void downExplode(int bombStrength){
@@ -161,20 +161,20 @@ public class Bomb extends Entity {
             }
         }
         //end of left explosion placed on step coords
-        placeExplosionEntities(x, y + (step * Tile.TILE_WIDTH), "down", step, breakWall);
+        placeExplosionEntities(x, y + (step * Tile.TILE_WIDTH), Direction.DOWN, step, breakWall);
     }
 
-    private void placeExplosionEntities(float currX, float currY, String direction, int step, boolean wallBreaked){
+    private void placeExplosionEntities(float currX, float currY, Direction direction, int step, boolean wallBreaked){
         if (step > 0){
             for(int i = 1; i < step; i++){
                 switch (direction) {
-                    case "left" ->
+                    case LEFT ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionHor, currX + i * Tile.TILE_WIDTH, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "right" ->
+                    case RIGHT ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionHor, currX - i * Tile.TILE_WIDTH, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "up" ->
+                    case UP ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionVert, currX, currY + i * Tile.TILE_WIDTH, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "down" ->
+                    case DOWN ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.explosionVert, currX, currY - i * Tile.TILE_WIDTH, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
                 }
             }
@@ -182,13 +182,13 @@ public class Bomb extends Entity {
                 controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.wallBreaking, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT, true));
             } else {
                 switch (direction) {
-                    case "left" ->
+                    case LEFT ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploLeft, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "right" ->
+                    case RIGHT ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploRight, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "up" ->
+                    case UP ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploTop, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
-                    case "down" ->
+                    case DOWN ->
                             controller.getBoard().getEntityManager().addExplosion(new Explosion(controller, Assets.exploBot, currX, currY, Tile.TILE_WIDTH, Tile.TILE_HEIGHT));
                 }
             }

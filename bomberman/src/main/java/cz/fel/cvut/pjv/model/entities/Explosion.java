@@ -8,7 +8,7 @@ import java.awt.image.BufferedImage;
 
 public class Explosion extends Entity {
 
-    private int duration = 60;
+    private int duration = 30;
     private Animation explosion;
     private boolean breakWall;
 
@@ -35,7 +35,7 @@ public class Explosion extends Entity {
     @Override
     public void tick() {
         duration--;
-        if (duration % 10 == 0 && duration != 0){
+        if (duration % 5 == 0 && duration != 0){
             explosion.tick();
         }
     }
