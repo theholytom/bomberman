@@ -19,13 +19,14 @@ public class MainMenu {
     private JPanel editor, settings, goBack, play;
     private JPanel loader, home, linkArea, start;
 
-    final static String MAINMENU = "Menu";
-    final static String INSTRUCTIONS = "Info";
+    final static String MAINMENU = "menu";
+    final static String INSTRUCTIONS = "info";
     final static String EDITOR = "editor";
+    final static String LOADER = "loader";
 
     // components
     private JButton startGameButton, instructionsButton, settingsButton, loadMapButton, exitButton, returnFromInfo,
-                    returnFromEditor, playButton;
+                    returnFromEditor, playButton, returnFromLoader, loadButton;
 
     public MainMenu(String title, int width, int height) {
         this.title = title;
@@ -87,6 +88,9 @@ public class MainMenu {
             showPanel(EDITOR);
         });
         loadMapButton = new JButton("Load Game");
+        loadMapButton.addActionListener(e -> {
+            showPanel(LOADER);
+        });
         exitButton = new JButton("Exit");
         exitButton.addActionListener(e -> {
             System.exit(0);
@@ -133,27 +137,112 @@ public class MainMenu {
     private void setLevelEditor() {
         editor = new JPanel(new BorderLayout());
         goBack = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
-        settings = new JPanel(new BorderLayout());
+        settings = new JPanel();
+        settings.setLayout(new BoxLayout(settings, BoxLayout.Y_AXIS)); // Set layout to BoxLayout
         play = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 20));
 
+        // settings
+        //number of ghosts
+        JPanel ghosts = new JPanel(new FlowLayout());
+        JLabel label1 = new JLabel("Number of ghosts: ");
+        SpinnerModel numOfGhosts = new SpinnerNumberModel(1, 0, 10, 1);
+        JSpinner spinner1 = new JSpinner(numOfGhosts);
+        JComponent comp1 = spinner1.getEditor();
+        JFormattedTextField field1 = (JFormattedTextField) comp1.getComponent(0);
+        field1.setEditable(false);
+        ghosts.add(label1);
+        ghosts.add(spinner1);
+        settings.add(ghosts);
+        // number of bombs
+        JPanel bombs = new JPanel(new FlowLayout());
+        JLabel label2 = new JLabel("Number of bombs available: ");
+        SpinnerModel numOfBombs = new SpinnerNumberModel(1, 1, 10, 1);
+        JSpinner spinner2 = new JSpinner(numOfBombs);
+        JComponent comp2 = spinner2.getEditor();
+        JFormattedTextField field2 = (JFormattedTextField) comp2.getComponent(0);
+        field2.setEditable(false);
+        bombs.add(label2);
+        bombs.add(spinner2);
+        settings.add(bombs);
+        // bomb strength
+        JPanel strength = new JPanel(new FlowLayout());
+        JLabel label3 = new JLabel("Bomb strength: ");
+        SpinnerModel bombStrength = new SpinnerNumberModel(1, 1, 20, 1);
+        JSpinner spinner3 = new JSpinner(bombStrength);
+        JComponent comp3 = spinner3.getEditor();
+        JFormattedTextField field3 = (JFormattedTextField) comp3.getComponent(0);
+        field3.setEditable(false);
+        strength.add(label3);
+        strength.add(spinner3);
+        settings.add(strength);
+        // running boost
+        JPanel running = new JPanel(new FlowLayout());
+        JCheckBox checkBox1 = new JCheckBox("Running Boost");
+        running.add(checkBox1);
+        // explosion boost
+        JCheckBox checkbox2 = new JCheckBox("Explosion Boost");
+        running.add(checkbox2);
+        // bomb boost
+        JCheckBox checkBox3 = new JCheckBox("Extra Bomb");
+        running.add(checkBox3);
+        settings.add(running);
+        // logger
+        JPanel log = new JPanel(new FlowLayout());
+        JCheckBox logger = new JCheckBox("Logger");
+        log.add(logger);
+        settings.add(log);
+
+
+        // go back button
         returnFromEditor = new JButton("Back to Menu");
         returnFromEditor.addActionListener(e -> {
             showPanel(MAINMENU);
         });
         goBack.add(returnFromEditor);
 
+        // play button
         playButton = new JButton("Play");
         playButton.setMargin(new Insets(5,5,5,5));
         play.add(playButton);
 
+        // add to the main panel
         editor.add(goBack, BorderLayout.PAGE_START);
         editor.add(play, BorderLayout.PAGE_END);
+        editor.add(settings, BorderLayout.CENTER);
 
+        // add to the screen
         screen.add(editor, EDITOR);
     }
 
     private void setLoader() {
+        loader = new JPanel(new BorderLayout());
+        home = new JPanel(new FlowLayout(FlowLayout.LEFT, 10,10));
+        linkArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 40));
+        start = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 30));
 
+        //link area button
+        JLabel label = new JLabel("Filename: ");
+        JTextField text = new JTextField(20);
+        linkArea.add(label);
+        linkArea.add(text);
+
+        // back to menu button
+        returnFromLoader = new JButton("Back to Menu");
+        returnFromLoader.addActionListener(e -> {
+            showPanel(MAINMENU);
+        });
+        home.add(returnFromLoader);
+
+        // load button
+        loadButton = new JButton("Load Map");
+        loadButton.setMargin(new Insets(5,5,5,5));
+        start.add(loadButton);
+
+        loader.add(home, BorderLayout.PAGE_START);
+        loader.add(start, BorderLayout.PAGE_END);
+        loader.add(linkArea, BorderLayout.CENTER);
+
+        screen.add(loader, LOADER);
     }
 
     private void showPanel(String id) {
