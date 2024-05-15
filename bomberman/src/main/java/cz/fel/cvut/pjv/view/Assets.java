@@ -1,5 +1,8 @@
 package cz.fel.cvut.pjv.view;
 
+import cz.fel.cvut.pjv.model.tiles.Tile;
+
+import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class Assets {
@@ -7,7 +10,7 @@ public class Assets {
     private static final int width = 16, height = 16;
     public static BufferedImage playerDefault, hardWall, noWall, softWall, softWallDestroyed1,
             softWallDestroyed2, softWallDestroyed3, softWallDestroyed4, softWallDestroyed5, softWallDestroyed6,
-            bombDefault, bombBigger, bombSmaller, gate, playerDown1, playerDown3, playerUp1, playerUp2,
+            bombDefault, bombBigger, bombSmaller, gateSmall, gate, playerDown1, playerDown3, playerUp1, playerUp2,
             playerUp3, playerLeft1, playerLeft2, playerLeft3, playerRight1, playerRight2, playerRight3, ghost1a, ghost1b, ghost1c,
             ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c, explosionVert1, explosionVert2, explosionVert3, explosionVert4,
             explosionHor1, explosionHor2, explosionHor3, explosionHor4, explosionCenter1, explosionCenter2, explosionCenter3,
@@ -52,16 +55,16 @@ public class Assets {
         hardWall = sheet.crop(3 * width, 3 * height, width, height);
         noWall = sheet.crop(0, 4 * height, width, height);
         softWall = sheet.crop(4 * width, 3 * height, width, height);
-        softWallDestroyed1 = sheet.crop(5 * width, 3 * height, width, height);
-        softWallDestroyed2 = sheet.crop(6 * width, 3 * height, width, height);
-        softWallDestroyed3 = sheet.crop(7 * width, 3 * height, width, height);
-        softWallDestroyed4 = sheet.crop(8 * width, 3 * height, width, height);
-        softWallDestroyed5 = sheet.crop(9 * width, 3 * height, width, height);
-        softWallDestroyed6 = sheet.crop(10 * width, 3 * height, width, height);
-        bombDefault = sheet.crop(width, height * 3, width, height);
-        bombSmaller = sheet.crop(2 * width, height * 3, width, height);
-        bombBigger = sheet.crop(0, height * 3, width, height);
-        gate = sheet.crop(width * 11, 3 * height, width, height);
+        softWallDestroyed1 = noB.crop(5 * width, 3 * height, width, height);
+        softWallDestroyed2 = noB.crop(6 * width, 3 * height, width, height);
+        softWallDestroyed3 = noB.crop(7 * width, 3 * height, width, height);
+        softWallDestroyed4 = noB.crop(8 * width, 3 * height, width, height);
+        softWallDestroyed5 = noB.crop(9 * width, 3 * height, width, height);
+        softWallDestroyed6 = noB.crop(10 * width, 3 * height, width, height);
+        bombDefault = noB.crop(width, height * 3, width, height);
+        bombSmaller = noB.crop(2 * width, height * 3, width, height);
+        bombBigger = noB.crop(0, height * 3, width, height);
+        gateSmall = sheet.crop(width * 11, 3 * height, width - 1, height);
         ghost1a = noB.crop(0, 15 * height, width, height);
         ghost1b = noB.crop(width, 15 * height, width, height);
         ghost1c = noB.crop(2 * width, 15 * height, width, height);
@@ -102,8 +105,6 @@ public class Assets {
         explosionBoost = sheet.crop( width, 14 * height, width, height);
         runningBoost = sheet.crop( 2 * width, 14 * height, width, height);
         extraBomb = sheet.crop( 0, 14 * height, width, height);
-        // add power ups
-
 
         playerDown[0] = playerDown1;
         playerDown[1] = playerDefault;
@@ -200,5 +201,12 @@ public class Assets {
         exploRight[3] = exploRight2;
         exploRight[4] = exploRight1;
         exploRight[5] = exploRight4;
+
+        Image scaledGateSmallImage = gateSmall.getScaledInstance(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, Image.SCALE_DEFAULT);
+        gate = new BufferedImage(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = gate.createGraphics();
+        g2d.drawImage(scaledGateSmallImage, 0, 0, null);
+        g2d.dispose();
+
     }
 }

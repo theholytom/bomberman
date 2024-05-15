@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 public class KeyManager implements KeyListener {
 
     private boolean[] keys;
-    public boolean up, down, left, right, bomb, pause;
+    public boolean up, down, left, right, bomb, pause, quit;
 
     public KeyManager() {
         keys = new boolean[256];
@@ -20,6 +20,7 @@ public class KeyManager implements KeyListener {
         right = keys[KeyEvent.VK_D];
         bomb = keys[KeyEvent.VK_SPACE];
         pause = keys[KeyEvent.VK_P];
+        quit = keys[KeyEvent.VK_ESCAPE];
     }
 
     @Override

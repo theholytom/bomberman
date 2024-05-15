@@ -33,7 +33,6 @@ public class Bomb extends Entity {
     }
 
     public void roundCoords(){
-
         int xDiff = Math.round(x / Tile.TILE_WIDTH);
         x = xDiff * Tile.TILE_WIDTH;
         int yDiff = Math.round(y / Tile.TILE_HEIGHT);
@@ -86,7 +85,7 @@ public class Bomb extends Entity {
                 break;
             } else if (tileID == 2){ //tile is SoftWall
                 //destroy wall - set it to grass or SpecialTile
-                destroyWall((int) x / Tile.TILE_WIDTH - step, (int) y / Tile.TILE_HEIGHT);
+                breakWall((int) x / Tile.TILE_WIDTH - step, (int) y / Tile.TILE_HEIGHT);
                 breakWall = true;
                 break;
             }
@@ -108,7 +107,7 @@ public class Bomb extends Entity {
                 break;
             } else if (tileID == 2){ //tile is SoftWall
                 //destroy wall - set it to grass or SpecialTile
-                destroyWall((int) x / Tile.TILE_WIDTH + step, (int) y / Tile.TILE_HEIGHT);
+                breakWall((int) x / Tile.TILE_WIDTH + step, (int) y / Tile.TILE_HEIGHT);
                 breakWall = true;
                 break;
             }
@@ -130,7 +129,7 @@ public class Bomb extends Entity {
                 break;
             } else if (tileID == 2){ //tile is SoftWall
                 //destroy wall - set it to grass or SpecialTile
-                destroyWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT - step);
+                breakWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT - step);
                 breakWall = true;
                 break;
             }
@@ -152,7 +151,7 @@ public class Bomb extends Entity {
                 break;
             } else if (tileID == 2){ //tile is SoftWall
                 //destroy wall - set it to grass or SpecialTile
-                destroyWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT + step);
+                breakWall((int) x / Tile.TILE_WIDTH, (int) y / Tile.TILE_HEIGHT + step);
                 breakWall = true;
                 break;
             }
@@ -192,7 +191,17 @@ public class Bomb extends Entity {
         }
     }
 
-    private void destroyWall(int currX, int currY){
-        controller.getBoard().setTile(currX, currY, 0);
+    private void breakWall(int currX, int currY){
+        if (currX == Tile.gate.getGateX() && currY == Tile.gate.getGateY()) {
+            controller.getBoard().setTile(currX, currY, 6);
+        } else if (currX == Tile.explosionBoost.getExplosionBoostX() && currY == Tile.explosionBoost.getExplosionBoostY()) {
+            controller.getBoard().setTile(currX, currY, 3);
+        } else if (currX == Tile.extraBombBoost.getExtraBombX() && currY == Tile.extraBombBoost.getExtraBombY()) {
+            controller.getBoard().setTile(currX, currY, 5);
+        } else if (currX == Tile.runningBoost.getRunBoostX() && currY == Tile.runningBoost.getRubBoostY()) {
+            controller.getBoard().setTile(currX, currY, 4);
+        } else {
+            controller.getBoard().setTile(currX, currY, 0);
+        }
     }
 }
