@@ -7,6 +7,8 @@ import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Player extends Creature {
 
@@ -16,10 +18,12 @@ public class Player extends Creature {
     private int bombsAvailable = 8;
     private boolean bombPlaced;
     private boolean pPressedOnce = false;
+    private boolean bombsFromStack = true;
     private int queue = 0;
     private Bomb lastPlacedBomb;
     private Rectangle playerRec;
     private int bombStrength = 3;
+    private List<Bomb> bombStack;
 
     EntityManager em;
 
@@ -35,18 +39,27 @@ public class Player extends Creature {
         animUp = new Animation(100, Assets.playerUp);
         animLeft = new Animation(100, Assets.playerLeft);
         animRight = new Animation(100, Assets.playerRight);
+
+        bombStack = new ArrayList<>();
+        System.out.println("arrayList created");
     }
 
     private void placeBomb(){
         em = controller.getBoard().getEntityManager();
         if (em.getBombs().size() < bombsAvailable && queue > 0){
-            Bomb b = new Bomb(controller, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+            Bomb b = new Bomb(controller, x, y);
             b.roundCoords();
             em.addBomb(b);
             queue--;
             lastPlacedBomb = b;
             standingOnPlacedBomb(b);
         }
+    }
+
+    public void placeBombFromFile(float x, float y) {
+        Bomb b = new Bomb(controller, x, y);
+        bombStack.add(b);
+        System.out.println("added to arrayList");
     }
 
     public void createRect(Player player) {
@@ -79,6 +92,16 @@ public class Player extends Creature {
         getInput();
         move();
         controller.getGameCamera().centerOnEntity(this);
+        if (bombsFromStack) {
+            em = controller.getBoard().getEntityManager();
+            for (Bomb b : bombStack) {
+                em.addBomb(b);
+                lastPlacedBomb = b;
+                standingOnPlacedBomb(b);
+                System.out.println("transferred to em");
+            }
+            bombsFromStack = false;
+        }
     }
 
     public void getInput() {

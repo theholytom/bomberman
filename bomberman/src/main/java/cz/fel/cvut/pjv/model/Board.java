@@ -14,6 +14,7 @@ public class Board {
     private int width, height;
     private int spawnX, spawnY;
     private Controller controller;
+    private int numOfGhosts;
 
     // Entity manager
     private EntityManager entityManager;
@@ -21,9 +22,9 @@ public class Board {
     public Board(Controller controller, String path) {
         this.controller = controller;
         entityManager = new EntityManager(controller, new Player(controller, 100, 100));
-        entityManager.addGhost(new Ghost(controller, 9 * Tile.TILE_WIDTH, 13 * Tile.TILE_HEIGHT, 3));
-        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 7 * Tile.TILE_HEIGHT, 2));
-        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 3 * Tile.TILE_HEIGHT, 1));
+//        entityManager.addGhost(new Ghost(controller, 9 * Tile.TILE_WIDTH, 13 * Tile.TILE_HEIGHT, 3));
+//        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 7 * Tile.TILE_HEIGHT, 2));
+//        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 3 * Tile.TILE_HEIGHT, 1));
 
         loadBoard(path);
 
@@ -76,13 +77,58 @@ public class Board {
         height = Utilities.parseInt(tokens[1]);
         spawnX = Utilities.parseInt(tokens[2]);
         spawnY = Utilities.parseInt(tokens[3]);
-
+        entityManager.getPlayer().setHealth(Utilities.parseInt(tokens[4]));
+        numOfGhosts = Utilities.parseInt(tokens[5]);
+        entityManager.getPlayer().setBombsAvailable(Utilities.parseInt(tokens[6]));
+        entityManager.getPlayer().setBombStrength(Utilities.parseInt(tokens[7]));
+        if (Utilities.parseInt(tokens[8]) == 0)
+            placeExplosionBoost();
+        if (Utilities.parseInt(tokens[9]) == 0)
+            placeExtraBombBoost();
+        if (Utilities.parseInt(tokens[10]) == 0)
+            placeRunBoost();
+        int numOfTokensBeforeBoard = 11;
+        int tokenCount = numOfTokensBeforeBoard;
         tiles = new int[width][height];
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                tiles[x][y] = Utilities.parseInt(tokens[(x + y * width) + 4]);
+                tiles[x][y] = Utilities.parseInt(tokens[(x + y * width) + numOfTokensBeforeBoard]);
+                tokenCount++;
             }
         }
+        placeGate();
+
+        int ghostCount = numOfGhosts;
+        for (int i = tokenCount; i < tokens.length;){
+            if (ghostCount != 0){
+                entityManager.addGhost(new Ghost(controller, Utilities.parseFloat(tokens[i]), Utilities.parseFloat(tokens[i + 1]),
+                        Utilities.parseInt(tokens[i + 2])));
+
+                ghostCount--;
+                i += 3;
+            } else {
+                entityManager.getPlayer().placeBombFromFile(Utilities.parseFloat(tokens[i]), Utilities.parseFloat(tokens[i + 1]));
+                i += 2;
+            }
+
+        }
+
+    }
+
+    private void placeGate() {
+
+    }
+
+    private void placeExplosionBoost() {
+
+    }
+
+    private void placeExtraBombBoost() {
+
+    }
+
+    private void placeRunBoost() {
+
     }
 
     public int getWidth() {

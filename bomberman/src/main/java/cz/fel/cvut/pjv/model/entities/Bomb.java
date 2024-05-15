@@ -12,8 +12,8 @@ public class Bomb extends Entity {
     private int ttl = 250;
     private Animation ticking;
 
-    public Bomb (Controller controller, float x, float y, int width, int height) {
-        super(controller, x, y, width, height);
+    public Bomb (Controller controller, float x, float y) {
+        super(controller, x, y, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
 
         ticking = new Animation(200, Assets.bombTicking);
     }
@@ -36,11 +36,8 @@ public class Bomb extends Entity {
 
         int xDiff = Math.round(x / Tile.TILE_WIDTH);
         x = xDiff * Tile.TILE_WIDTH;
-//        setX(xDiff * Tile.TILE_WIDTH);
         int yDiff = Math.round(y / Tile.TILE_HEIGHT);
         y = yDiff * Tile.TILE_HEIGHT;
-//        setY(yDiff * Tile.TILE_HEIGHT);
-        System.out.println(x + " " + y);
         setBounds();
     }
 
