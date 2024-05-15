@@ -114,7 +114,7 @@ public class MainMenu {
         backButton = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         textArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
 
-        JLabel info = new JLabel("<html>The goal of this game is to kill all enemy ghosts using our bombs and find <br>" +
+        JLabel info = new JLabel("<html>The goal of this game is to kill all enemy ghosts using your bombs and find <br>" +
                 "a gate that is hidden behind a wall. Throughout the game, you can <br>come across power-ups that are also " +
                 "hidden behind walls that can either,<br> increase the speed of player, increase the bomb power or add one" +
                 " bomb to place.<br><br>W - move up<br>A - move left<br>S - move down<br>D - move right<br>SPACE - place bomb<br>P - pause<br><br></html>");
@@ -175,22 +175,31 @@ public class MainMenu {
         strength.add(label3);
         strength.add(spinner3);
         settings.add(strength);
+        // player health
+        JPanel health = new JPanel(new FlowLayout());
+        JLabel label4 = new JLabel("Number of player lives: ");
+        SpinnerModel lives = new SpinnerNumberModel(1, 1, 10, 1);
+        JSpinner spinner4 = new JSpinner(lives);
+        JComponent comp4 = spinner4.getEditor();
+        JFormattedTextField field4 = (JFormattedTextField) comp4.getComponent(0);
+        field4.setEditable(false);
+        health.add(label4);
+        health.add(spinner4);
+        settings.add(health);
         // running boost
-        JPanel running = new JPanel(new FlowLayout());
+        JPanel extras = new JPanel(new FlowLayout());
         JCheckBox checkBox1 = new JCheckBox("Running Boost");
-        running.add(checkBox1);
+        extras.add(checkBox1);
         // explosion boost
         JCheckBox checkbox2 = new JCheckBox("Explosion Boost");
-        running.add(checkbox2);
+        extras.add(checkbox2);
         // bomb boost
         JCheckBox checkBox3 = new JCheckBox("Extra Bomb");
-        running.add(checkBox3);
-        settings.add(running);
+        extras.add(checkBox3);
         // logger
-        JPanel log = new JPanel(new FlowLayout());
         JCheckBox logger = new JCheckBox("Logger");
-        log.add(logger);
-        settings.add(log);
+        extras.add(logger);
+        settings.add(extras);
 
 
         // go back button

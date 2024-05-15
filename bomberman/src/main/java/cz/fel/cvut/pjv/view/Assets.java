@@ -12,7 +12,7 @@ public class Assets {
             ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c, explosionVert1, explosionVert2, explosionVert3, explosionVert4,
             explosionHor1, explosionHor2, explosionHor3, explosionHor4, explosionCenter1, explosionCenter2, explosionCenter3,
             explosionCenter4, exploTop1, exploTop2, exploTop3, exploTop4, exploBot1, exploBot2, exploBot3, exploBot4, exploLeft1,
-            exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4;
+            exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4, explosionBoost, runningBoost, extraBomb;
     public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move,
             bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft, exploRight;
 
@@ -99,6 +99,9 @@ public class Assets {
         exploRight2 = sheet.crop(4 * width, 11 * height, width, height);
         exploRight3 = sheet.crop(9 * width, 11 * height, width, height);
         exploRight4 = sheet.crop(4 * width, 6 * height, width, height);
+        explosionBoost = sheet.crop( width, 14 * height, width, height);
+        runningBoost = sheet.crop( 2 * width, 14 * height, width, height);
+        extraBomb = sheet.crop( 0, 14 * height, width, height);
         // add power ups
 
 
