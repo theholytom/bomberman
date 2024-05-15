@@ -4,6 +4,10 @@ import cz.fel.cvut.pjv.model.Game;
 
 import javax.swing.*;
 import java.awt.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Objects;
 
 public class MainMenu {
 
@@ -76,7 +80,7 @@ public class MainMenu {
         startGameButton = new JButton("Start Game");
         startGameButton.setMargin(new Insets(10,10,10,10));
         startGameButton.addActionListener(e -> {
-            Game game = new Game("Bomberman", 400, 400);
+            Game game = new Game("Bomberman", 400, 400, "board1.txt");
             game.start();
         });
         instructionsButton = new JButton("Info");
@@ -245,6 +249,18 @@ public class MainMenu {
         // load button
         loadButton = new JButton("Load Map");
         loadButton.setMargin(new Insets(5,5,5,5));
+        loadButton.addActionListener(e -> {
+            String path = text.getText();
+            Path filePath = Paths.get("src/main/resources/boards/" + path);
+            if (Objects.equals(path, "")) {
+                JOptionPane.showMessageDialog(frame, "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
+            } else if (Files.exists(filePath)) {
+                Game game = new Game("Bomberman", 400, 400, path);
+                game.start();
+            } else {
+                JOptionPane.showMessageDialog(frame, "File does not exist", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        });
         start.add(loadButton);
 
         loader.add(home, BorderLayout.PAGE_START);

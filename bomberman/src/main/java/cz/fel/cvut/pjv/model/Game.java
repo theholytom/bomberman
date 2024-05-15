@@ -17,6 +17,7 @@ public class Game implements Runnable{
     private boolean running = false;
     private boolean pause;
     private double delta;
+    private String path = "src/main/resources/boards/";
 
     private BufferStrategy bs;
     private Graphics g;
@@ -33,10 +34,11 @@ public class Game implements Runnable{
     private Controller controller;
 
     // constructor
-    public Game(String title, int width, int height) {
+    public Game(String title, int width, int height, String path) {
         this.title = title;
         this.width = width;
         this.height = height;
+        this.path += path;
         keyManager = new KeyManager();
     }
 
@@ -48,7 +50,7 @@ public class Game implements Runnable{
         controller = new Controller(this);
         gameCamera = new GameCamera(controller, 0, 0);
 
-        board = new Board(controller, "src/main/resources/boards/board1.txt");
+        board = new Board(controller, path);
         controller.setBoard(board);
     }
 
