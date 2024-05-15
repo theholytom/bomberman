@@ -8,7 +8,7 @@ import java.awt.*;
 
 public abstract class Creature extends Entity{
 
-    public static final int DEFAULT_HEALTH = 3;
+    public static final int DEFAULT_HEALTH = 1;
     public static final float DEFAULT_SPEED = 1.5f;
     public static final int DEFAULT_CREATURE_WIDTH = 32;
     public static final int DEFAULT_CREATURE_HEIGHT = 32;

@@ -5,8 +5,8 @@ import cz.fel.cvut.pjv.model.entities.EntityManager;
 import cz.fel.cvut.pjv.model.entities.Ghost;
 import cz.fel.cvut.pjv.model.entities.Player;
 import cz.fel.cvut.pjv.model.tiles.Tile;
-
 import java.awt.*;
+import java.util.Random;
 
 public class Board {
 
@@ -15,6 +15,12 @@ public class Board {
     private int spawnX, spawnY;
     private Controller controller;
     private int numOfGhosts;
+    private Random random;
+    private Rectangle explosionBoostBounds, extraBombBounds, runBoostBounds;
+    private boolean exploBoostPlaced = false;
+    private boolean extraBombPlaced = false;
+    private boolean runBoostPlaced = false;
+
 
     // Entity manager
     private EntityManager entityManager;
@@ -71,6 +77,7 @@ public class Board {
     }
 
     public void loadBoard(String path) {
+        random = new Random();
         String file = Utilities.loadFileAsString(path);
         String[] tokens = file.split("\\s+");
         width = Utilities.parseInt(tokens[0]);
@@ -81,12 +88,8 @@ public class Board {
         numOfGhosts = Utilities.parseInt(tokens[5]);
         entityManager.getPlayer().setBombsAvailable(Utilities.parseInt(tokens[6]));
         entityManager.getPlayer().setBombStrength(Utilities.parseInt(tokens[7]));
-        if (Utilities.parseInt(tokens[8]) == 0)
-            placeExplosionBoost();
-        if (Utilities.parseInt(tokens[9]) == 0)
-            placeExtraBombBoost();
-        if (Utilities.parseInt(tokens[10]) == 0)
-            placeRunBoost();
+
+        //board - normal tiles
         int numOfTokensBeforeBoard = 11;
         int tokenCount = numOfTokensBeforeBoard;
         tiles = new int[width][height];
@@ -98,6 +101,18 @@ public class Board {
         }
         placeGate();
 
+        // special tiles
+        if (Utilities.parseInt(tokens[8]) == 0) {
+            placeExplosionBoost();
+        }
+        if (Utilities.parseInt(tokens[9]) == 0) {
+            placeExtraBombBoost();
+        }
+        if (Utilities.parseInt(tokens[10]) == 0) {
+            placeRunBoost();
+        }
+
+        // bombs and ghosts
         int ghostCount = numOfGhosts;
         for (int i = tokenCount; i < tokens.length;){
             if (ghostCount != 0){
@@ -116,19 +131,103 @@ public class Board {
     }
 
     private void placeGate() {
-
+        int randomNumber = random.nextInt((width - 1) * (height - 1));
+        int x = 0;
+        while ( x < width){
+            int y = 0;
+            while ( y < height){
+                boolean isSoftWall = tiles[x][y] == 2;
+                if (isSoftWall){
+                    randomNumber--;
+                }
+                if (randomNumber == 0){
+                    Tile.gate.setGateX(x);
+                    Tile.gate.setGateY(y);
+                    return;
+                }
+                y++;
+            }
+            x++;
+            if (x == width) x = 0;
+        }
     }
 
     private void placeExplosionBoost() {
-
+        int randomNumber = random.nextInt((width - 1) * (height - 1));
+        int x = 0;
+        while ( x < width){
+            int y = 0;
+            while ( y < height){
+                boolean isSoftWall = tiles[x][y] == 2;
+                boolean conflictWithGate = Tile.gate.getGateX() == x && Tile.gate.getGateY() == y;
+                if (isSoftWall && !conflictWithGate) {
+                    randomNumber--;
+                }
+                if (randomNumber == 0){
+                    Tile.explosionBoost.setExplosionBoostX(x);
+                    Tile.explosionBoost.setExplosionBoostY(y);
+                    explosionBoostBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+                    exploBoostPlaced = true;
+                    return;
+                }
+                y++;
+            }
+            x++;
+            if (x == width) x = 0;
+        }
     }
 
     private void placeExtraBombBoost() {
-
+        int randomNumber = random.nextInt((width - 1) * (height - 1));
+        int x = 0;
+        while ( x < width){
+            int y = 0;
+            while ( y < height){
+                boolean isSoftWall = tiles[x][y] == 2;
+                boolean conflictWithGate = Tile.gate.getGateX() == x && Tile.gate.getGateY() == y;
+                boolean conflictWithExploB = Tile.explosionBoost.getExplosionBoostX() == x && Tile.explosionBoost.getExplosionBoostY() == y;
+                if (isSoftWall && !conflictWithExploB && !conflictWithGate){
+                    randomNumber--;
+                }
+                if (randomNumber == 0){
+                    Tile.extraBombBoost.setExtraBombX(x);
+                    Tile.extraBombBoost.setExtraBombY(y);
+                    extraBombBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+                    extraBombPlaced = true;
+                    return;
+                }
+                y++;
+            }
+            x++;
+            if (x == width) x = 0;
+        }
     }
 
     private void placeRunBoost() {
-
+        int randomNumber = random.nextInt((width - 1) * (height - 1));
+        int x = 0;
+        while ( x < width){
+            int y = 0;
+            while ( y < height){
+                boolean isSoftWall = tiles[x][y] == 2;
+                boolean conflictWithGate = Tile.gate.getGateX() == x && Tile.gate.getGateY() == y;
+                boolean conflictWithExploB = Tile.explosionBoost.getExplosionBoostX() == x && Tile.explosionBoost.getExplosionBoostY() == y;
+                boolean conflictWithExtraB = Tile.extraBombBoost.getExtraBombX() == x && Tile.extraBombBoost.getExtraBombY() == y;
+                if (isSoftWall && !conflictWithExploB && !conflictWithGate && !conflictWithExtraB){
+                    randomNumber--;
+                }
+                if (randomNumber == 0){
+                    Tile.runningBoost.setRunBoostX(x);
+                    Tile.runningBoost.setRubBoostY(y);
+                    runBoostBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
+                    runBoostPlaced = true;
+                    return;
+                }
+                y++;
+            }
+            x++;
+            if (x == width) x = 0;
+        }
     }
 
     public int getWidth() {
@@ -141,5 +240,41 @@ public class Board {
 
     public EntityManager getEntityManager() {
         return entityManager;
+    }
+
+    public Rectangle getExplosionBoostBounds() {
+        return explosionBoostBounds;
+    }
+
+    public Rectangle getExtraBombBounds() {
+        return extraBombBounds;
+    }
+
+    public Rectangle getRunBoostBounds() {
+        return runBoostBounds;
+    }
+
+    public boolean isExploBoostPlaced() {
+        return exploBoostPlaced;
+    }
+
+    public boolean isExtraBombPlaced() {
+        return extraBombPlaced;
+    }
+
+    public boolean isRunBoostPlaced() {
+        return runBoostPlaced;
+    }
+
+    public void setExploBoostPlaced(boolean exploBoostPlaced) {
+        this.exploBoostPlaced = exploBoostPlaced;
+    }
+
+    public void setExtraBombPlaced(boolean extraBombPlaced) {
+        this.extraBombPlaced = extraBombPlaced;
+    }
+
+    public void setRunBoostPlaced(boolean runBoostPlaced) {
+        this.runBoostPlaced = runBoostPlaced;
     }
 }

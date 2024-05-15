@@ -1,10 +1,13 @@
 package cz.fel.cvut.pjv.model.tiles;
 
-public class ExplosionBoost extends Boost{
+import cz.fel.cvut.pjv.view.Assets;
 
-    @Override
-    public void boost() {
-        // TODO - implement ExplosionBoost.increaseExplosion
-        throw new UnsupportedOperationException();
+import java.awt.image.BufferedImage;
+
+public class ExplosionBoost extends Tile{
+
+
+    public ExplosionBoost(int id) {
+        super(Assets.explosionBoost, id);
     }
 }

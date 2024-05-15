@@ -5,6 +5,7 @@ import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ public class Player extends Creature {
     private int bombsAvailable = 8;
     private boolean bombPlaced;
     private boolean pPressedOnce = false;
+    private boolean quitPressed = false;
     private boolean bombsFromStack = true;
     private int queue = 0;
     private Bomb lastPlacedBomb;
@@ -41,7 +43,6 @@ public class Player extends Creature {
         animRight = new Animation(100, Assets.playerRight);
 
         bombStack = new ArrayList<>();
-        System.out.println("arrayList created");
     }
 
     private void placeBomb(){
@@ -59,7 +60,6 @@ public class Player extends Creature {
     public void placeBombFromFile(float x, float y) {
         Bomb b = new Bomb(controller, x, y);
         bombStack.add(b);
-        System.out.println("added to arrayList");
     }
 
     public void createRect(Player player) {
@@ -77,8 +77,30 @@ public class Player extends Creature {
     }
 
     public void pickUpBoost() {
-        // TODO - implement Player.pickUpBoost
-        throw new UnsupportedOperationException();
+        updateRect();
+        if (controller.getBoard().isExploBoostPlaced()) {
+            if (getPlayerRec().intersects(controller.getBoard().getExplosionBoostBounds())) {
+                setBombStrength(bombStrength + 2);
+                controller.getBoard().setExploBoostPlaced(false);
+                System.out.println("bombStrength: " + bombStrength);
+                controller.getBoard().setTile(Tile.explosionBoost.getExplosionBoostX(), Tile.explosionBoost.getExplosionBoostY(), 0);
+            }
+        }
+        if (controller.getBoard().isExtraBombPlaced()) {
+            if (getPlayerRec().intersects(controller.getBoard().getExtraBombBounds())) {
+                setBombsAvailable(bombsAvailable + 1);
+                controller.getBoard().setExtraBombPlaced(false);
+                controller.getBoard().setTile(Tile.extraBombBoost.getExtraBombX(), Tile.extraBombBoost.getExtraBombY(), 0);
+            }
+        }
+        if (controller.getBoard().isRunBoostPlaced()) {
+            if (getPlayerRec().intersects(controller.getBoard().getRunBoostBounds())) {
+                setSpeed(speed + 1f);
+                controller.getBoard().setRunBoostPlaced(false);
+                System.out.println("speed: " + speed);
+                controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRubBoostY(), 0);
+            }
+        }
     }
 
     @Override
@@ -98,7 +120,6 @@ public class Player extends Creature {
                 em.addBomb(b);
                 lastPlacedBomb = b;
                 standingOnPlacedBomb(b);
-                System.out.println("transferred to em");
             }
             bombsFromStack = false;
         }
@@ -120,6 +141,7 @@ public class Player extends Creature {
         if (controller.getKeyManager().right) {
             xMove = speed;
         }
+        pickUpBoost();
         if (controller.getKeyManager().bomb && bombsAvailable > 0 && !bombPlaced) {
             queue++;
             placeBomb();
@@ -138,6 +160,21 @@ public class Player extends Creature {
         if (controller.getKeyManager().pause && controller.getGame().isPause() && !pPressedOnce) {
             controller.getGame().setPause(false);
             pPressedOnce = true;
+        }
+        if (!controller.getKeyManager().quit) {
+            quitPressed = false;
+        }
+        if (controller.getKeyManager().quit && !quitPressed) {
+            quitPressed = true;
+            if (!controller.getGame().isPause()) {
+                controller.getGame().setPause(true);
+            }
+            int response = JOptionPane.showConfirmDialog(null, "Do you really want to quit?", "Confirm",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            controller.getKeyManager().tick();
+            if (response == JOptionPane.YES_OPTION) {
+                controller.getGame().getGameView().getFrame().dispose();
+            }
         }
     }
 
