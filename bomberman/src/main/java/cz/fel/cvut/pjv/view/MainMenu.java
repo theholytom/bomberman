@@ -119,9 +119,10 @@ public class MainMenu {
         textArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
 
         JLabel info = new JLabel("<html>The goal of this game is to kill all enemy ghosts using your bombs and find <br>" +
-                "a gate that is hidden behind a wall. Throughout the game, you can <br>come across power-ups that are also " +
-                "hidden behind walls that can either,<br> increase the speed of player, increase the bomb power or add one" +
-                " bomb to place.<br><br>W - move up<br>A - move left<br>S - move down<br>D - move right<br>SPACE - place bomb<br>P - pause<br><br></html>");
+                "a gate that is hidden behind a wall. The gate is CLOSED until all the ghosts <br>are dead.Throughout the " +
+                "game, you can come across power-ups that are also <br>hidden behind walls that can either, increase the speed " +
+                "of player, increase the <br>bomb power or add one bomb to place.<br><br>W - move up<br>A - move left<br>S - move down<br>" +
+                "D - move right<br>SPACE - place bomb<br>P - pause / resume<br>ESCAPE - quit<br><br></html>");
         textArea.add(info);
 
         returnFromInfo = new JButton("Back to Menu");
