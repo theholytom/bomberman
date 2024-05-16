@@ -102,13 +102,13 @@ public class Board {
         placeGate();
 
         // special tiles
-        if (Utilities.parseInt(tokens[8]) == 0) {
+        if (Utilities.parseInt(tokens[8]) == 1) {
             placeExplosionBoost();
         }
-        if (Utilities.parseInt(tokens[9]) == 0) {
+        if (Utilities.parseInt(tokens[9]) == 1) {
             placeExtraBombBoost();
         }
-        if (Utilities.parseInt(tokens[10]) == 0) {
+        if (Utilities.parseInt(tokens[10]) == 1) {
             placeRunBoost();
         }
 
@@ -127,7 +127,6 @@ public class Board {
             }
 
         }
-
     }
 
     private void placeGate() {

@@ -1,13 +1,20 @@
 package cz.fel.cvut.pjv.view;
 
 import cz.fel.cvut.pjv.model.Game;
+import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Random;
+import java.util.Scanner;
 
 public class MainMenu {
 
@@ -15,6 +22,10 @@ public class MainMenu {
     private CardLayout cardLayout;
     private String title;
     private int width, height;
+    private int rows, cols;
+    private PrintWriter writer;
+    private Random random;
+    private int [][] board;
 
     // PANELS
     private JPanel screen;
@@ -217,6 +228,22 @@ public class MainMenu {
         // play button
         playButton = new JButton("Play");
         playButton.setMargin(new Insets(5,5,5,5));
+        playButton.addActionListener(e -> {
+            int ghostNum = (int) spinner1.getValue();
+            int bombNum = (int) spinner2.getValue();
+            int bombPower = (int) spinner3.getValue();
+            int hearths = (int) spinner4.getValue();
+            boolean runB = checkBox1.isSelected();
+            boolean explB = checkbox2.isSelected();
+            boolean bombB = checkBox3.isSelected();
+            boolean log = logger.isSelected();
+
+            try {
+                startGameFromEditor(ghostNum, bombNum, bombPower, hearths, runB, explB, bombB, log);
+            } catch (FileNotFoundException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
         play.add(playButton);
 
         // add to the main panel
@@ -269,6 +296,123 @@ public class MainMenu {
         loader.add(linkArea, BorderLayout.CENTER);
 
         screen.add(loader, LOADER);
+    }
+
+    private void startGameFromEditor(int ghosts, int bombs, int bPower, int lives, boolean runB, boolean explB, boolean bombB, boolean log) throws FileNotFoundException {
+        String path = "src/main/resources/boards/editor.txt";
+        File file = new File(path);
+        PrintWriter w = new PrintWriter(file);
+        writer = new PrintWriter(file);
+        w.close();
+        writer.println("25 15");
+        writer.println("1 1");
+        writer.println(lives);
+        writer.println(ghosts);
+        writer.println(bombs);
+        writer.println(bPower);
+        writer.println(booleanToInt(explB));
+        writer.println(booleanToInt(bombB));
+        writer.println(booleanToInt(runB));
+        loadBoard("defaultMap.txt");
+        printBoard();
+        choosePlaceForGhost(ghosts);
+
+        writer.close();
+
+        Game game = new Game("Bomberman", 400, 400, "editor.txt");
+        game.start();
+    }
+
+    private int booleanToInt(boolean bool) {
+        if (bool) {
+            return 1;
+        }
+        return 0;
+    }
+
+    private int[][] loadBoard(String path) throws FileNotFoundException {
+        String file = "src/main/resources/maps/" + path;
+        File map = new File(file);
+        Scanner scanner = new Scanner(map);
+
+        cols = scanner.nextInt();
+        rows = scanner.nextInt();
+
+        board = new int[rows][cols];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (scanner.hasNextInt()) { // Ensure there is an integer to read
+                    board[i][j] = scanner.nextInt();
+                }
+            }
+        }
+        scanner.close();
+
+        return board;
+    }
+
+    private void printBoard() {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                // If this is the last number in the row, print it without a trailing space
+                if (j == cols - 1) {
+                    writer.print(board[i][j]);
+                } else {
+                    writer.print(board[i][j] + " ");
+                }
+            }
+            writer.println();
+        }
+    }
+
+    private void choosePlaceForGhost(int numOfGhosts) {
+        random = new Random();
+        ArrayList<Integer[]> coords = new ArrayList<>();
+        int[] thisPosition = new int[2];
+        for (int i = 0; i < numOfGhosts; i++) {
+            int randomNumber = random.nextInt((cols - 1) * (rows - 1));
+            boolean ghostPlaced = false;
+            int x = 0;
+            while (x < cols && !ghostPlaced){
+                int y = 0;
+                while (y < rows){
+                    boolean isNoWall = board[x][y] == 0;
+                    boolean protectPlayer = x != 2 && x != 1 && y != 1 && y != 2 && x != 0 && y != 0 && x != 24 && y != 14;
+                    thisPosition[0] = x;
+                    thisPosition[1] = y;
+                    boolean available = availabilityCheck(coords, thisPosition);
+                    if (isNoWall && protectPlayer && available){
+                        randomNumber--;
+                    }
+                    if (randomNumber == 0){
+                        int randomID = 0;
+                        while (randomID == 0) {
+                            randomID = random.nextInt(4);
+                        }
+                        Integer[] position = new Integer[2];
+                        position[0] = x;
+                        position[1] = y;
+                        coords.add(position);
+                        writer.println((float) (x * Tile.TILE_WIDTH) + " " + (float) (y * Tile.TILE_HEIGHT) + " " + randomID);
+                        ghostPlaced = true;
+                        break;
+                    }
+                    y++;
+                }
+                x++;
+                if (x == rows) x = 0;
+            }
+        }
+    }
+
+    private boolean availabilityCheck(ArrayList<Integer[]> coords, int[] newGhost) {
+        for (Integer[] ghost : coords) {
+            if (ghost[0].equals(newGhost[0]) && ghost[1].equals(newGhost[1])) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void showPanel(String id) {
