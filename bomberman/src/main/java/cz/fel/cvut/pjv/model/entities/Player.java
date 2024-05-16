@@ -95,7 +95,7 @@ public class Player extends Creature {
         }
         if (controller.getBoard().isRunBoostPlaced()) {
             if (getPlayerRec().intersects(controller.getBoard().getRunBoostBounds())) {
-                setSpeed(speed + 1f);
+                setSpeed(speed + 0.5f);
                 controller.getBoard().setRunBoostPlaced(false);
                 System.out.println("speed: " + speed);
                 controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRubBoostY(), 0);
