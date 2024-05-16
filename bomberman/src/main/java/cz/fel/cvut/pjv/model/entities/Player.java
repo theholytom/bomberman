@@ -7,6 +7,7 @@ import cz.fel.cvut.pjv.view.Assets;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +83,6 @@ public class Player extends Creature {
             if (getPlayerRec().intersects(controller.getBoard().getExplosionBoostBounds())) {
                 setBombStrength(bombStrength + 2);
                 controller.getBoard().setExploBoostPlaced(false);
-                System.out.println("bombStrength: " + bombStrength);
                 controller.getBoard().setTile(Tile.explosionBoost.getExplosionBoostX(), Tile.explosionBoost.getExplosionBoostY(), 0);
             }
         }
@@ -97,7 +97,6 @@ public class Player extends Creature {
             if (getPlayerRec().intersects(controller.getBoard().getRunBoostBounds())) {
                 setSpeed(speed + 0.5f);
                 controller.getBoard().setRunBoostPlaced(false);
-                System.out.println("speed: " + speed);
                 controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRubBoostY(), 0);
             }
         }
@@ -161,21 +160,28 @@ public class Player extends Creature {
             controller.getGame().setPause(false);
             pPressedOnce = true;
         }
-        if (!controller.getKeyManager().quit) {
+        if (!controller.getKeyManager().quit && quitPressed) {
             quitPressed = false;
         }
+        System.out.println("quit1: " + controller.getKeyManager().quit);
         if (controller.getKeyManager().quit && !quitPressed) {
             quitPressed = true;
+            System.out.println("quit2: " + controller.getKeyManager().quit);
             if (!controller.getGame().isPause()) {
                 controller.getGame().setPause(true);
             }
             int response = JOptionPane.showConfirmDialog(null, "Do you really want to quit?", "Confirm",
-                    JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-            controller.getKeyManager().tick();
+                    JOptionPane.YES_NO_OPTION,  JOptionPane.QUESTION_MESSAGE);
             if (response == JOptionPane.YES_OPTION) {
                 controller.getGame().getGameView().getFrame().dispose();
+            } if (response == JOptionPane.NO_OPTION || response == JOptionPane.CLOSED_OPTION) {
+                // Manually trigger keyReleased method -- because when the dialog opens, the focus is not on the game window
+                // and therefore the keyReleased method does not get triggered
+                KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_ESCAPE, KeyEvent.CHAR_UNDEFINED);
+                controller.getKeyManager().keyReleased(ke);
             }
         }
+
     }
 
     @Override
