@@ -38,4 +38,10 @@ public class Utilities {
             return 0;
         }
     }
+
+    public static boolean isValidFilename(String filename) {
+        // Regular expression to check if filename contains any invalid characters or spaces
+        String regex = "^[^\\\\/:*?\"<>|\\s]+$";
+        return filename.matches(regex);
+    }
 }

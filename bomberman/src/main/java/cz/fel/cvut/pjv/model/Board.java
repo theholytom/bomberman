@@ -6,6 +6,9 @@ import cz.fel.cvut.pjv.model.entities.Ghost;
 import cz.fel.cvut.pjv.model.entities.Player;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 import java.awt.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Random;
 
 public class Board {
@@ -20,6 +23,7 @@ public class Board {
     private boolean exploBoostPlaced = false;
     private boolean extraBombPlaced = false;
     private boolean runBoostPlaced = false;
+    private PrintWriter w;
 
 
     // Entity manager
@@ -129,6 +133,44 @@ public class Board {
         }
     }
 
+    public void saveGameToFile(String filename) throws FileNotFoundException {
+        String path;
+        if (filename.endsWith(".txt")) {
+            path = "src/main/resources/boards/" + filename;
+        } else {
+            path = "src/main/resources/boards/" + filename + ".txt";
+        }
+        File file = new File(path);
+        w = new PrintWriter(file);
+        w.println(width + " " + height);
+        entityManager.getPlayer().saveAndRoundPlayerCoords(w);
+        w.println(entityManager.getPlayer().getHealth());
+        w.println(entityManager.getGhostCount());
+        w.println(entityManager.getPlayer().getBombsAvailable());
+        w.println(entityManager.getPlayer().getBombStrength());
+        w.println(exploBoostPlacedToInt());
+        w.println(extraBombPlacedToInt());
+        w.println(runBoostPlacedToInt());
+        saveBoard();
+        entityManager.saveGhostsAndBombs(w);
+
+        w.close();
+    }
+
+    public void saveBoard() {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                // If this is the last number in the row, print it without a trailing space
+                if (x == width - 1) {
+                    w.print(tiles[x][y]);
+                } else {
+                    w.print(tiles[x][y] + " ");
+                }
+            }
+            w.println();
+        }
+    }
+
     private void placeGate() {
         int randomNumber = random.nextInt((width - 1) * (height - 1));
         int x = 0;
@@ -227,6 +269,27 @@ public class Board {
             x++;
             if (x == width) x = 0;
         }
+    }
+
+    public int exploBoostPlacedToInt() {
+        if (exploBoostPlaced) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public int extraBombPlacedToInt() {
+        if (extraBombPlaced) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public int runBoostPlacedToInt() {
+        if (runBoostPlaced) {
+            return 1;
+        }
+        return 0;
     }
 
     public int getWidth() {

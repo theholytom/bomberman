@@ -1,6 +1,7 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.model.Utilities;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
@@ -9,8 +10,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Player extends Creature {
 
@@ -21,6 +28,7 @@ public class Player extends Creature {
     private boolean bombPlaced;
     private boolean pPressedOnce = false;
     private boolean quitPressed = false;
+    private boolean savePressed = false;
     private boolean bombsFromStack = true;
     private int queue = 0;
     private Bomb lastPlacedBomb;
@@ -149,7 +157,7 @@ public class Player extends Creature {
         if (!controller.getKeyManager().bomb) {
             bombPlaced = false;
         }
-        if (!controller.getKeyManager().pause) {
+        if (!controller.getKeyManager().pause && pPressedOnce) {
             pPressedOnce = false;
         }
         if (controller.getKeyManager().pause && !controller.getGame().isPause() && !pPressedOnce) {
@@ -163,10 +171,8 @@ public class Player extends Creature {
         if (!controller.getKeyManager().quit && quitPressed) {
             quitPressed = false;
         }
-        System.out.println("quit1: " + controller.getKeyManager().quit);
         if (controller.getKeyManager().quit && !quitPressed) {
             quitPressed = true;
-            System.out.println("quit2: " + controller.getKeyManager().quit);
             if (!controller.getGame().isPause()) {
                 controller.getGame().setPause(true);
             }
@@ -181,7 +187,50 @@ public class Player extends Creature {
                 controller.getKeyManager().keyReleased(ke);
             }
         }
+        if (controller.getKeyManager().save && !savePressed) {
+            savePressed = true;
+            if (!controller.getGame().isPause()) {
+                controller.getGame().setPause(true);
+            }
+            // here set the logic for saving dialog to appear
+            String userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
 
+            if (userInput == null) {
+                // Manually trigger keyReleased method -- because when the dialog opens, the focus is not on the game window
+                // and therefore the keyReleased method does not get triggered
+                KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_U, KeyEvent.CHAR_UNDEFINED);
+                controller.getKeyManager().keyReleased(ke);
+            } else {
+                while (true) {
+                    if (Objects.equals(userInput, "")) {
+                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
+                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
+                    }
+                    Path filePath = Paths.get("src/main/resources/boards/" + userInput);
+                    Path pathWithExtension = Paths.get("src/main/resources/boards/" + userInput + ".txt");
+                    if (!Utilities.isValidFilename(userInput)) {
+                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename contains invalid characters", "Error", JOptionPane.INFORMATION_MESSAGE);
+                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
+                    }
+                    if (Files.exists(filePath) || Files.exists(pathWithExtension)) {
+                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename taken", "Error", JOptionPane.INFORMATION_MESSAGE);
+                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
+                    }
+                    if (!Objects.equals(userInput, "") && !Files.exists(filePath) || !Files.exists(pathWithExtension)) {
+                        try {
+                            controller.getBoard().saveGameToFile(userInput);
+                        } catch (FileNotFoundException e) {
+                            throw new RuntimeException(e);
+                        }
+                        controller.getGame().getGameView().getFrame().dispose();
+                        break;
+                    }
+                }
+            }
+        }
+        if (!controller.getKeyManager().save && savePressed) {
+            savePressed = false;
+        }
     }
 
     @Override
@@ -206,6 +255,11 @@ public class Player extends Creature {
         } else {
             return Assets.playerDefault;
         }
+    }
+
+    public void saveAndRoundPlayerCoords(PrintWriter writer) {
+        roundCoords();
+        writer.println((int) x + " " + (int) y);
     }
 
     public int getBombsAvailable() {

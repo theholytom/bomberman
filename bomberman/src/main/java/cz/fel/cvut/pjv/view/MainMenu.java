@@ -133,7 +133,7 @@ public class MainMenu {
                 "a gate that is hidden behind a wall. The gate is CLOSED until all the ghosts <br>are dead.Throughout the " +
                 "game, you can come across power-ups that are also <br>hidden behind walls that can either, increase the speed " +
                 "of player, increase the <br>bomb power or add one bomb to place.<br><br>W - move up<br>A - move left<br>S - move down<br>" +
-                "D - move right<br>SPACE - place bomb<br>P - pause / resume<br>ESCAPE - quit<br><br></html>");
+                "D - move right<br>SPACE - place bomb<br>P - pause / resume<br>U - save<br>ESCAPE - quit<br><br></html>");
         textArea.add(info);
 
         returnFromInfo = new JButton("Back to Menu");
@@ -280,9 +280,13 @@ public class MainMenu {
         loadButton.addActionListener(e -> {
             String path = text.getText();
             Path filePath = Paths.get("src/main/resources/boards/" + path);
+            Path pathWithExtension = Paths.get("src/main/resources/boards/" + path + ".txt");
             if (Objects.equals(path, "")) {
                 JOptionPane.showMessageDialog(frame, "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
-            } else if (Files.exists(filePath)) {
+            } else if (Files.exists(filePath) || Files.exists(pathWithExtension)) {
+                if (!path.endsWith(".txt")) {
+                    path += ".txt";
+                }
                 Game game = new Game("Bomberman", 400, 400, path);
                 game.start();
             } else {
@@ -304,7 +308,8 @@ public class MainMenu {
         PrintWriter w = new PrintWriter(file);
         writer = new PrintWriter(file);
         w.close();
-        writer.println("25 15");
+        loadBoard("defaultMap.txt");
+        writer.println(cols + " " + rows);
         writer.println("1 1");
         writer.println(lives);
         writer.println(ghosts);
@@ -313,7 +318,6 @@ public class MainMenu {
         writer.println(booleanToInt(explB));
         writer.println(booleanToInt(bombB));
         writer.println(booleanToInt(runB));
-        loadBoard("defaultMap.txt");
         printBoard();
         choosePlaceForGhost(ghosts);
 
@@ -330,7 +334,7 @@ public class MainMenu {
         return 0;
     }
 
-    private int[][] loadBoard(String path) throws FileNotFoundException {
+    private void loadBoard(String path) throws FileNotFoundException {
         String file = "src/main/resources/maps/" + path;
         File map = new File(file);
         Scanner scanner = new Scanner(map);
@@ -348,18 +352,16 @@ public class MainMenu {
             }
         }
         scanner.close();
-
-        return board;
     }
 
     private void printBoard() {
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
+        for (int k = 0; k < rows; k++) {
+            for (int l = 0; l < cols; l++) {
                 // If this is the last number in the row, print it without a trailing space
-                if (j == cols - 1) {
-                    writer.print(board[i][j]);
+                if (l == cols - 1) {
+                    writer.print(board[k][l]);
                 } else {
-                    writer.print(board[i][j] + " ");
+                    writer.print(board[k][l] + " ");
                 }
             }
             writer.println();

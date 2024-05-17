@@ -12,6 +12,7 @@ public class Ghost extends Creature {
     private boolean lookingForChangeOfDirection; //state
     private int bounceCounter = 0;
     private Animation anim;
+    private int id;
 
     public Ghost(Controller controller, float x, float y, int id) {
         super( controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
@@ -27,6 +28,7 @@ public class Ghost extends Creature {
             this.setSpeed(1.5f);
         }
 
+        this.id = id;
         this.bounds.x = 1;
         this.bounds.y = 1;
         this.bounds.width = 30;
@@ -150,5 +152,9 @@ public class Ghost extends Creature {
     }
 
     public void catchPlayer() {
+    }
+
+    public int getID() {
+        return id;
     }
 }

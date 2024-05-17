@@ -1,8 +1,10 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import java.awt.*;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class EntityManager {
@@ -13,6 +15,7 @@ public class EntityManager {
     private ArrayList<Entity> AllGhosts;
     private ArrayList<Entity> AllExplosions;
     private ArrayList<Entity> Bombs;
+    private int ghostCount;
 
     public EntityManager(Controller controller, Player player) {
         this.controller = controller;
@@ -24,6 +27,7 @@ public class EntityManager {
 
     public void addGhost(Entity e) {
         AllGhosts.add(e);
+        ghostCount++;
     }
 
     public void addExplosion(Entity e) {
@@ -67,6 +71,21 @@ public class EntityManager {
         player.tick();
     }
 
+    public void saveGhostsAndBombs(PrintWriter writer) {
+        for (Entity ghost : AllGhosts) {
+            Ghost e = (Ghost) ghost;
+            e.roundCoords();
+            e.x = e.x * Tile.TILE_WIDTH;
+            e.y = e.y * Tile.TILE_HEIGHT;
+            writer.println(e.getX() + " " + e.getY() + " " + e.getID());
+        }
+
+        for (Entity bomb : Bombs) {
+            Bomb b = (Bomb) bomb;
+            writer.println(b.x + " " + b.y);
+        }
+    }
+
     public void render(Graphics g) {
         for (Entity ghost : AllGhosts) {
             Ghost e = (Ghost) ghost;
@@ -77,6 +96,7 @@ public class EntityManager {
             Bomb b = (Bomb) bomb;
             b.render(g);
         }
+
         for (Entity entity : AllExplosions) { // rendering not ready
             Explosion explosion = (Explosion) entity;
             explosion.render(g);
@@ -85,6 +105,10 @@ public class EntityManager {
     }
 
     // Getters and Setters
+
+    public int getGhostCount() {
+        return ghostCount;
+    }
 
     public Controller getController() {
         return controller;

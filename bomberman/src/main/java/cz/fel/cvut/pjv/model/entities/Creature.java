@@ -134,6 +134,11 @@ public abstract class Creature extends Entity{
         return false;
     }
 
+    public void roundCoords() {
+        x = Math.round(x / Tile.TILE_WIDTH);
+        y = Math.round(y / Tile.TILE_HEIGHT);
+    }
+
     // GETTERS AND SETTERS
 
     public int getHealth() {
