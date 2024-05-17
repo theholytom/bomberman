@@ -192,38 +192,33 @@ public class Player extends Creature {
             if (!controller.getGame().isPause()) {
                 controller.getGame().setPause(true);
             }
-            // here set the logic for saving dialog to appear
-            String userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
-
-            if (userInput == null) {
-                // Manually trigger keyReleased method -- because when the dialog opens, the focus is not on the game window
-                // and therefore the keyReleased method does not get triggered
-                KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_U, KeyEvent.CHAR_UNDEFINED);
-                controller.getKeyManager().keyReleased(ke);
-            } else {
-                while (true) {
-                    if (Objects.equals(userInput, "")) {
-                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
-                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
-                    }
-                    Path filePath = Paths.get("src/main/resources/boards/" + userInput);
-                    Path pathWithExtension = Paths.get("src/main/resources/boards/" + userInput + ".txt");
-                    if (!Utilities.isValidFilename(userInput)) {
-                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename contains invalid characters", "Error", JOptionPane.INFORMATION_MESSAGE);
-                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
-                    }
-                    if (Files.exists(filePath) || Files.exists(pathWithExtension)) {
-                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename taken", "Error", JOptionPane.INFORMATION_MESSAGE);
-                        userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
-                    }
-                    if (!Objects.equals(userInput, "") && !Files.exists(filePath) || !Files.exists(pathWithExtension)) {
-                        try {
-                            controller.getBoard().saveGameToFile(userInput);
-                        } catch (FileNotFoundException e) {
-                            throw new RuntimeException(e);
+            while (true) {
+                String userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
+                if (userInput == null) {
+                    KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_U, KeyEvent.CHAR_UNDEFINED);
+                    controller.getKeyManager().keyReleased(ke);
+                    break;
+                } else {
+                    if (!Objects.equals(userInput, "")) {
+                        if (Utilities.isValidFilename(userInput)) {
+                            Path filePath = Paths.get("src/main/resources/boards/" + userInput);
+                            Path pathWithExtension = Paths.get("src/main/resources/boards/" + userInput + ".txt");
+                            if (!Files.exists(filePath) && !Files.exists(pathWithExtension)) {
+                                try {
+                                    controller.getBoard().saveGameToFile(userInput);
+                                    controller.getGame().getGameView().getFrame().dispose();
+                                } catch (FileNotFoundException e) {
+                                    throw new RuntimeException(e);
+                                }
+                                break;
+                            } else {
+                                JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename taken", "Error", JOptionPane.INFORMATION_MESSAGE);
+                            }
+                        } else {
+                            JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename contains invalid characters", "Error", JOptionPane.INFORMATION_MESSAGE);
                         }
-                        controller.getGame().getGameView().getFrame().dispose();
-                        break;
+                    } else {
+                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
                     }
                 }
             }
