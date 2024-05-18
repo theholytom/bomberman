@@ -16,10 +16,13 @@ public class Assets {
             explosionHor1, explosionHor2, explosionHor3, explosionHor4, explosionCenter1, explosionCenter2, explosionCenter3,
             explosionCenter4, exploTop1, exploTop2, exploTop3, exploTop4, exploBot1, exploBot2, exploBot3, exploBot4, exploLeft1,
             exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4, explosionBoost, runningBoost,
-            extraBomb, playerDying1, playerDying2, playerDying3, playerDying4, playerDying5, playerDying6, playerDying7;
+            extraBomb, playerDying1, playerDying2, playerDying3, playerDying4, playerDying5, playerDying6, playerDying7,
+            redGhostDying1, redGhostDying2, redGhostDying3, redGhostDying4, redGhostDying5, blueGhostDying1, blueGhostDying2,
+            blueGhostDying3, blueGhostDying4, blueGhostDying5, purpleGhostDying1, purpleGhostDying2, purpleGhostDying3, purpleGhostDying4,
+            purpleGhostDying5;
     public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move,
             bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft,
-            exploRight, playerDying;
+            exploRight, playerDying, redGhostDying, blueGhostDying, purpleGhostDying;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -42,6 +45,9 @@ public class Assets {
         exploLeft = new BufferedImage[6];
         exploRight = new BufferedImage[6];
         playerDying = new BufferedImage[7];
+        redGhostDying = new BufferedImage[5];
+        blueGhostDying = new BufferedImage[5];
+        purpleGhostDying = new BufferedImage[5];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -115,7 +121,21 @@ public class Assets {
         playerDying5 = noB.crop(4 * width, 2 * height, width, height);
         playerDying6 = noB.crop(5 * width, 2 * height, width, height);
         playerDying7 = noB.crop(6 * width, 2 * height, width, height);
-
+        redGhostDying1 = noB.crop(6 * width, 15 * height, width, height);
+        redGhostDying2 = noB.crop(7 * width, 15 * height, width, height);
+        redGhostDying3 = noB.crop(8 * width, 15 * height, width, height);
+        redGhostDying4 = noB.crop(9 * width, 15 * height, width, height);
+        redGhostDying5 = noB.crop(10 * width, 15 * height, width, height);
+        purpleGhostDying1 = noB.crop(6 * width, 17 * height, width, height);
+        purpleGhostDying2 = noB.crop(7 * width, 17 * height, width, height);
+        purpleGhostDying3 = noB.crop(8 * width, 17 * height, width, height);
+        purpleGhostDying4 = noB.crop(9 * width, 17 * height, width, height);
+        purpleGhostDying5 = noB.crop(10 * width, 17 * height, width, height);
+        blueGhostDying1 = noB.crop(6 * width, 16 * height, width, height);
+        blueGhostDying2 = noB.crop(7 * width, 18 * height, width, height);
+        blueGhostDying3 = noB.crop(8 * width, 18 * height, width, height);
+        blueGhostDying4 = noB.crop(9 * width, 18 * height, width, height);
+        blueGhostDying5 = noB.crop(10 * width, 18 * height, width, height);
 
         playerDown[0] = playerDown1;
         playerDown[1] = playerDefault;
@@ -220,6 +240,24 @@ public class Assets {
         playerDying[4] = playerDying5;
         playerDying[5] = playerDying6;
         playerDying[6] = playerDying7;
+
+        redGhostDying[0] = redGhostDying1;
+        redGhostDying[1] = redGhostDying2;
+        redGhostDying[2] = redGhostDying3;
+        redGhostDying[3] = redGhostDying4;
+        redGhostDying[4] = redGhostDying5;
+
+        blueGhostDying[0] = blueGhostDying1;
+        blueGhostDying[1] = blueGhostDying2;
+        blueGhostDying[2] = blueGhostDying3;
+        blueGhostDying[3] = blueGhostDying4;
+        blueGhostDying[4] = blueGhostDying5;
+
+        purpleGhostDying[0] = purpleGhostDying1;
+        purpleGhostDying[1] = purpleGhostDying2;
+        purpleGhostDying[2] = purpleGhostDying3;
+        purpleGhostDying[3] = purpleGhostDying4;
+        purpleGhostDying[4] = purpleGhostDying5;
 
         Image scaledGateSmallImage = gateSmall.getScaledInstance(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, Image.SCALE_DEFAULT);
         gate = new BufferedImage(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, BufferedImage.TYPE_INT_ARGB);

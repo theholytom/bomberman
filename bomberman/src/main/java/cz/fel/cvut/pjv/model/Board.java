@@ -16,18 +16,19 @@ public class Board {
     private int[][] tiles;
     private int width, height;
     private int spawnX, spawnY;
-    private Controller controller;
-    private int numOfGhosts;
+    private final Controller controller;
     private Random random;
     private Rectangle explosionBoostBounds, extraBombBounds, runBoostBounds;
     private boolean exploBoostPlaced = false;
     private boolean extraBombPlaced = false;
     private boolean runBoostPlaced = false;
     private PrintWriter w;
+    private boolean gateOpened = false;
+    private Rectangle gateBounds;
 
 
     // Entity manager
-    private EntityManager entityManager;
+    private final EntityManager entityManager;
 
     public Board(Controller controller, String path) {
         this.controller = controller;
@@ -44,6 +45,9 @@ public class Board {
 
     public void tick() {
         entityManager.tick();
+        if (!gateOpened) {
+            tryToOpenGate();
+        }
     }
 
     public void render(Graphics g) {
@@ -89,7 +93,7 @@ public class Board {
         spawnX = Utilities.parseInt(tokens[2]);
         spawnY = Utilities.parseInt(tokens[3]);
         entityManager.getPlayer().setHealth(Utilities.parseInt(tokens[4]));
-        numOfGhosts = Utilities.parseInt(tokens[5]);
+        int numOfGhosts = Utilities.parseInt(tokens[5]);
         entityManager.getPlayer().setBombsAvailable(Utilities.parseInt(tokens[6]));
         entityManager.getPlayer().setBombStrength(Utilities.parseInt(tokens[7]));
 
@@ -184,12 +188,20 @@ public class Board {
                 if (randomNumber == 0){
                     Tile.gate.setGateX(x);
                     Tile.gate.setGateY(y);
+                    gateBounds = new Rectangle((x * Tile.TILE_WIDTH) + 11, (y * Tile.TILE_HEIGHT) + 11, 10, 10);
                     return;
                 }
                 y++;
             }
             x++;
             if (x == width) x = 0;
+        }
+    }
+
+    public void tryToOpenGate() {
+        if (controller.getBoard().getEntityManager().getAllGhosts().isEmpty()) {
+            gateOpened = true;
+            System.out.println("gate opened");
         }
     }
 
@@ -346,5 +358,13 @@ public class Board {
 
     public int getSpawnY() {
         return spawnY;
+    }
+
+    public boolean isGateOpened() {
+        return gateOpened;
+    }
+
+    public Rectangle getGateBounds() {
+        return gateBounds;
     }
 }

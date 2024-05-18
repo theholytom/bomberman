@@ -40,12 +40,12 @@ public class Bomb extends Entity {
         setBounds();
     }
 
-    public void setBounds() {
-        bounds.x =(int) x;
-        bounds.y = (int) y;
-        bounds.width = width;
-        bounds.height = height;
-    }
+//    public void setBounds() {
+//        bounds.x =(int) x;
+//        bounds.y = (int) y;
+//        bounds.width = width;
+//        bounds.height = height;
+//    }
 
     public int getTtl() {
         return ttl;

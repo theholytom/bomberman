@@ -22,6 +22,13 @@ public abstract class Entity {
         bounds = new Rectangle(0, 0, width, height);
     }
 
+    public void setBounds() {
+        bounds.x =(int) x;
+        bounds.y = (int) y;
+        bounds.width = width;
+        bounds.height = height;
+    }
+
     public abstract void tick();
 
     public abstract void render(Graphics g);

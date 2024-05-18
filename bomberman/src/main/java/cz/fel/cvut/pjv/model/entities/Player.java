@@ -34,9 +34,8 @@ public class Player extends Creature {
     private Bomb lastPlacedBomb;
     private int bombStrength = 3;
     private List<Bomb> bombStack;
-    private boolean isAlive = true;
-    private final int DYING = 105;
-    private int dying = DYING;
+//    private final int DYING = 105;
+//    private int dying = DYING;
 
     EntityManager em;
 
@@ -53,7 +52,7 @@ public class Player extends Creature {
         animLeft = new Animation(100, Assets.playerLeft);
         animRight = new Animation(100, Assets.playerRight);
         playerDying = new Animation(100, Assets.playerDying);
-
+        setDying();
 
         bombStack = new ArrayList<>();
     }
@@ -112,7 +111,7 @@ public class Player extends Creature {
         animUp.tick();
         animLeft.tick();
         animRight.tick();
-        if (!isAlive) {
+        if (!this.isAlive()) {
             dying--;
             if (dying == 0) {
                 die();
@@ -140,7 +139,7 @@ public class Player extends Creature {
         xMove = 0;
         yMove = 0;
 
-        if (isAlive) {
+        if (this.isAlive()) {
 
             if (controller.getKeyManager().up) {
                 yMove = -speed;
@@ -155,8 +154,13 @@ public class Player extends Creature {
                 xMove = speed;
             }
             pickUpBoost();
-            if (controller.getBoard().getEntityManager().collisionOfPlayerAndGhost()) {
-                System.out.println("collision");
+            controller.getBoard().getEntityManager().collisionOfPlayerAndGhost();
+            controller.getBoard().getEntityManager().collisionOfCreatureAndExplosion();
+
+            if (controller.getBoard().isGateOpened() && getRectangle().intersects(controller.getBoard().getGateBounds()) && this.isAlive()) {
+                JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "You won", "Congratulation", JOptionPane.INFORMATION_MESSAGE);
+                controller.getGame().getGameView().getFrame().dispose();
+                controller.getGame().setRunning(false);
             }
             if (controller.getKeyManager().bomb && bombsAvailable > 0 && !bombPlaced) {
                 queue++;
@@ -235,10 +239,7 @@ public class Player extends Creature {
             if (!controller.getKeyManager().save && savePressed) {
                 savePressed = false;
             }
-        } else {
-
         }
-
     }
 
     @Override
@@ -252,7 +253,7 @@ public class Player extends Creature {
     }
 
     private BufferedImage getCurrentAnimationFrame() {
-        if (!isAlive) {
+        if (!this.isAlive()) {
             return playerDying.getCurrentFrame();
         } else if (xMove < 0) {
             return animLeft.getCurrentFrame();
@@ -267,6 +268,7 @@ public class Player extends Creature {
         }
     }
 
+    @Override
     public void die() {
         if (getHealth() == 1) {
             JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "You lost", "Game over", JOptionPane.INFORMATION_MESSAGE);
@@ -275,8 +277,9 @@ public class Player extends Creature {
             setAlive(true);
             setX(controller.getBoard().getSpawnX() * Tile.TILE_WIDTH);
             setY(controller.getBoard().getSpawnY() * Tile.TILE_HEIGHT);
-            dying = DYING;
+            setDying();
             setHealth(health - 1);
+            controller.getBoard().getEntityManager().getBombs().clear();
         }
     }
 
@@ -303,9 +306,5 @@ public class Player extends Creature {
 
     public void setBombStrength(int bombStrength) {
         this.bombStrength = bombStrength;
-    }
-
-    public void setAlive(boolean alive) {
-        isAlive = alive;
     }
 }

@@ -88,6 +88,11 @@ public class EntityManager {
     }
 
     public void render(Graphics g) {
+        for (Entity entity : AllExplosions) { // rendering not ready
+            Explosion explosion = (Explosion) entity;
+            explosion.render(g);
+        }
+
         for (Entity ghost : AllGhosts) {
             Ghost e = (Ghost) ghost;
             e.render(g);
@@ -97,23 +102,32 @@ public class EntityManager {
             Bomb b = (Bomb) bomb;
             b.render(g);
         }
-
-        for (Entity entity : AllExplosions) { // rendering not ready
-            Explosion explosion = (Explosion) entity;
-            explosion.render(g);
-        }
         player.render(g);
     }
 
-    public boolean collisionOfPlayerAndGhost() {
+    public void collisionOfPlayerAndGhost() {
         for (Entity ghost : AllGhosts) {
             Ghost e = (Ghost) ghost;
             if (player.getRectangle().intersects(e.getRectangle())) {
                 player.setAlive(false);
-                return true;
             }
         }
-        return false;
+    }
+
+    public void collisionOfCreatureAndExplosion() {
+        for (Entity entity : AllExplosions) {
+            Explosion explosion = (Explosion) entity;
+            if (player.getRectangle().intersects(explosion.bounds)) {
+                player.setAlive(false);
+            }
+            for (Entity ghost : AllGhosts) {
+                Ghost e = (Ghost) ghost;
+                if (e.getRectangle().intersects(explosion.bounds)) {
+                    e.setAlive(false);
+                }
+            }
+
+        }
     }
 
     // Getters and Setters

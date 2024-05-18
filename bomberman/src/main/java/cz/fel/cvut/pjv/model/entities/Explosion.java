@@ -16,6 +16,7 @@ public class Explosion extends Entity {
         super(controller, x, y, width, height);
 
         this.explosion = new Animation(10, asset);
+        setBounds();
     }
 
     public Explosion(Controller controller, BufferedImage[] asset, float x, float y, int width, int height, boolean wallBreaker) {
@@ -23,14 +24,8 @@ public class Explosion extends Entity {
         this.breakWall = wallBreaker;
         //Animations
         this.explosion = new Animation(100, asset);
+        setBounds();
     }
-
-
-    public void kill() {
-        // TODO - implement Explosion.killPlayer
-        throw new UnsupportedOperationException();
-    }
-
 
     @Override
     public void tick() {

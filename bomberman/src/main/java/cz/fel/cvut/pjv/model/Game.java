@@ -162,4 +162,8 @@ public class Game implements Runnable{
     public boolean isPause() {
         return pause;
     }
+
+    public void setRunning(boolean running) {
+        this.running = running;
+    }
 }

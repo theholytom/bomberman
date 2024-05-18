@@ -16,6 +16,10 @@ public abstract class Creature extends Entity{
     public static final int PLAYER_HEIGHT = 28;
     private boolean ignoreBomb = false;
     private Rectangle boundsCoords;
+    private boolean isAlive = true;
+    private final int PLAYER_DYING = 105;
+    private final int GHOST_DYING = 75;
+    public int dying;
 
     protected int health;
     protected float speed;
@@ -27,6 +31,7 @@ public abstract class Creature extends Entity{
         speed = DEFAULT_SPEED;
         xMove = 0;
         yMove = 0;
+
     }
 
     public void move(){
@@ -149,6 +154,20 @@ public abstract class Creature extends Entity{
         boundsCoords.y =(int) y + bounds.y;
     }
 
+    public void die() {
+
+    }
+
+    public void setDying() {
+        if (this instanceof Player) {
+            dying = PLAYER_DYING;
+        } else if (this instanceof Ghost) {
+            dying = GHOST_DYING;
+        }
+    }
+
+
+
     // GETTERS AND SETTERS
 
     public int getHealth() {
@@ -189,5 +208,13 @@ public abstract class Creature extends Entity{
 
     public Rectangle getRectangle() {
         return boundsCoords;
+    }
+
+    public void setAlive(boolean alive) {
+        isAlive = alive;
+    }
+
+    public boolean isAlive() {
+        return isAlive;
     }
 }
