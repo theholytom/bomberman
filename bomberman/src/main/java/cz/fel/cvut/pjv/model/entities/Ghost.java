@@ -33,6 +33,7 @@ public class Ghost extends Creature {
         this.bounds.y = 1;
         this.bounds.width = 30;
         this.bounds.height = 30;
+        createRect(this);
         lookingForChangeOfDirection = false;
         xMove = speed;
         yMove = 0;

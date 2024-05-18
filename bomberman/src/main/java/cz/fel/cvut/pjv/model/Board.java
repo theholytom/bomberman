@@ -339,4 +339,12 @@ public class Board {
     public void setRunBoostPlaced(boolean runBoostPlaced) {
         this.runBoostPlaced = runBoostPlaced;
     }
+
+    public int getSpawnX() {
+        return spawnX;
+    }
+
+    public int getSpawnY() {
+        return spawnY;
+    }
 }

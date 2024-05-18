@@ -15,9 +15,11 @@ public class Assets {
             ghost2a, ghost2b, ghost2c, ghost3a, ghost3b, ghost3c, explosionVert1, explosionVert2, explosionVert3, explosionVert4,
             explosionHor1, explosionHor2, explosionHor3, explosionHor4, explosionCenter1, explosionCenter2, explosionCenter3,
             explosionCenter4, exploTop1, exploTop2, exploTop3, exploTop4, exploBot1, exploBot2, exploBot3, exploBot4, exploLeft1,
-            exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4, explosionBoost, runningBoost, extraBomb;
+            exploLeft2, exploLeft3, exploLeft4, exploRight1, exploRight2, exploRight3, exploRight4, explosionBoost, runningBoost,
+            extraBomb, playerDying1, playerDying2, playerDying3, playerDying4, playerDying5, playerDying6, playerDying7;
     public static BufferedImage[] playerDown, playerUp, playerLeft, playerRight, ghost1move, ghost2move, ghost3move,
-            bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft, exploRight;
+            bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft,
+            exploRight, playerDying;
 
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
@@ -39,6 +41,7 @@ public class Assets {
         exploTop = new BufferedImage[6];
         exploLeft = new BufferedImage[6];
         exploRight = new BufferedImage[6];
+        playerDying = new BufferedImage[7];
 
         playerDefault = noB.crop((4 * width), 0, width, height);
         playerDown1 = noB.crop(3 * width, 0, width, height);
@@ -105,6 +108,14 @@ public class Assets {
         explosionBoost = sheet.crop( width, 14 * height, width, height);
         runningBoost = sheet.crop( 2 * width, 14 * height, width, height);
         extraBomb = sheet.crop( 0, 14 * height, width, height);
+        playerDying1 = noB.crop(0, 2 * height, width, height);
+        playerDying2 = noB.crop(width, 2 * height, width, height);
+        playerDying3 = noB.crop(2 * width, 2 * height, width, height);
+        playerDying4 = noB.crop(3 * width, 2 * height, width, height);
+        playerDying5 = noB.crop(4 * width, 2 * height, width, height);
+        playerDying6 = noB.crop(5 * width, 2 * height, width, height);
+        playerDying7 = noB.crop(6 * width, 2 * height, width, height);
+
 
         playerDown[0] = playerDown1;
         playerDown[1] = playerDefault;
@@ -201,6 +212,14 @@ public class Assets {
         exploRight[3] = exploRight2;
         exploRight[4] = exploRight1;
         exploRight[5] = exploRight4;
+
+        playerDying[0] = playerDying1;
+        playerDying[1] = playerDying2;
+        playerDying[2] = playerDying3;
+        playerDying[3] = playerDying4;
+        playerDying[4] = playerDying5;
+        playerDying[5] = playerDying6;
+        playerDying[6] = playerDying7;
 
         Image scaledGateSmallImage = gateSmall.getScaledInstance(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, Image.SCALE_DEFAULT);
         gate = new BufferedImage(Tile.TILE_WIDTH, Tile.TILE_HEIGHT, BufferedImage.TYPE_INT_ARGB);

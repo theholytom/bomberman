@@ -15,6 +15,7 @@ public abstract class Creature extends Entity{
     public static final int PLAYER_WIDTH = 28;
     public static final int PLAYER_HEIGHT = 28;
     private boolean ignoreBomb = false;
+    private Rectangle boundsCoords;
 
     protected int health;
     protected float speed;
@@ -119,7 +120,7 @@ public abstract class Creature extends Entity{
     public void standingOnPlacedBomb(Bomb bomb) {
         Player player = controller.getBoard().getEntityManager().getPlayer();
         player.updateRect();
-        boolean condition = player.getPlayerRec().intersects(bomb.bounds);
+        boolean condition = player.getRectangle().intersects(bomb.bounds);
         if (condition && bomb == player.getLastPlacedBomb()) {
             setIgnoreBomb(true);
         } else {
@@ -137,6 +138,15 @@ public abstract class Creature extends Entity{
     public void roundCoords() {
         x = Math.round(x / Tile.TILE_WIDTH);
         y = Math.round(y / Tile.TILE_HEIGHT);
+    }
+
+    public void createRect(Creature creature) {
+        boundsCoords = new Rectangle(creature.bounds.x, creature.bounds.y, creature.bounds.width, creature.bounds.height);
+    }
+
+    public void updateRect() {
+        boundsCoords.x =(int) x + bounds.x;
+        boundsCoords.y =(int) y + bounds.y;
     }
 
     // GETTERS AND SETTERS
@@ -175,5 +185,9 @@ public abstract class Creature extends Entity{
 
     public void setIgnoreBomb(boolean ignoreBomb) {
         this.ignoreBomb = ignoreBomb;
+    }
+
+    public Rectangle getRectangle() {
+        return boundsCoords;
     }
 }

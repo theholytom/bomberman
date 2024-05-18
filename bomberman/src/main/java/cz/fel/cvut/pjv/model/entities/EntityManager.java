@@ -42,6 +42,7 @@ public class EntityManager {
         for (int i = 0; i < AllGhosts.size();) {
             Ghost e = (Ghost) AllGhosts.get(i);
             e.tick();
+            e.updateRect();
             if (e.getHealth() <= 0) {
                 AllGhosts.remove(e);
             } else {
@@ -62,7 +63,7 @@ public class EntityManager {
         for (int i = 0; i < AllExplosions.size();) {
             Explosion e = (Explosion) AllExplosions.get(i);
             e.tick();
-            if (e.getDuration() <= 0) { //porad chybi odecitani duration
+            if (e.getDuration() <= 0) {
                 AllExplosions.remove(e);
             } else {
                 i++;
@@ -102,6 +103,17 @@ public class EntityManager {
             explosion.render(g);
         }
         player.render(g);
+    }
+
+    public boolean collisionOfPlayerAndGhost() {
+        for (Entity ghost : AllGhosts) {
+            Ghost e = (Ghost) ghost;
+            if (player.getRectangle().intersects(e.getRectangle())) {
+                player.setAlive(false);
+                return true;
+            }
+        }
+        return false;
     }
 
     // Getters and Setters

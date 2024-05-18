@@ -22,7 +22,7 @@ import java.util.Objects;
 public class Player extends Creature {
 
     // Animations
-    private Animation animDown, animUp, animLeft, animRight;
+    private Animation animDown, animUp, animLeft, animRight, playerDying;
 
     private int bombsAvailable = 8;
     private boolean bombPlaced;
@@ -32,9 +32,11 @@ public class Player extends Creature {
     private boolean bombsFromStack = true;
     private int queue = 0;
     private Bomb lastPlacedBomb;
-    private Rectangle playerRec;
     private int bombStrength = 3;
     private List<Bomb> bombStack;
+    private boolean isAlive = true;
+    private final int DYING = 105;
+    private int dying = DYING;
 
     EntityManager em;
 
@@ -50,6 +52,8 @@ public class Player extends Creature {
         animUp = new Animation(100, Assets.playerUp);
         animLeft = new Animation(100, Assets.playerLeft);
         animRight = new Animation(100, Assets.playerRight);
+        playerDying = new Animation(100, Assets.playerDying);
+
 
         bombStack = new ArrayList<>();
     }
@@ -71,15 +75,6 @@ public class Player extends Creature {
         bombStack.add(b);
     }
 
-    public void createRect(Player player) {
-        playerRec = new Rectangle(player.bounds.x, player.bounds.y, player.bounds.width, player.bounds.height);
-    }
-
-    public void updateRect() {
-        playerRec.x =(int) x + bounds.x;
-        playerRec.y =(int) y + bounds.y;
-    }
-
     public void walkTheGate() {
         // TODO - implement Player.walkTheGate
         throw new UnsupportedOperationException();
@@ -88,21 +83,21 @@ public class Player extends Creature {
     public void pickUpBoost() {
         updateRect();
         if (controller.getBoard().isExploBoostPlaced()) {
-            if (getPlayerRec().intersects(controller.getBoard().getExplosionBoostBounds())) {
+            if (getRectangle().intersects(controller.getBoard().getExplosionBoostBounds())) {
                 setBombStrength(bombStrength + 2);
                 controller.getBoard().setExploBoostPlaced(false);
                 controller.getBoard().setTile(Tile.explosionBoost.getExplosionBoostX(), Tile.explosionBoost.getExplosionBoostY(), 0);
             }
         }
         if (controller.getBoard().isExtraBombPlaced()) {
-            if (getPlayerRec().intersects(controller.getBoard().getExtraBombBounds())) {
+            if (getRectangle().intersects(controller.getBoard().getExtraBombBounds())) {
                 setBombsAvailable(bombsAvailable + 1);
                 controller.getBoard().setExtraBombPlaced(false);
                 controller.getBoard().setTile(Tile.extraBombBoost.getExtraBombX(), Tile.extraBombBoost.getExtraBombY(), 0);
             }
         }
         if (controller.getBoard().isRunBoostPlaced()) {
-            if (getPlayerRec().intersects(controller.getBoard().getRunBoostBounds())) {
+            if (getRectangle().intersects(controller.getBoard().getRunBoostBounds())) {
                 setSpeed(speed + 0.5f);
                 controller.getBoard().setRunBoostPlaced(false);
                 controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRubBoostY(), 0);
@@ -117,6 +112,15 @@ public class Player extends Creature {
         animUp.tick();
         animLeft.tick();
         animRight.tick();
+        if (!isAlive) {
+            dying--;
+            if (dying == 0) {
+                die();
+            }
+            if (dying % 15 == 0) {
+                playerDying.tick();
+            }
+        }
         // movement
         getInput();
         move();
@@ -136,96 +140,105 @@ public class Player extends Creature {
         xMove = 0;
         yMove = 0;
 
-        if (controller.getKeyManager().up) {
-            yMove = -speed;
-        }
-        if (controller.getKeyManager().down) {
-            yMove = speed;
-        }
-        if (controller.getKeyManager().left) {
-            xMove = -speed;
-        }
-        if (controller.getKeyManager().right) {
-            xMove = speed;
-        }
-        pickUpBoost();
-        if (controller.getKeyManager().bomb && bombsAvailable > 0 && !bombPlaced) {
-            queue++;
-            placeBomb();
-            bombPlaced = true;
-        }
-        if (!controller.getKeyManager().bomb) {
-            bombPlaced = false;
-        }
-        if (!controller.getKeyManager().pause && pPressedOnce) {
-            pPressedOnce = false;
-        }
-        if (controller.getKeyManager().pause && !controller.getGame().isPause() && !pPressedOnce) {
-            controller.getGame().setPause(true);
-            pPressedOnce = true;
-        }
-        if (controller.getKeyManager().pause && controller.getGame().isPause() && !pPressedOnce) {
-            controller.getGame().setPause(false);
-            pPressedOnce = true;
-        }
-        if (!controller.getKeyManager().quit && quitPressed) {
-            quitPressed = false;
-        }
-        if (controller.getKeyManager().quit && !quitPressed) {
-            quitPressed = true;
-            if (!controller.getGame().isPause()) {
+        if (isAlive) {
+
+            if (controller.getKeyManager().up) {
+                yMove = -speed;
+            }
+            if (controller.getKeyManager().down) {
+                yMove = speed;
+            }
+            if (controller.getKeyManager().left) {
+                xMove = -speed;
+            }
+            if (controller.getKeyManager().right) {
+                xMove = speed;
+            }
+            pickUpBoost();
+            if (controller.getBoard().getEntityManager().collisionOfPlayerAndGhost()) {
+                System.out.println("collision");
+            }
+            if (controller.getKeyManager().bomb && bombsAvailable > 0 && !bombPlaced) {
+                queue++;
+                placeBomb();
+                bombPlaced = true;
+            }
+            if (!controller.getKeyManager().bomb) {
+                bombPlaced = false;
+            }
+            if (!controller.getKeyManager().pause && pPressedOnce) {
+                pPressedOnce = false;
+            }
+            if (controller.getKeyManager().pause && !controller.getGame().isPause() && !pPressedOnce) {
                 controller.getGame().setPause(true);
+                pPressedOnce = true;
             }
-            int response = JOptionPane.showConfirmDialog(null, "Do you really want to quit?", "Confirm",
-                    JOptionPane.YES_NO_OPTION,  JOptionPane.QUESTION_MESSAGE);
-            if (response == JOptionPane.YES_OPTION) {
-                controller.getGame().getGameView().getFrame().dispose();
-            } if (response == JOptionPane.NO_OPTION || response == JOptionPane.CLOSED_OPTION) {
-                // Manually trigger keyReleased method -- because when the dialog opens, the focus is not on the game window
-                // and therefore the keyReleased method does not get triggered
-                KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_ESCAPE, KeyEvent.CHAR_UNDEFINED);
-                controller.getKeyManager().keyReleased(ke);
+            if (controller.getKeyManager().pause && controller.getGame().isPause() && !pPressedOnce) {
+                controller.getGame().setPause(false);
+                pPressedOnce = true;
             }
-        }
-        if (controller.getKeyManager().save && !savePressed) {
-            savePressed = true;
-            if (!controller.getGame().isPause()) {
-                controller.getGame().setPause(true);
+            if (!controller.getKeyManager().quit && quitPressed) {
+                quitPressed = false;
             }
-            while (true) {
-                String userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
-                if (userInput == null) {
-                    KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_U, KeyEvent.CHAR_UNDEFINED);
+            if (controller.getKeyManager().quit && !quitPressed) {
+                quitPressed = true;
+                if (!controller.getGame().isPause()) {
+                    controller.getGame().setPause(true);
+                }
+                int response = JOptionPane.showConfirmDialog(null, "Do you really want to quit?", "Confirm",
+                        JOptionPane.YES_NO_OPTION,  JOptionPane.QUESTION_MESSAGE);
+                if (response == JOptionPane.YES_OPTION) {
+                    controller.getGame().getGameView().getFrame().dispose();
+                } if (response == JOptionPane.NO_OPTION || response == JOptionPane.CLOSED_OPTION) {
+                    // Manually trigger keyReleased method -- because when the dialog opens, the focus is not on the game window
+                    // and therefore the keyReleased method does not get triggered
+                    KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_ESCAPE, KeyEvent.CHAR_UNDEFINED);
                     controller.getKeyManager().keyReleased(ke);
-                    break;
-                } else {
-                    if (!Objects.equals(userInput, "")) {
-                        if (Utilities.isValidFilename(userInput)) {
-                            Path filePath = Paths.get("src/main/resources/boards/" + userInput);
-                            Path pathWithExtension = Paths.get("src/main/resources/boards/" + userInput + ".txt");
-                            if (!Files.exists(filePath) && !Files.exists(pathWithExtension)) {
-                                try {
-                                    controller.getBoard().saveGameToFile(userInput);
-                                    controller.getGame().getGameView().getFrame().dispose();
-                                } catch (FileNotFoundException e) {
-                                    throw new RuntimeException(e);
+                }
+            }
+            if (controller.getKeyManager().save && !savePressed) {
+                savePressed = true;
+                if (!controller.getGame().isPause()) {
+                    controller.getGame().setPause(true);
+                }
+                while (true) {
+                    String userInput = JOptionPane.showInputDialog(null, "Saved game filename", "Save the Game", JOptionPane.PLAIN_MESSAGE);
+                    if (userInput == null) {
+                        KeyEvent ke = new KeyEvent(controller.getGame().getGameView().getFrame(), KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_U, KeyEvent.CHAR_UNDEFINED);
+                        controller.getKeyManager().keyReleased(ke);
+                        break;
+                    } else {
+                        if (!Objects.equals(userInput, "")) {
+                            if (Utilities.isValidFilename(userInput)) {
+                                Path filePath = Paths.get("src/main/resources/boards/" + userInput);
+                                Path pathWithExtension = Paths.get("src/main/resources/boards/" + userInput + ".txt");
+                                if (!Files.exists(filePath) && !Files.exists(pathWithExtension)) {
+                                    try {
+                                        controller.getBoard().saveGameToFile(userInput);
+                                        controller.getGame().getGameView().getFrame().dispose();
+                                    } catch (FileNotFoundException e) {
+                                        throw new RuntimeException(e);
+                                    }
+                                    break;
+                                } else {
+                                    JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename taken", "Error", JOptionPane.INFORMATION_MESSAGE);
                                 }
-                                break;
                             } else {
-                                JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename taken", "Error", JOptionPane.INFORMATION_MESSAGE);
+                                JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename contains invalid characters", "Error", JOptionPane.INFORMATION_MESSAGE);
                             }
                         } else {
-                            JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Filename contains invalid characters", "Error", JOptionPane.INFORMATION_MESSAGE);
+                            JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
                         }
-                    } else {
-                        JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "Enter filename", "Error", JOptionPane.INFORMATION_MESSAGE);
                     }
                 }
             }
+            if (!controller.getKeyManager().save && savePressed) {
+                savePressed = false;
+            }
+        } else {
+
         }
-        if (!controller.getKeyManager().save && savePressed) {
-            savePressed = false;
-        }
+
     }
 
     @Override
@@ -239,7 +252,9 @@ public class Player extends Creature {
     }
 
     private BufferedImage getCurrentAnimationFrame() {
-        if (xMove < 0) {
+        if (!isAlive) {
+            return playerDying.getCurrentFrame();
+        } else if (xMove < 0) {
             return animLeft.getCurrentFrame();
         } else if (xMove > 0) {
             return animRight.getCurrentFrame();
@@ -249,6 +264,19 @@ public class Player extends Creature {
             return animDown.getCurrentFrame();
         } else {
             return Assets.playerDefault;
+        }
+    }
+
+    public void die() {
+        if (getHealth() == 1) {
+            JOptionPane.showMessageDialog(controller.getGame().getGameView().getFrame(), "You lost", "Game over", JOptionPane.INFORMATION_MESSAGE);
+            controller.getGame().getGameView().getFrame().dispose();
+        } else {
+            setAlive(true);
+            setX(controller.getBoard().getSpawnX() * Tile.TILE_WIDTH);
+            setY(controller.getBoard().getSpawnY() * Tile.TILE_HEIGHT);
+            dying = DYING;
+            setHealth(health - 1);
         }
     }
 
@@ -269,15 +297,15 @@ public class Player extends Creature {
         return lastPlacedBomb;
     }
 
-    public Rectangle getPlayerRec() {
-        return playerRec;
-    }
-
     public int getBombStrength() {
         return bombStrength;
     }
 
     public void setBombStrength(int bombStrength) {
         this.bombStrength = bombStrength;
+    }
+
+    public void setAlive(boolean alive) {
+        isAlive = alive;
     }
 }
