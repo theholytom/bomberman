@@ -188,4 +188,8 @@ public class EntityManager {
         }
         return false;
     }
+
+    public ArrayList<Explosion> getAllExplosions() {
+        return allExplosions;
+    }
 }

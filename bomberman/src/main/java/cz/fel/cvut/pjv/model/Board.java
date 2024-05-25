@@ -434,4 +434,8 @@ public class Board {
     public Rectangle getGateBounds() {
         return gateBounds;
     }
+
+    public void setExtraBombBounds(Rectangle extraBombBounds) {
+        this.extraBombBounds = extraBombBounds;
+    }
 }

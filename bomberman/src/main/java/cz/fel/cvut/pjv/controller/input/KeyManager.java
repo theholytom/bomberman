@@ -89,4 +89,8 @@ public class KeyManager implements KeyListener {
     public boolean isSave() {
         return save;
     }
+
+    public void setBomb(boolean bomb) {
+        this.bomb = bomb;
+    }
 }

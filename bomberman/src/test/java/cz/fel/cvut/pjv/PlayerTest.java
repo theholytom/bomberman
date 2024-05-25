@@ -22,8 +22,6 @@ public class PlayerTest {
 
     @Mock
     private Controller controller;
-    @Mock
-    private Game game;
 
     @BeforeEach
     public void prepare() {
