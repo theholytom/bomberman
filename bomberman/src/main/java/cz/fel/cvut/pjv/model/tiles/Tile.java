@@ -94,7 +94,7 @@ public class Tile {
         return runBoostX;
     }
 
-    public int getRubBoostY() {
+    public int getRunBoostY() {
         return rubBoostY;
     }
 

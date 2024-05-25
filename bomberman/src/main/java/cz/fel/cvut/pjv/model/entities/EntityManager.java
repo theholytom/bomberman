@@ -20,8 +20,6 @@ public class EntityManager {
     private ArrayList<Explosion> allExplosions;
     private ArrayList<Bomb> bombs;
 
-    private int ghostCount;
-
     public EntityManager(Controller controller, Player player) {
         this.controller = controller;
         this.player = player;
@@ -36,7 +34,6 @@ public class EntityManager {
      */
     public void addGhost(Ghost ghost) {
         allGhosts.add(ghost);
-        ghostCount++;
     }
 
     /**
@@ -160,7 +157,7 @@ public class EntityManager {
     // Getters and Setters
 
     public int getGhostCount() {
-        return ghostCount;
+        return allGhosts.size();
     }
 
     public Controller getController() {

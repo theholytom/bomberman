@@ -113,7 +113,7 @@ public class Player extends Creature {
                 Game.LOGGER.info("RUNNING BOOST PICKED");
                 setSpeed(speed + 0.5f);
                 controller.getBoard().setRunBoostPlaced(false);
-                controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRubBoostY(), 0);
+                controller.getBoard().setTile(Tile.runningBoost.getRunBoostX(), Tile.runningBoost.getRunBoostY(), 0);
             }
         }
     }
@@ -347,4 +347,11 @@ public class Player extends Creature {
     public void setBombStrength(int bombStrength) {
         this.bombStrength = bombStrength;
     }
+
+    public List<Bomb> getBombStack() {
+        return bombStack;
+    }
+
+
+
 }

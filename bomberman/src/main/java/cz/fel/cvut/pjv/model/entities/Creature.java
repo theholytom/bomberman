@@ -246,4 +246,12 @@ public abstract class Creature extends Entity{
     public boolean isAlive() {
         return isAlive;
     }
+
+    public void setxMove(float xMove) {
+        this.xMove = xMove;
+    }
+
+    public void setyMove(float yMove) {
+        this.yMove = yMove;
+    }
 }

@@ -186,7 +186,7 @@ public class Bomb extends Entity {
             controller.getBoard().setTile(currX, currY, 3);
         } else if (currX == Tile.extraBombBoost.getExtraBombX() && currY == Tile.extraBombBoost.getExtraBombY()) {
             controller.getBoard().setTile(currX, currY, 5);
-        } else if (currX == Tile.runningBoost.getRunBoostX() && currY == Tile.runningBoost.getRubBoostY()) {
+        } else if (currX == Tile.runningBoost.getRunBoostX() && currY == Tile.runningBoost.getRunBoostY()) {
             controller.getBoard().setTile(currX, currY, 4);
         } else {
             controller.getBoard().setTile(currX, currY, 0);
