@@ -6,6 +6,9 @@ import cz.fel.cvut.pjv.view.Animation;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents an explosion in the game.
+ */
 public class Explosion extends Entity {
 
     private int duration = 30;
@@ -27,6 +30,9 @@ public class Explosion extends Entity {
         setBounds();
     }
 
+    /**
+     * Updates the state of explosion.
+     */
     @Override
     public void tick() {
         duration--;
@@ -35,12 +41,17 @@ public class Explosion extends Entity {
         }
     }
 
+    /**
+     * Sets the bounds of the explosion.
+     */
     @Override
     public void render(Graphics g) {
         g.drawImage(explosion.getCurrentFrame(), (int)(this.x - controller.getGameCamera().getxOffset()),
                 (int)(this.y - controller.getGameCamera().getyOffset()), this.width, this.height,null);
 
     }
+
+    // GETTERS
 
     public int getDuration() {
         return duration;

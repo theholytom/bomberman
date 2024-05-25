@@ -3,6 +3,9 @@ package cz.fel.cvut.pjv.view;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Represents a game view.
+ */
 public class GameView {
 
     private JFrame frame;
@@ -18,6 +21,9 @@ public class GameView {
         createDisplay();
     }
 
+    /**
+     * Creates a window for the game.
+     */
     private void createDisplay() {
         frame = new JFrame(title);
         frame.setSize(width, height);
@@ -39,6 +45,8 @@ public class GameView {
         // resize the window to fit the canvas
         frame.pack();
     }
+
+    // GETTERS AND SETTERS
 
     public Canvas getCanvas() {
         return canvas;

@@ -11,6 +11,9 @@ import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Random;
 
+/**
+ * Represents a board of the game.
+ */
 public class Board {
 
     private int[][] tiles;
@@ -33,9 +36,6 @@ public class Board {
     public Board(Controller controller, String path) {
         this.controller = controller;
         entityManager = new EntityManager(controller, new Player(controller, 100, 100));
-//        entityManager.addGhost(new Ghost(controller, 9 * Tile.TILE_WIDTH, 13 * Tile.TILE_HEIGHT, 3));
-//        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 7 * Tile.TILE_HEIGHT, 2));
-//        entityManager.addGhost(new Ghost(controller, 3 * Tile.TILE_WIDTH, 3 * Tile.TILE_HEIGHT, 1));
 
         loadBoard(path);
 
@@ -43,6 +43,9 @@ public class Board {
         entityManager.getPlayer().setY(spawnY * Tile.TILE_HEIGHT);
     }
 
+    /**
+     * Updates the board.
+     */
     public void tick() {
         entityManager.tick();
         if (!gateOpened) {
@@ -50,6 +53,10 @@ public class Board {
         }
     }
 
+    /**
+     * Renders the board.
+     * @param g graphics
+     */
     public void render(Graphics g) {
         int xStart = Math.max(0, (int) controller.getGameCamera().getxOffset() / Tile.TILE_WIDTH);
         int xEnd = Math.min(width, (int) (controller.getGameCamera().getxOffset() + controller.getWidth()) / Tile.TILE_WIDTH + 1);
@@ -66,6 +73,12 @@ public class Board {
         entityManager.render(g);
     }
 
+    /**
+     * Returns a tile on the board.
+     * @param x x coordinate
+     * @param y y coordinate
+     * @return tile
+     */
     public Tile getTile(int x, int y) {
         if (x < 0 || y < 0 || x >= width || y >= height) {
             return Tile.noWall;
@@ -78,12 +91,22 @@ public class Board {
         return tile;
     }
 
+    /**
+     * Sets a tile on the board.
+     * @param x x coordinate
+     * @param y y coordinate
+     * @param id id of the tile
+     */
     public void setTile(int x, int y, int id) {
         if ( x > 0 || y > 0 || x < width || y < height ){
             tiles[x][y] = id;
         }
     }
 
+    /**
+     * Loads a board from a file.
+     * @param path path to the file
+     */
     public void loadBoard(String path) {
         random = new Random();
         String file = Utilities.loadFileAsString(path);
@@ -126,6 +149,7 @@ public class Board {
             if (ghostCount != 0){
                 entityManager.addGhost(new Ghost(controller, Utilities.parseFloat(tokens[i]), Utilities.parseFloat(tokens[i + 1]),
                         Utilities.parseInt(tokens[i + 2])));
+                Game.LOGGER.info("Ghost added to board on x: " + (int) Utilities.parseFloat(tokens[i])/Tile.TILE_WIDTH + ", y: " + (int) Utilities.parseFloat(tokens[i + 1])/Tile.TILE_HEIGHT);
 
                 ghostCount--;
                 i += 3;
@@ -135,8 +159,14 @@ public class Board {
             }
 
         }
+        Game.LOGGER.info("Board loaded");
     }
 
+    /**
+     * Saves a game to a file.
+     * @param filename name of the file
+     * @throws FileNotFoundException if the file is not found
+     */
     public void saveGameToFile(String filename) throws FileNotFoundException {
         String path;
         if (filename.endsWith(".txt")) {
@@ -159,8 +189,12 @@ public class Board {
         entityManager.saveGhostsAndBombs(w);
 
         w.close();
+        Game.LOGGER.info("Game saved to file: " + path);
     }
 
+    /**
+     * Saves a board to a file.
+     */
     public void saveBoard() {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -175,6 +209,9 @@ public class Board {
         }
     }
 
+    /**
+     * Places a gate on the board.
+     */
     private void placeGate() {
         int randomNumber = random.nextInt((width - 1) * (height - 1));
         int x = 0;
@@ -189,6 +226,7 @@ public class Board {
                     Tile.gate.setGateX(x);
                     Tile.gate.setGateY(y);
                     gateBounds = new Rectangle((x * Tile.TILE_WIDTH) + 11, (y * Tile.TILE_HEIGHT) + 11, 10, 10);
+                    Game.LOGGER.info("Gate placed on x: " + x + ", y: " + y);
                     return;
                 }
                 y++;
@@ -198,13 +236,19 @@ public class Board {
         }
     }
 
+    /**
+     * Tries to open the gate.
+     */
     public void tryToOpenGate() {
         if (controller.getBoard().getEntityManager().getAllGhosts().isEmpty()) {
             gateOpened = true;
-            System.out.println("gate opened");
+            Game.LOGGER.info("Gate opened");
         }
     }
 
+    /**
+     * Places an explosion boost on the board.
+     */
     private void placeExplosionBoost() {
         int randomNumber = random.nextInt((width - 1) * (height - 1));
         int x = 0;
@@ -221,6 +265,7 @@ public class Board {
                     Tile.explosionBoost.setExplosionBoostY(y);
                     explosionBoostBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
                     exploBoostPlaced = true;
+                    Game.LOGGER.info("Explosion boost placed on x: " + x + ", y: " + y);
                     return;
                 }
                 y++;
@@ -230,6 +275,9 @@ public class Board {
         }
     }
 
+    /**
+     * Places an extra bomb boost on the board.
+     */
     private void placeExtraBombBoost() {
         int randomNumber = random.nextInt((width - 1) * (height - 1));
         int x = 0;
@@ -247,6 +295,7 @@ public class Board {
                     Tile.extraBombBoost.setExtraBombY(y);
                     extraBombBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
                     extraBombPlaced = true;
+                    Game.LOGGER.info("Extra bomb boost placed on x: " + x + ", y: " + y);
                     return;
                 }
                 y++;
@@ -256,6 +305,9 @@ public class Board {
         }
     }
 
+    /**
+     * Places a running boost on the board.
+     */
     private void placeRunBoost() {
         int randomNumber = random.nextInt((width - 1) * (height - 1));
         int x = 0;
@@ -274,6 +326,7 @@ public class Board {
                     Tile.runningBoost.setRubBoostY(y);
                     runBoostBounds = new Rectangle(x * Tile.TILE_WIDTH, y * Tile.TILE_HEIGHT, Tile.TILE_WIDTH, Tile.TILE_HEIGHT);
                     runBoostPlaced = true;
+                    Game.LOGGER.info("Running boost placed on x: " + x + ", y: " + y);
                     return;
                 }
                 y++;
@@ -283,6 +336,10 @@ public class Board {
         }
     }
 
+    /**
+     * Converts a boolean to an integer.
+     * @return integer
+     */
     public int exploBoostPlacedToInt() {
         if (exploBoostPlaced) {
             return 1;
@@ -290,6 +347,10 @@ public class Board {
         return 0;
     }
 
+    /**
+     * Converts a boolean to an integer.
+     * @return integer
+     */
     public int extraBombPlacedToInt() {
         if (extraBombPlaced) {
             return 1;
@@ -297,12 +358,18 @@ public class Board {
         return 0;
     }
 
+    /**
+     * Converts a boolean to an integer.
+     * @return integer
+     */
     public int runBoostPlacedToInt() {
         if (runBoostPlaced) {
             return 1;
         }
         return 0;
     }
+
+    // GETTERS AND SETTERS
 
     public int getWidth() {
         return width;

@@ -3,8 +3,12 @@ package cz.fel.cvut.pjv.model.tiles;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents a tile.
+ */
 public class Tile {
 
+    // SPECIAL TILES
     private int gateX, gateY;
     private int runBoostX, rubBoostY;
     private int explosionBoostX, explosionBoostY;
@@ -32,15 +36,14 @@ public class Tile {
         tiles[id] = this;
     }
 
-    public int getId(){
-        return id;
-    }
-
     public void render(Graphics g, int x, int y){
         g.drawImage(texture, x, y, TILE_WIDTH, TILE_HEIGHT, null);
     }
 
-    public void tick(){
+    // GETTERS AND SETTERS
+
+    public int getId(){
+        return id;
     }
 
     public boolean isWalkable(){

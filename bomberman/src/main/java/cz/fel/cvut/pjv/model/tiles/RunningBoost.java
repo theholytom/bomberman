@@ -4,6 +4,9 @@ import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents a running boost tile.
+ */
 public class RunningBoost extends Tile{
 
 

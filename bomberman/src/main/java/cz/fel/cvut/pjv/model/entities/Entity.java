@@ -5,9 +5,13 @@ import cz.fel.cvut.pjv.model.Game;
 
 import java.awt.*;
 
+/**
+ * Abstract class for all entities in the game.
+ */
 public abstract class Entity {
 
     protected Controller controller;
+
     protected float x, y;
     protected int width, height;
     protected Rectangle bounds;
@@ -22,6 +26,9 @@ public abstract class Entity {
         bounds = new Rectangle(0, 0, width, height);
     }
 
+    /**
+     * Sets the bounds of the entity.
+     */
     public void setBounds() {
         bounds.x =(int) x;
         bounds.y = (int) y;
@@ -29,9 +36,12 @@ public abstract class Entity {
         bounds.height = height;
     }
 
+
     public abstract void tick();
 
     public abstract void render(Graphics g);
+
+    // Getters and Setters
 
     public float getX() {
         return x;

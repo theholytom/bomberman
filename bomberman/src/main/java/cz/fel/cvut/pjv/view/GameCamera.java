@@ -5,6 +5,9 @@ import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.entities.Entity;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 
+/**
+ * Represents a game camera.
+ */
 public class GameCamera {
 
     private Controller controller;
@@ -16,6 +19,9 @@ public class GameCamera {
         this.yOffset = yOffset;
     }
 
+    /**
+     * Checks if the camera is not out of the board.
+     */
     public void checkBlankSpace() {
         if (xOffset < 0) {
             xOffset = 0;
@@ -30,17 +36,17 @@ public class GameCamera {
         }
     }
 
+    /**
+     * Centers the camera on the entity.
+     * @param e entity to center the camera on
+     */
     public void centerOnEntity(Entity e) {
         xOffset = e.getX() - controller.getWidth() / 2 + e.getWidth() / 2;
         yOffset = e.getY() - controller.getHeight() / 2 + e.getHeight() / 2;
         checkBlankSpace();
     }
 
-    public void move(float xAmt, float yAmt) {
-        xOffset += xAmt;
-        yOffset += yAmt;
-        checkBlankSpace();
-    }
+    // GETTERS AND SETTERS
 
     public float getxOffset() {
         return xOffset;

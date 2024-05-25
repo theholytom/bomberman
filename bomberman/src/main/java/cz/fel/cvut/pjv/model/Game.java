@@ -5,7 +5,12 @@ import cz.fel.cvut.pjv.controller.input.KeyManager;
 import cz.fel.cvut.pjv.view.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/**
+ * Main class of the game.
+ */
 public class Game implements Runnable{
 
     private GameView gameView;
@@ -22,6 +27,9 @@ public class Game implements Runnable{
 
     private Board board;
 
+    public static Logger LOGGER;
+    public static boolean enableLogger = false;
+
     //input
     private KeyManager keyManager;
 
@@ -33,6 +41,7 @@ public class Game implements Runnable{
 
     // constructor
     public Game(String title, int width, int height, String path) {
+        LOGGER = Logger.getLogger(Game.class.getName());
         this.title = title;
         this.width = width;
         this.height = height;
@@ -40,6 +49,9 @@ public class Game implements Runnable{
         keyManager = new KeyManager();
     }
 
+    /**
+     * Initialize the game.
+     */
     private void init() {
         this.gameView = new GameView(title, width, height);
         gameView.getFrame().addKeyListener(keyManager);
@@ -52,11 +64,17 @@ public class Game implements Runnable{
         controller.setBoard(board);
     }
 
+    /**
+     * Update the game.
+     */
     private void tick() {
         keyManager.tick();
         board.tick();
     }
 
+    /**
+     * Render the game.
+     */
     private void render() {
         bs = gameView.getCanvas().getBufferStrategy();
         if (bs == null) {
@@ -74,9 +92,19 @@ public class Game implements Runnable{
         g.dispose();
     }
 
-    // run method for threads
+    /**
+     * Run the game.
+     */
     @Override
     public void run() {
+        if (!enableLogger) {
+            LOGGER.setLevel(Level.OFF);
+        }
+        else {
+            LOGGER.setLevel(Level.CONFIG);
+        }
+        Game.LOGGER.info("The game has started");
+
         init();
 
         int fps = 60;
@@ -112,6 +140,33 @@ public class Game implements Runnable{
         stop();
     }
 
+    /**
+     * Start the thread.
+     */
+    public synchronized void start() {
+        if (running)
+            return;
+        running = true;
+        thread = new Thread(this);
+        thread.start();
+    }
+
+    /**
+     * Stop the thread.
+     */
+    public synchronized void stop() {
+        if (!running)
+            return;
+        running = false;
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // GETTERS AND SETTERS
+
     public KeyManager getKeyManager() {
         return keyManager;
     }
@@ -124,35 +179,12 @@ public class Game implements Runnable{
         return gameView;
     }
 
-    // get the width of the game
     public int getWidth() {
         return width;
     }
 
-    // get the height of the game
     public int getHeight() {
         return height;
-    }
-
-    // start the thread
-    public synchronized void start() {
-        if (running)
-            return;
-        running = true;
-        thread = new Thread(this);
-        thread.start();
-    }
-
-    // stop the thread
-    public synchronized void stop() {
-        if (!running)
-            return;
-        running = false;
-        try {
-            thread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
     }
 
     public void setPause(boolean pause) {

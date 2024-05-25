@@ -1,18 +1,24 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 import cz.fel.cvut.pjv.view.Animation;
 import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.*;
 
+/**
+ * Represents a ghost in the game.
+ */
 public class Ghost extends Creature {
 
     private boolean lookingForChangeOfDirection; //state
     private int bounceCounter = 0;
     private Animation anim, dyingAnim;
     private int id;
+    private final int DYING_TICK_INTERVAL = 15;
+    private final int BOUNCES_ALLOWED = 4;
 
     public Ghost(Controller controller, float x, float y, int id) {
         super( controller, x, y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
@@ -44,6 +50,9 @@ public class Ghost extends Creature {
         yMove = 0;
     }
 
+    /**
+     * Updates the state of ghost.
+     */
     @Override
     public void tick() {
         anim.tick();
@@ -53,7 +62,7 @@ public class Ghost extends Creature {
             if (dying == 0) {
                 die();
             }
-            if (dying % 15 == 0) {
+            if (dying % DYING_TICK_INTERVAL == 0) {
                 dyingAnim.tick();
             }
         }
@@ -61,8 +70,11 @@ public class Ghost extends Creature {
         getMove();
     }
 
+    /**
+     * Makes the ghost change direction of movement.
+     */
     private void lookForWalkableTilesInDifferentDirection(){
-        if (x % 32 == 0 && y % 32 == 0){
+        if (x % Tile.TILE_WIDTH == 0 && y % Tile.TILE_HEIGHT == 0){
             //ghost is standing in the middle of tile
             if (xMove != 0){ //ghost is walking horizontally
                 //first look if he can go up
@@ -103,49 +115,51 @@ public class Ghost extends Creature {
             }
         }
     }
+
+    /**
+     * Makes the ghost move horizontally.
+     */
     private void moveHorizontally(){
         float oldXm = xMove;
-        if (!checkCollisionWithBomb(xMove,yMove)){
-            //bomb not there, try to move there
-            if (!moveX()){
-                //collision with detected
-                if (xMove > 0)
-                    //bounce
-                    xMove = -speed;
-                else
-                    xMove = speed;
-                if (oldXm != xMove)
-                    bounceCounter++;
-                if (bounceCounter == 4){
-                    lookingForChangeOfDirection = true;
-                }
+        if (!moveX()){
+            //collision with detected
+            if (xMove > 0)
+                //bounce
+                xMove = -speed;
+            else
+                xMove = speed;
+            if (oldXm != xMove)
+                bounceCounter++;
+            if (bounceCounter == BOUNCES_ALLOWED){
+                lookingForChangeOfDirection = true;
             }
-        } else {
-            //collide with bomb -> bounce
-            xMove = - xMove;
         }
+
     }
+
+    /**
+     * Makes the ghost move vertically.
+     */
     private void moveVertically(){
         float oldYm = yMove;
-        if (!checkCollisionWithBomb(xMove,yMove)){
-            //bomb not there, try to move there
-            if (!moveY()){
-                //collision with tile detected
-                if (yMove > 0)
-                    yMove = -speed;
-                else
-                    yMove = speed;
-                if (oldYm != yMove)
-                    bounceCounter++;
-                if (bounceCounter == 4){
-                    lookingForChangeOfDirection = true;
-                }
+        //bomb not there, try to move there
+        if (!moveY()){
+            //collision with tile detected
+            if (yMove > 0)
+                yMove = -speed;
+            else
+                yMove = speed;
+            if (oldYm != yMove)
+                bounceCounter++;
+            if (bounceCounter == BOUNCES_ALLOWED){
+                lookingForChangeOfDirection = true;
             }
-        } else {
-            //collide with bomb -> bounce
-            yMove = -yMove;
         }
     }
+
+    /**
+     * Makes the ghost move.
+     */
     private void getMove(){
         if (!this.isAlive()) {
             xMove = 0;
@@ -159,15 +173,10 @@ public class Ghost extends Creature {
         }
     }
 
-    private boolean checkCollisionWithBomb(float xOff, float yOff){
-//        for ( Bomb b : controller.getBoard().getEntitiesManager().getPlayer().getBombs() ){
-//            if (b.getCollisionBox(0f,0f).intersects(getCollisionBox(xOff, yOff))){
-//                return true;
-//            }
-//        }
-        return false;
-    }
-
+    /**
+     * Renders the ghost.
+     * @param g graphics
+     */
     @Override
     public void render(Graphics g) {
         if (!this.isAlive()) {
@@ -177,12 +186,19 @@ public class Ghost extends Creature {
         }
     }
 
+
+    /**
+     * Sets the ghost to dying state.
+     */
     @Override
     public void die() {
         if (getHealth() == 1) {
             controller.getBoard().getEntityManager().getAllGhosts().remove(this);
+            Game.LOGGER.info("Ghost died on x: " + (int) x/Tile.TILE_WIDTH + ", y: " + (int) y/Tile.TILE_HEIGHT + "!");
         }
     }
+
+    // GETTERS AND SETTERS
 
     public int getID() {
         return id;

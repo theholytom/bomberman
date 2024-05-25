@@ -16,6 +16,9 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Scanner;
 
+/**
+ * Represents a main menu of the game.
+ */
 public class MainMenu {
 
     private JFrame frame;
@@ -32,7 +35,7 @@ public class MainMenu {
     private JPanel mainMenu, menuButtons, menuLogo;
     private JPanel instructions, textArea, backButton;
     private JPanel editor, settings, goBack, play;
-    private JPanel loader, home, linkArea, start;
+    private JPanel loader, home, linkArea, start, checkboxArea, center;
 
     final static String MAINMENU = "menu";
     final static String INSTRUCTIONS = "info";
@@ -51,6 +54,9 @@ public class MainMenu {
         init();
     }
 
+    /**
+     * Initializes the main menu.
+     */
     private void init() {
         frame = new JFrame(title);
         frame.setSize(width, height);
@@ -76,6 +82,9 @@ public class MainMenu {
         frame.setVisible(true);
     }
 
+    /**
+     * Sets the main menu.
+     */
     private void setMenu() {
         mainMenu = new JPanel(new BorderLayout());
         menuLogo = new JPanel();
@@ -124,6 +133,9 @@ public class MainMenu {
         screen.add(mainMenu, MAINMENU);
     }
 
+    /**
+     * Sets the instructions panel.
+     */
     private void setInfo() {
         instructions = new JPanel(new BorderLayout());
         backButton = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
@@ -150,6 +162,9 @@ public class MainMenu {
         screen.add(instructions, INSTRUCTIONS);
     }
 
+    /**
+     * Sets the level editor panel.
+     */
     private void setLevelEditor() {
         editor = new JPanel(new BorderLayout());
         goBack = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
@@ -255,10 +270,15 @@ public class MainMenu {
         screen.add(editor, EDITOR);
     }
 
+    /**
+     * Sets the loader panel.
+     */
     private void setLoader() {
         loader = new JPanel(new BorderLayout());
+        center = new JPanel(new BorderLayout());
         home = new JPanel(new FlowLayout(FlowLayout.LEFT, 10,10));
-        linkArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 40));
+        linkArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 60));
+        checkboxArea = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         start = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 30));
 
         //link area button
@@ -266,6 +286,12 @@ public class MainMenu {
         JTextField text = new JTextField(20);
         linkArea.add(label);
         linkArea.add(text);
+        center.add(linkArea, BorderLayout.NORTH);
+
+        // logger checkbox
+        JCheckBox logger = new JCheckBox("Logger");
+        checkboxArea.add(logger);
+        center.add(checkboxArea, BorderLayout.SOUTH);
 
         // back to menu button
         returnFromLoader = new JButton("Back to Menu");
@@ -288,7 +314,13 @@ public class MainMenu {
                     path += ".txt";
                 }
                 Game game = new Game("Bomberman", 400, 400, path);
+                if (logger.isSelected()) {
+                    Game.enableLogger = true;
+                } else {
+                    Game.enableLogger = false;
+                }
                 game.start();
+                Game.LOGGER.info("Game loaded from file: " + path);
             } else {
                 JOptionPane.showMessageDialog(frame, "File does not exist", "Error", JOptionPane.ERROR_MESSAGE);
             }
@@ -297,11 +329,23 @@ public class MainMenu {
 
         loader.add(home, BorderLayout.PAGE_START);
         loader.add(start, BorderLayout.PAGE_END);
-        loader.add(linkArea, BorderLayout.CENTER);
+        loader.add(center, BorderLayout.CENTER);
 
         screen.add(loader, LOADER);
     }
 
+    /**
+     * Starts the game from the editor.
+     * @param ghosts number of ghosts
+     * @param bombs number of bombs
+     * @param bPower bomb power
+     * @param lives number of lives
+     * @param runB running boost
+     * @param explB explosion boost
+     * @param bombB extra bomb
+     * @param log logger
+     * @throws FileNotFoundException if the file is not found
+     */
     private void startGameFromEditor(int ghosts, int bombs, int bPower, int lives, boolean runB, boolean explB, boolean bombB, boolean log) throws FileNotFoundException {
         String path = "src/main/resources/boards/editor.txt";
         File file = new File(path);
@@ -324,9 +368,20 @@ public class MainMenu {
         writer.close();
 
         Game game = new Game("Bomberman", 400, 400, "editor.txt");
+        if (log) {
+            Game.enableLogger = true;
+        } else {
+            Game.enableLogger = false;
+        }
         game.start();
+        Game.LOGGER.info("Game started from editor");
     }
 
+    /**
+     * Converts boolean to integer.
+     * @param bool boolean to convert
+     * @return 1 if true, 0 if false
+     */
     private int booleanToInt(boolean bool) {
         if (bool) {
             return 1;
@@ -334,6 +389,11 @@ public class MainMenu {
         return 0;
     }
 
+    /**
+     * Loads the board from the file.
+     * @param path path to the file
+     * @throws FileNotFoundException if the file is not found
+     */
     private void loadBoard(String path) throws FileNotFoundException {
         String file = "src/main/resources/maps/" + path;
         File map = new File(file);
@@ -354,6 +414,9 @@ public class MainMenu {
         scanner.close();
     }
 
+    /**
+     * Prints the board to the file.
+     */
     private void printBoard() {
         for (int k = 0; k < rows; k++) {
             for (int l = 0; l < cols; l++) {
@@ -368,6 +431,10 @@ public class MainMenu {
         }
     }
 
+    /**
+     * Chooses a place for the ghost.
+     * @param numOfGhosts number of ghosts
+     */
     private void choosePlaceForGhost(int numOfGhosts) {
         random = new Random();
         ArrayList<Integer[]> coords = new ArrayList<>();
@@ -408,6 +475,12 @@ public class MainMenu {
         }
     }
 
+    /**
+     * Checks the availability of the place for the ghost.
+     * @param coords list of coordinates
+     * @param newGhost new ghost
+     * @return true if the place is available, false otherwise
+     */
     private boolean availabilityCheck(ArrayList<Integer[]> coords, int[] newGhost) {
         for (Integer[] ghost : coords) {
             if (ghost[0].equals(newGhost[0]) && ghost[1].equals(newGhost[1])) {
@@ -417,6 +490,10 @@ public class MainMenu {
         return true;
     }
 
+    /**
+     * Shows the panel.
+     * @param id id of the panel
+     */
     private void showPanel(String id) {
         cardLayout.show(screen, id);
     }

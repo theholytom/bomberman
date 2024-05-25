@@ -4,6 +4,9 @@ import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents an extra bomb boost tile.
+ */
 public class ExtraBombBoost extends Tile{
 
 

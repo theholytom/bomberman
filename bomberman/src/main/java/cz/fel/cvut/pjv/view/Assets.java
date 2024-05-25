@@ -5,6 +5,9 @@ import cz.fel.cvut.pjv.model.tiles.Tile;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+/**
+ * Loads and stores all assets.
+ */
 public class Assets {
 
     private static final int width = 16, height = 16;
@@ -24,6 +27,12 @@ public class Assets {
             bombTicking, wallBreaking, explosionVert, explosionHor, explosionCenter, exploTop, exploBot, exploLeft,
             exploRight, playerDying, redGhostDying, blueGhostDying, purpleGhostDying;
 
+    private Assets() {
+    }
+
+    /**
+     * Initializes all assets.
+     */
     public static void init() {
         SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/sprites.png"));
         SpriteSheet noB = new SpriteSheet(ImageLoader.loadImage("/textures/noBackground.png"));

@@ -2,6 +2,10 @@ package cz.fel.cvut.pjv.view;
 
 import java.awt.image.BufferedImage;
 
+
+/**
+ * Represents an animation.
+ */
 public class Animation {
 
     private int speed, index;
@@ -16,6 +20,9 @@ public class Animation {
         lastTime = System.currentTimeMillis();
     }
 
+    /**
+     * Updates the animation.
+     */
     public void tick() {
         timer += System.currentTimeMillis() - lastTime;
         lastTime = System.currentTimeMillis();
@@ -29,6 +36,9 @@ public class Animation {
         }
     }
 
+    /**
+     * @return current frame of the animation
+     */
     public BufferedImage getCurrentFrame() {
         return frames[index];
     }

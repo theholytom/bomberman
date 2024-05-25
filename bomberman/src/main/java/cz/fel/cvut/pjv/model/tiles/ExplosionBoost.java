@@ -4,6 +4,9 @@ import cz.fel.cvut.pjv.view.Assets;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents a tile of the explosion boost.
+ */
 public class ExplosionBoost extends Tile{
 
 

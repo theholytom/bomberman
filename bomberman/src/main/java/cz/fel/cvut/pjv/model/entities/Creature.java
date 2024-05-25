@@ -6,6 +6,9 @@ import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import java.awt.*;
 
+/**
+ * Abstract class representing a creature in the game.
+ */
 public abstract class Creature extends Entity{
 
     public static final int DEFAULT_HEALTH = 1;
@@ -14,6 +17,7 @@ public abstract class Creature extends Entity{
     public static final int DEFAULT_CREATURE_HEIGHT = 32;
     public static final int PLAYER_WIDTH = 28;
     public static final int PLAYER_HEIGHT = 28;
+
     private boolean ignoreBomb = false;
     private Rectangle boundsCoords;
     private boolean isAlive = true;
@@ -34,11 +38,18 @@ public abstract class Creature extends Entity{
 
     }
 
+    /**
+     * Moves the creature.
+     */
     public void move(){
         moveX();
         moveY();
     }
 
+    /**
+     * Moves the creature in the x direction.
+     * @return true if the creature can move, false otherwise
+     */
     public boolean moveX(){
 
         int rightEdge = (int) (x + xMove + bounds.x + bounds.width) / Tile.TILE_WIDTH;
@@ -71,6 +82,10 @@ public abstract class Creature extends Entity{
         return true;
     }
 
+    /**
+     * Moves the creature in the y direction.
+     * @return true if the creature can move, false otherwise
+     */
     public boolean moveY(){
         if (yMove < 0) { //move up
             // ty = temporary y position of a tile
@@ -101,11 +116,23 @@ public abstract class Creature extends Entity{
         return true;
     }
 
+    /**
+     * Checks if there is a collision with a tile.
+     * @param x x coordinate of the tile
+     * @param y y coordinate of the tile
+     * @return true if there is a collision, false otherwise
+     */
     protected boolean collisionWithTile(int x, int y){
         boolean collision = !(controller.getBoard().getTile(x, y).isWalkable());
         return collision;
     }
 
+    /**
+     * Checks if there is a collision with a bomb.
+     * @param x x coordinate of the bomb
+     * @param y y coordinate of the bomb
+     * @return true if there is a collision, false otherwise
+     */
     protected boolean collisionWithBomb(int x, int y) {
         boolean collision = false;
         Bomb lastPlaced = controller.getBoard().getEntityManager().getPlayer().getLastPlacedBomb();
@@ -122,6 +149,10 @@ public abstract class Creature extends Entity{
         return collision;
     }
 
+    /**
+     * Checks if the creature is standing on a placed bomb.
+     * @param bomb the bomb
+     */
     public void standingOnPlacedBomb(Bomb bomb) {
         Player player = controller.getBoard().getEntityManager().getPlayer();
         player.updateRect();
@@ -133,6 +164,12 @@ public abstract class Creature extends Entity{
         }
     }
 
+    /**
+     * Checks if there is a collision with a tile or a bomb.
+     * @param x x coordinate of the tile or bomb
+     * @param y y coordinate of the tile or bomb
+     * @return true if there is a collision, false otherwise
+     */
     protected boolean isCollision(int x, int y) {
         if (collisionWithTile(x, y) || collisionWithBomb(x, y)) {
             return true;
@@ -140,24 +177,36 @@ public abstract class Creature extends Entity{
         return false;
     }
 
+    /**
+     * Rounds the creature coordinates.
+     */
     public void roundCoords() {
         x = Math.round(x / Tile.TILE_WIDTH);
         y = Math.round(y / Tile.TILE_HEIGHT);
     }
 
+    /**
+     * Creates a rectangle around the creature.
+     * @param creature the creature
+     */
     public void createRect(Creature creature) {
         boundsCoords = new Rectangle(creature.bounds.x, creature.bounds.y, creature.bounds.width, creature.bounds.height);
     }
 
+    /**
+     * Updates the rectangle around the creature.
+     */
     public void updateRect() {
         boundsCoords.x =(int) x + bounds.x;
         boundsCoords.y =(int) y + bounds.y;
     }
 
     public void die() {
-
     }
 
+    /**
+     * Sets the creature to dying state.
+     */
     public void setDying() {
         if (this instanceof Player) {
             dying = PLAYER_DYING;
@@ -174,32 +223,12 @@ public abstract class Creature extends Entity{
         return health;
     }
 
-    public float getSpeed() {
-        return speed;
-    }
-
     public void setHealth(int health) {
         this.health = health;
     }
 
     public void setSpeed(float speed) {
         this.speed = speed;
-    }
-
-    public float getxMove() {
-        return xMove;
-    }
-
-    public float getyMove() {
-        return yMove;
-    }
-
-    public void setxMove(float xMove) {
-        this.xMove = xMove;
-    }
-
-    public void setyMove(float yMove) {
-        this.yMove = yMove;
     }
 
     public void setIgnoreBomb(boolean ignoreBomb) {

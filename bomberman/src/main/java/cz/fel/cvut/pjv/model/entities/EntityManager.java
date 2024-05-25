@@ -1,70 +1,91 @@
 package cz.fel.cvut.pjv.model.entities;
 
 import cz.fel.cvut.pjv.controller.Controller;
+import cz.fel.cvut.pjv.model.Game;
 import cz.fel.cvut.pjv.model.tiles.Tile;
 
 import java.awt.*;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
+/**
+ * Manages all entities in the game.
+ */
 public class EntityManager {
 
     private Controller controller;
     private Player player;
 
-    private ArrayList<Entity> AllGhosts;
-    private ArrayList<Entity> AllExplosions;
-    private ArrayList<Entity> Bombs;
+    private ArrayList<Ghost> allGhosts;
+    private ArrayList<Explosion> allExplosions;
+    private ArrayList<Bomb> bombs;
+
     private int ghostCount;
 
     public EntityManager(Controller controller, Player player) {
         this.controller = controller;
         this.player = player;
-        AllGhosts = new ArrayList<>();
-        AllExplosions = new ArrayList<>();
-        Bombs = new ArrayList<>();
+        allGhosts = new ArrayList<>();
+        allExplosions = new ArrayList<>();
+        bombs = new ArrayList<>();
     }
 
-    public void addGhost(Entity e) {
-        AllGhosts.add(e);
+    /**
+     * Adds a ghost to the game.
+     * @param ghost ghost to be added
+     */
+    public void addGhost(Ghost ghost) {
+        allGhosts.add(ghost);
         ghostCount++;
     }
 
-    public void addExplosion(Entity e) {
-        AllExplosions.add(e);
+    /**
+     * Adds an explosion to the game.
+     * @param e explosion to be added
+     */
+    public void addExplosion(Explosion e) {
+        allExplosions.add(e);
     }
 
-    public void addBomb(Entity e) {
-        Bombs.add(e);
+    /**
+     * Adds a bomb to the game.
+     * @param b bomb to be added
+     */
+    public void addBomb(Bomb b) {
+        bombs.add(b);
     }
 
+    /**
+     * Updates the state of all entities in the game.
+     */
     public void tick() {
-        for (int i = 0; i < AllGhosts.size();) {
-            Ghost e = (Ghost) AllGhosts.get(i);
+        for (int i = 0; i < allGhosts.size();) {
+            Ghost e = allGhosts.get(i);
             e.tick();
             e.updateRect();
             if (e.getHealth() <= 0) {
-                AllGhosts.remove(e);
+                allGhosts.remove(e);
             } else {
                 i++;
             }
         }
-        for (int j = 0; j < Bombs.size();) {
-            Bomb b = (Bomb) Bombs.get(j);
+        for (int j = 0; j < bombs.size();) {
+            Bomb b = bombs.get(j);
             b.tick();
             if (b.getTtl() <= 0) {
-                Bombs.remove(b);
+                bombs.remove(b);
                 b.explode();
+                Game.LOGGER.info("Bomb exploded on x: " + (int) b.getX()/Tile.TILE_WIDTH + ", y: " + (int) b.getY()/Tile.TILE_HEIGHT);
             } else {
                 b.decreaseTtl();
                 j++;
             }
         }
-        for (int i = 0; i < AllExplosions.size();) {
-            Explosion e = (Explosion) AllExplosions.get(i);
+        for (int i = 0; i < allExplosions.size();) {
+            Explosion e = allExplosions.get(i);
             e.tick();
             if (e.getDuration() <= 0) {
-                AllExplosions.remove(e);
+                allExplosions.remove(e);
             } else {
                 i++;
             }
@@ -72,58 +93,64 @@ public class EntityManager {
         player.tick();
     }
 
+    /**
+     * Saves the state of all entities in the game.
+     * @param writer writer to write the state to
+     */
     public void saveGhostsAndBombs(PrintWriter writer) {
-        for (Entity ghost : AllGhosts) {
-            Ghost e = (Ghost) ghost;
-            e.roundCoords();
-            e.x = e.x * Tile.TILE_WIDTH;
-            e.y = e.y * Tile.TILE_HEIGHT;
-            writer.println(e.getX() + " " + e.getY() + " " + e.getID());
+        for (Ghost ghost : allGhosts) {
+            ghost.roundCoords();
+            ghost.x = ghost.x * Tile.TILE_WIDTH;
+            ghost.y = ghost.y * Tile.TILE_HEIGHT;
+            writer.println(ghost.getX() + " " + ghost.getY() + " " + ghost.getID());
         }
 
-        for (Entity bomb : Bombs) {
-            Bomb b = (Bomb) bomb;
-            writer.println(b.x + " " + b.y);
+        for (Bomb bomb : bombs) {
+            writer.println(bomb.x + " " + bomb.y);
         }
     }
 
+    /**
+     * Renders all entities in the game.
+     * @param g graphics to render to
+     */
     public void render(Graphics g) {
-        for (Entity entity : AllExplosions) { // rendering not ready
-            Explosion explosion = (Explosion) entity;
+        for (Explosion explosion : allExplosions) { // rendering not ready
             explosion.render(g);
         }
 
-        for (Entity ghost : AllGhosts) {
-            Ghost e = (Ghost) ghost;
-            e.render(g);
+        for (Ghost ghost : allGhosts) {
+            ghost.render(g);
         }
 
-        for (Entity bomb : Bombs) {
-            Bomb b = (Bomb) bomb;
-            b.render(g);
+        for (Bomb bomb : bombs) {
+            bomb.render(g);
         }
         player.render(g);
     }
 
+    /**
+     * Checks for collisions between ghost and player in the game.
+     */
     public void collisionOfPlayerAndGhost() {
-        for (Entity ghost : AllGhosts) {
-            Ghost e = (Ghost) ghost;
-            if (player.getRectangle().intersects(e.getRectangle())) {
+        for (Ghost ghost : allGhosts) {
+            if (player.getRectangle().intersects(ghost.getRectangle())) {
                 player.setAlive(false);
             }
         }
     }
 
+    /**
+     * Checks for collisions between creature and explosion in the game.
+     */
     public void collisionOfCreatureAndExplosion() {
-        for (Entity entity : AllExplosions) {
-            Explosion explosion = (Explosion) entity;
+        for (Explosion explosion : allExplosions) {
             if (player.getRectangle().intersects(explosion.bounds)) {
                 player.setAlive(false);
             }
-            for (Entity ghost : AllGhosts) {
-                Ghost e = (Ghost) ghost;
-                if (e.getRectangle().intersects(explosion.bounds)) {
-                    e.setAlive(false);
+            for (Ghost ghost : allGhosts) {
+                if (ghost.getRectangle().intersects(explosion.bounds)) {
+                    ghost.setAlive(false);
                 }
             }
 
@@ -144,44 +171,24 @@ public class EntityManager {
         return player;
     }
 
-    public ArrayList<Entity> getAllGhosts() {
-        return AllGhosts;
-    }
-
-    public ArrayList<Entity> getAllExplosions() {
-        return AllExplosions;
+    public ArrayList<Ghost> getAllGhosts() {
+        return allGhosts;
     }
 
     public void setController(Controller controller) {
         this.controller = controller;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
-
-    public void setAllGhosts(ArrayList<Entity> allGhosts) {
-        AllGhosts = allGhosts;
-    }
-
-    public void setAllExplosions(ArrayList<Entity> allExplosions) {
-        AllExplosions = allExplosions;
-    }
-
-    public ArrayList<Entity> getBombs() {
-        return Bombs;
+    public ArrayList<Bomb> getBombs() {
+        return bombs;
     }
 
     public boolean isBomb(int x, int y) {
-        for (Entity bomb : Bombs) {
+        for (Bomb bomb : bombs) {
             if (bomb.getX() == x && bomb.getY() == y) {
                 return true;
             }
         }
         return false;
-    }
-
-    public void setBombs(ArrayList<Entity> bombs) {
-        Bombs = bombs;
     }
 }

@@ -2,6 +2,9 @@ package cz.fel.cvut.pjv.view;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Represents a sprite sheet.
+ */
 public class SpriteSheet {
 
     private BufferedImage sheet;
