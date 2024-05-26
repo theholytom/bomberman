@@ -19,6 +19,9 @@ import java.util.logging.Logger;
 
 import static org.mockito.Mockito.when;
 
+/**
+ * Tests for the process of the game.
+ */
 public class ProcessTest {
 
     private Board board;

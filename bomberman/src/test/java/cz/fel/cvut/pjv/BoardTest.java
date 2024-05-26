@@ -21,6 +21,9 @@ import java.nio.file.Paths;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Tests for the board.
+ */
 public class BoardTest {
 
     private Board board;

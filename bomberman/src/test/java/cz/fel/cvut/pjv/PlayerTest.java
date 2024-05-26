@@ -16,6 +16,9 @@ import java.util.logging.Logger;
 
 import static org.mockito.Mockito.when;
 
+/**
+ * Tests for the player.
+ */
 public class PlayerTest {
 
     private Board board;
