@@ -11,6 +11,6 @@ public class RunningBoost extends Tile{
 
 
     public RunningBoost(int id) {
-        super(Assets.runningBoost, id);
+        super(Assets.getImage(id), id);
     }
 }

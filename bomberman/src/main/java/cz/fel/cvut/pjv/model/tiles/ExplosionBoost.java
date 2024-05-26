@@ -11,6 +11,6 @@ public class ExplosionBoost extends Tile{
 
 
     public ExplosionBoost(int id) {
-        super(Assets.explosionBoost, id);
+        super(Assets.getImage(id), id);
     }
 }

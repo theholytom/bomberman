@@ -11,7 +11,7 @@ public class HardWall extends Tile{
 
 
     public HardWall(int id) {
-        super(Assets.hardWall, id);
+        super(Assets.getImage(id), id);
     }
 
     /**

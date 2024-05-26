@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
 public class Gate extends Tile {
 
     public Gate(int id) {
-        super(Assets.gate, id);
+        super(Assets.getImage(id), id);
 
     }
 

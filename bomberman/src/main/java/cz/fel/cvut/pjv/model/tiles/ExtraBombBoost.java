@@ -11,6 +11,6 @@ public class ExtraBombBoost extends Tile{
 
 
     public ExtraBombBoost(int id) {
-        super(Assets.extraBomb, id);
+        super(Assets.getImage(id), id);
     }
 }

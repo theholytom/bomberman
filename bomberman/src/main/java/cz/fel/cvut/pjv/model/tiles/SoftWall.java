@@ -8,7 +8,7 @@ import cz.fel.cvut.pjv.view.Assets;
 public class SoftWall extends Tile{
 
     public SoftWall(int id) {
-        super(Assets.softWall, id);
+        super(Assets.getImage(id), id);
     }
 
     /**

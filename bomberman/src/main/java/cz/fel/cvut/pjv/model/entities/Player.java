@@ -294,7 +294,7 @@ public class Player extends Creature {
         } else if (yMove > 0){
             return animDown.getCurrentFrame();
         } else {
-            return Assets.playerDefault;
+            return Assets.images.get("playerDefault");
         }
     }
 

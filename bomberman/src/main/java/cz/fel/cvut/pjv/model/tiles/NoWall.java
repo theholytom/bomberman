@@ -10,7 +10,7 @@ import java.awt.image.BufferedImage;
 public class NoWall extends Tile {
 
     public NoWall(int id) {
-        super(Assets.noWall, id);
+        super(Assets.getImage(id), id);
     }
 
 }
